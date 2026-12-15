@@ -29,8 +29,10 @@ jobs:
 
       - name: Build React application
         run: npm run build
+        env:
+          VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
 
-      - name: Deploy to cPanel staging
+      - name: Deploy to cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -39,5 +41,5 @@ jobs:
           port: 21
           protocol: ftps
           local-dir: ./dist/
-          server-dir: deploy-staging/
-          dry-run: true
+          server-dir: public_html/
+          dry-run: false
