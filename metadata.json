@@ -1,0 +1,8 @@
+{
+  "name": "AVR HOMES — Chennai Real Estate & Residential Projects",
+  "description": "Official corporate website and eight independent residential project landing pages for AVR HOMES in Chennai — AVR Aura, AVR Lorex, AVR Luxe, AVR Vista, AVR Grand, AVR Pansy, AVR Malar Enclave, and AVR Duplex Villa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

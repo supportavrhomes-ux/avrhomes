@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Clean transparent cutouts around the upper-right and lower-left orange accents -->
+    <mask id="avr-house-cutout">
+      <rect width="512" height="512" fill="#FFFFFF"/>
+      <circle cx="342" cy="158" r="66" fill="#000000"/>
+      <circle cx="98" cy="382" r="24" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Original Royal Blue House Emblem (transparent background, no border or frame) -->
+  <path
+    d="M256 62
+       C246 62 238 67 230 75
+       L64 256
+       C50 272 52 296 68 308
+       C76 314 86 316 96 316
+       H104
+       V404
+       C104 432 126 452 154 452
+       H358
+       C386 452 408 432 408 404
+       V316
+       H416
+       C426 316 436 314 444 308
+       C460 296 462 272 448 256
+       L282 75
+       C274 67 266 62 256 62Z"
+    fill="#003893"
+    mask="url(#avr-house-cutout)"
+  />
+
+  <!-- Upper-Right Orange Circular Accent -->
+  <circle cx="342" cy="158" r="53" fill="#FF7A00"/>
+
+  <!-- Smaller Lower-Left Orange Circular Accent -->
+  <circle cx="98" cy="382" r="16" fill="#FF7A00"/>
+
+  <!-- Bold, High-Contrast White AVR Lettering inside the house -->
+  <!-- A -->
+  <path
+    d="M132 408 V288 C132 258 148 242 172 242 C196 242 212 258 212 288 V408 H186 V348 H158 V408 H132 Z
+       M158 322 H186 V288 C186 274 180 267 172 267 C164 267 158 274 158 288 V322 Z"
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+  />
+  <!-- V -->
+  <path
+    d="M214 244 H242 L259 362 L276 244 H304 L273 408 H245 L214 244 Z"
+    fill="#FFFFFF"
+  />
+  <!-- R -->
+  <path
+    d="M308 244 H348 C374 244 388 260 388 290 C388 312 379 327 363 333 L389 408 H361 L338 338 H334 V408 H308 V244 Z
+       M334 269 V314 H347 C357 314 362 306 362 291 C362 276 357 269 347 269 H334 Z"
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+  />
+</svg>

@@ -1,0 +1,1495 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Luxury Architecture & Villa Palette */
+  --color-ivory: #F5F1E9;
+  --color-ivory-light: #FAF8F4;
+  --color-charcoal: #292B27;
+  --color-charcoal-deep: #1E201D;
+  --color-charcoal-muted: #5A5C56;
+  --color-terracotta: #A65F45;
+  --color-terracotta-dark: #8B4D36;
+  --color-sand: #D8C8B3;
+  --color-sand-soft: #EAE1D3;
+  --color-pure-white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F5F1E9;
+    color: #292B27;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #A65F45;
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slow, refined architectural image zoom */
+.arch-img-zoom {
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .arch-img-zoom {
+  transform: scale(1.045);
+}
+
+/* Continuous right-to-left customer review carousel */
+@keyframes avr-reviews-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.avr-reviews-track {
+  animation-name: avr-reviews-marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.avr-reviews-viewport:hover .avr-reviews-track,
+.avr-reviews-viewport:focus-within .avr-reviews-track,
+.avr-reviews-track.avr-reviews-paused {
+  animation-play-state: paused;
+}
+
+.avr-reviews-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.avr-reviews-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3D Interactive Architectural Project Cards (homepage portfolio only) */
+.avr-card3d-stage {
+  position: relative;
+  perspective: 1100px;
+}
+
+.avr-card3d-stage:hover,
+.avr-card3d-stage:focus-within {
+  z-index: 10;
+}
+
+.avr-card3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  --glare-x: 50%;
+  --glare-y: 25%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms ease;
+  box-shadow: 0 2px 10px -4px rgba(41, 43, 39, 0.08);
+}
+
+.avr-card3d[data-tilting='true'] {
+  will-change: transform;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 350ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .avr-card3d-stage:hover .avr-card3d,
+  .avr-card3d-stage:focus-within .avr-card3d {
+    --lift: -6px;
+    border-color: rgba(166, 95, 69, 0.85);
+    box-shadow:
+      0 26px 46px -20px rgba(41, 43, 39, 0.24),
+      0 10px 20px -12px rgba(166, 95, 69, 0.16);
+  }
+}
+
+/* Layered 3D depth planes adapted from Uiverse smart-liger-5 */
+.avr-card3d-frame {
+  transform: translate3d(0, 0, 8px);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), border-color 450ms ease;
+}
+
+.avr-card3d-media {
+  transform: translate3d(0, 0, 0px);
+}
+
+.avr-card3d-badge {
+  transform: translate3d(0, 0, 14px);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms ease;
+}
+
+.avr-card3d-body {
+  transform: translate3d(0, 0, 10px);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avr-card3d-cta {
+  transform: translate3d(0, 0, 14px);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avr-card3d-sheen {
+  background: radial-gradient(
+    420px circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(216, 200, 179, 0.11) 38%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  transform: translate3d(0, 0, 2px);
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .avr-card3d-stage:hover .avr-card3d-frame {
+    transform: translate3d(0, 0, 14px);
+  }
+  .avr-card3d-stage:hover .avr-card3d-badge {
+    transform: translate3d(0, 0, 32px);
+    box-shadow: 0 12px 22px -8px rgba(30, 32, 29, 0.38);
+  }
+  .avr-card3d-stage:hover .avr-card3d-body {
+    transform: translate3d(0, 0, 22px);
+  }
+  .avr-card3d-stage:hover .avr-card3d-cta {
+    transform: translate3d(0, 0, 28px);
+  }
+  .avr-card3d-stage:hover .avr-card3d-sheen {
+    opacity: 1;
+  }
+  .avr-card3d-stage:hover .avr-card3d-zoom {
+    transform: scale(1.06);
+  }
+}
+
+.avr-card3d-zoom {
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Disable 3D tilt depth on touch-only viewports to keep scrolling rock-solid */
+@media (hover: none), (pointer: coarse) {
+  .avr-card3d-stage {
+    perspective: none;
+  }
+  .avr-card3d,
+  .avr-card3d-frame,
+  .avr-card3d-media,
+  .avr-card3d-badge,
+  .avr-card3d-body,
+  .avr-card3d-cta,
+  .avr-card3d-sheen {
+    transform: none !important;
+    transform-style: flat !important;
+  }
+  .avr-card3d-sheen {
+    display: none;
+  }
+}
+
+/* Luminous beveled light-beige & muted-bronze project status ribbon */
+@keyframes avr-status-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes avr-status-glint {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  42% {
+    transform: translateX(220%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.avr-status-ribbon {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 6px 16px -6px rgba(30, 32, 29, 0.42);
+  animation: avr-status-enter 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    border-color 350ms ease,
+    box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avr-status-ribbon-ongoing {
+  background: linear-gradient(135deg, #432820 0%, #2C1D19 52%, #1F1614 100%);
+  border: 1px solid rgba(204, 134, 102, 0.78);
+}
+
+.avr-status-ribbon-ready {
+  background: linear-gradient(135deg, #243D30 0%, #1B2E24 52%, #13211A 100%);
+  border: 1px solid rgba(126, 182, 148, 0.74);
+}
+
+.avr-status-ribbon-upcoming {
+  background: linear-gradient(135deg, #3A342B 0%, #26221D 52%, #1B1814 100%);
+  border: 1px solid rgba(218, 178, 92, 0.78);
+}
+
+/* Subtle diagonal crystal-bevel reflection plane across top-right face */
+.avr-status-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 44%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+}
+
+/* Periodic & hover specular rim sheen sweeping smoothly across the dark ribbon */
+.avr-status-ribbon::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 248, 240, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: avr-status-glint 6.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+}
+
+.avr-status-ribbon-wrap:hover .avr-status-ribbon-ongoing {
+  border-color: rgba(232, 162, 128, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 8px 20px -6px rgba(41, 43, 39, 0.48),
+    0 0 12px -3px rgba(166, 95, 69, 0.45);
+}
+
+.avr-status-ribbon-wrap:hover .avr-status-ribbon-ready {
+  border-color: rgba(154, 212, 178, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 8px 20px -6px rgba(41, 43, 39, 0.48),
+    0 0 12px -3px rgba(71, 118, 90, 0.45);
+}
+
+/* Desktop primary navigation hover lift and subtle Terracotta highlight */
+.avr-nav-menu .avr-nav-link {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #292B27;
+  transition:
+    transform 0.4s ease,
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.avr-nav-menu .avr-nav-link:hover {
+  transform: translateY(-10px);
+  background-color: rgba(166, 95, 69, 0.10);
+  color: #A65F45;
+}
+
+.avr-nav-menu .avr-nav-link:focus-visible {
+  outline: 2px solid #A65F45;
+  outline-offset: 3px;
+}
+
+@media (hover: none) {
+  .avr-nav-menu .avr-nav-link:hover {
+    transform: none;
+    background-color: transparent;
+    color: #292B27;
+  }
+
+  .avr-nav-menu .avr-nav-link:active {
+    background-color: rgba(166, 95, 69, 0.10);
+    color: #A65F45;
+  }
+}
+
+/* ========================================
+   AVR HOMES – GLOBAL PILL BUTTON SYSTEM
+======================================== */
+
+@property --avr-angle-1 {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -75deg;
+}
+
+@property --avr-angle-2 {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -45deg;
+}
+
+:root {
+  --avr-primary: #A65F45;
+  --avr-charcoal: #292B27;
+  --avr-ivory: #F5F1E9;
+  --avr-sand: #D8C8B3;
+  --avr-white: #FFFFFF;
+
+  --avr-button-height: 48px;
+  --avr-button-radius: 999px;
+  --avr-button-speed: 400ms;
+  --avr-button-ease: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Wrapper */
+
+.avr-button-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  border-radius: var(--avr-button-radius);
+  max-width: 100%;
+}
+
+.avr-button-wrap-full {
+  display: flex;
+  width: 100%;
+}
+
+/* Shadow */
+
+.avr-button-shadow {
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(41, 43, 39, 0.12);
+  filter: blur(8px);
+  opacity: 0.45;
+  pointer-events: none;
+  transition:
+    opacity var(--avr-button-speed) var(--avr-button-ease),
+    filter var(--avr-button-speed) var(--avr-button-ease);
+}
+
+/* Shared button */
+
+.avr-button {
+  --avr-button-bg: var(--avr-white);
+  --avr-button-text: var(--avr-charcoal);
+  --avr-button-border: var(--avr-sand);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+
+  min-height: var(--avr-button-height);
+  padding: 0 27px;
+
+  border: 1px solid var(--avr-button-border);
+  border-radius: var(--avr-button-radius);
+
+  background: var(--avr-button-bg);
+  color: var(--avr-button-text);
+  text-decoration: none;
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(41, 43, 39, 0.05),
+    0 3px 8px rgba(41, 43, 39, 0.07);
+
+  transition:
+    transform var(--avr-button-speed) var(--avr-button-ease),
+    background var(--avr-button-speed) var(--avr-button-ease),
+    color var(--avr-button-speed) var(--avr-button-ease),
+    border-color var(--avr-button-speed) var(--avr-button-ease),
+    box-shadow var(--avr-button-speed) var(--avr-button-ease);
+}
+
+.avr-button-compact {
+  min-height: 46px;
+  padding: 0 24px;
+}
+
+.avr-button-wrap-full .avr-button {
+  width: 100%;
+}
+
+/* Primary button */
+
+.avr-button-primary {
+  --avr-button-bg: linear-gradient(
+    135deg,
+    #AD6B50,
+    #A65F45 60%,
+    #955139
+  );
+
+  --avr-button-text: #FFFFFF;
+  --avr-button-border: #A65F45;
+
+  background: var(--avr-button-bg);
+  color: var(--avr-button-text);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -2px 3px rgba(65, 30, 20, 0.12),
+    0 3px 8px rgba(41, 43, 39, 0.12);
+}
+
+/* Secondary button */
+
+.avr-button-secondary {
+  --avr-button-bg: #F5F1E9;
+  --avr-button-text: #292B27;
+  --avr-button-border: #D8C8B3;
+
+  background: var(--avr-button-bg);
+  color: var(--avr-button-text);
+}
+
+/* Elegant Glittering Gold Theme — Explore Projects CTA */
+
+@keyframes avr-gold-shimmer {
+  0% {
+    background-position: -180% 0;
+  }
+  45% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+.avr-button-gold {
+  --avr-button-bg: linear-gradient(
+    125deg,
+    #B68322 0%,
+    #DFB54E 28%,
+    #F6DE92 50%,
+    #D4A23A 74%,
+    #A9761B 100%
+  );
+  --avr-button-text: #1B1711;
+  --avr-button-border: #E8C76A;
+
+  background: var(--avr-button-bg);
+  color: var(--avr-button-text);
+  overflow: hidden;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.45);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 250, 224, 0.75),
+    inset 0 -2px 4px rgba(102, 68, 12, 0.28),
+    0 4px 16px rgba(212, 162, 58, 0.34);
+}
+
+.avr-button-gold::before {
+  opacity: 0.92;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 252, 232, 0.25) 40%,
+    rgba(255, 255, 245, 0.82) 50%,
+    rgba(255, 245, 200, 0.3) 58%,
+    transparent 74%
+  );
+  background-size: 240% 100%;
+  animation: avr-gold-shimmer 4.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.avr-button-gold::after {
+  background: conic-gradient(
+    from var(--avr-angle-1),
+    rgba(255, 244, 198, 0.95),
+    rgba(202, 152, 46, 0.45) 25%,
+    rgba(255, 250, 225, 0.98) 50%,
+    rgba(182, 131, 34, 0.4) 75%,
+    rgba(255, 244, 198, 0.95)
+  );
+}
+
+.avr-button-gold:hover {
+  background: linear-gradient(
+    125deg,
+    #C6922B 0%,
+    #EBC460 30%,
+    #FFF0B8 52%,
+    #DFB047 76%,
+    #BA8624 100%
+  );
+  color: #14110C;
+  border-color: #FFF0B8;
+  transform: translateY(-2px) scale(0.99);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 240, 0.85),
+    inset 0 -2px 4px rgba(102, 68, 12, 0.25),
+    0 8px 24px rgba(218, 168, 56, 0.48),
+    0 0 16px rgba(246, 222, 146, 0.36);
+}
+
+.avr-button-gold:focus-visible {
+  outline: 2px solid #F6DE92;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   AVR HOMES – SHARED ANIMATED EXTERNAL CTA
+   (WhatsApp & Watch on YouTube Pill CTAs)
+======================================== */
+
+/* WhatsApp */
+.avr-whatsapp-cta {
+  --cta-bg: #25D366;
+  --cta-text: #FFFFFF;
+  --cta-border: #1DA851;
+  --cta-hover: #1DA851;
+  --cta-highlight: rgba(255, 255, 255, 0.35);
+  --cta-shadow: rgba(29, 168, 81, 0.28);
+}
+
+/* YouTube */
+.avr-youtube-cta {
+  --cta-bg: #FF0000;
+  --cta-text: #FFFFFF;
+  --cta-border: #CC0000;
+  --cta-hover: #CC0000;
+  --cta-highlight: rgba(255, 255, 255, 0.35);
+  --cta-shadow: rgba(204, 0, 0, 0.28);
+}
+
+.avr-whatsapp-button-wrap {
+  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+}
+
+.avr-whatsapp-button-wrap-full {
+  display: flex;
+  width: 100%;
+}
+
+.avr-whatsapp-button-wrap-full .avr-whatsapp-button {
+  width: 100%;
+  padding-inline: clamp(16px, 2vw, 27px);
+  gap: clamp(8px, 1vw, 12px);
+}
+
+.avr-whatsapp-button {
+  --radius: 999px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+
+  min-height: 50px;
+  padding: 0 27px;
+
+  border: 1px solid var(--cta-border);
+  border-radius: var(--radius);
+
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  text-decoration: none;
+
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  overflow: visible;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow:
+    inset 0 1px 2px var(--cta-highlight),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.12),
+    0 3px 10px rgba(41, 43, 39, 0.12);
+
+  transition:
+    transform 350ms cubic-bezier(0.25, 1, 0.5, 1),
+    background 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    color 350ms ease;
+}
+
+/* Glossy highlight sweep */
+
+.avr-whatsapp-button::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    var(--cta-highlight) 48%,
+    transparent 65%
+  );
+
+  background-size: 200% 100%;
+  background-position: 100% 0;
+
+  opacity: 0;
+  transition:
+    opacity 350ms ease,
+    background-position 550ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Animated outline ring */
+
+.avr-whatsapp-outline {
+  position: absolute;
+  inset: -3px;
+  padding: 2px;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms ease;
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.avr-whatsapp-outline::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+
+  background: conic-gradient(
+    from 180deg,
+    transparent 55%,
+    var(--cta-highlight) 74%,
+    rgba(255, 255, 255, 0.85) 82%,
+    var(--cta-bg) 90%,
+    transparent 100%
+  );
+
+  animation: avr-whatsapp-spin 2s linear infinite;
+  animation-play-state: paused;
+}
+
+@keyframes avr-whatsapp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Official Platform Icon */
+
+.avr-whatsapp-icon {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--cta-text);
+  transition: transform 350ms ease;
+}
+
+.avr-whatsapp-icon svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+/* Staggered Character Label */
+
+.avr-whatsapp-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.avr-whatsapp-label span {
+  display: inline-block;
+  animation: none;
+  transition: color 250ms ease;
+}
+
+/* External Link Arrow */
+
+.avr-whatsapp-arrow {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--cta-text);
+  flex-shrink: 0;
+  transition: transform 300ms ease;
+}
+
+/* Hover */
+
+.avr-whatsapp-button:hover {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: var(--cta-text);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    inset 0 1px 2px var(--cta-highlight),
+    0 7px 18px var(--cta-shadow);
+}
+
+.avr-whatsapp-button:hover::before {
+  opacity: 1;
+  background-position: 0 0;
+}
+
+.avr-whatsapp-button:hover .avr-whatsapp-outline {
+  opacity: 1;
+}
+
+.avr-whatsapp-button:hover .avr-whatsapp-outline::before {
+  animation-play-state: running;
+}
+
+.avr-whatsapp-button:hover .avr-whatsapp-icon {
+  transform: scale(1.12);
+}
+
+.avr-whatsapp-button:hover .avr-whatsapp-arrow {
+  transform: translate(3px, -3px);
+}
+
+.avr-whatsapp-button:hover .avr-whatsapp-label span {
+  animation: avr-whatsapp-wave 450ms ease both;
+  animation-delay: calc(var(--i) * 20ms);
+}
+
+@keyframes avr-whatsapp-wave {
+  30% {
+    transform: translateY(3px);
+  }
+  60% {
+    transform: translateY(-2px);
+    color: var(--cta-text);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Pressed state */
+
+.avr-whatsapp-button:active {
+  transform: scale(0.97);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.avr-whatsapp-button:active::before {
+  background-position: 50% 50%;
+}
+
+/* Keyboard accessibility */
+
+.avr-whatsapp-button:focus-visible {
+  outline: 2px solid var(--cta-bg);
+  outline-offset: 4px;
+}
+
+/* Touch */
+
+@media (hover: none) and (pointer: coarse) {
+  .avr-whatsapp-button:hover {
+    transform: none;
+  }
+
+  .avr-whatsapp-button:active {
+    transform: scale(0.97);
+  }
+
+  .avr-whatsapp-button::before {
+    display: none;
+  }
+}
+
+/* Button text & inline icon content */
+
+.avr-button > span {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .avr-button {
+    padding-block: 10px;
+  }
+
+  .avr-button > span {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
+
+/* Glossy highlight */
+
+.avr-button::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.25) 48%,
+    transparent 65%
+  );
+
+  background-size: 200% 100%;
+  background-position: 100% 0;
+
+  opacity: 0;
+  transition:
+    opacity var(--avr-button-speed) ease,
+    background-position 550ms var(--avr-button-ease);
+}
+
+/* Animated border */
+
+.avr-button::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from var(--avr-angle-1),
+    rgba(166, 95, 69, 0.85),
+    transparent 20% 40%,
+    rgba(216, 200, 179, 0.9) 50%,
+    transparent 65% 85%,
+    rgba(166, 95, 69, 0.85)
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  transition: --avr-angle-1 500ms ease;
+}
+
+/* Primary hover */
+
+.avr-button-primary:hover {
+  background: linear-gradient(
+    135deg,
+    #B47458,
+    #A65F45
+  );
+
+  transform: translateY(-1px) scale(0.985);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.28),
+    0 5px 14px rgba(166, 95, 69, 0.20);
+}
+
+/* Secondary hover (also supports group-hover on clickable ProjectCard) */
+
+.avr-button-secondary:hover,
+.group:hover .avr-button-card-cta.avr-button-secondary {
+  background: #FFFFFF;
+  color: #A65F45;
+  border-color: #A65F45;
+
+  transform: translateY(-1px) scale(0.985);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 5px 14px rgba(41, 43, 39, 0.09);
+}
+
+/* Hover animation */
+
+.avr-button:hover::before,
+.group:hover .avr-button-card-cta::before {
+  opacity: 1;
+  background-position: 0 0;
+}
+
+.avr-button:hover::after,
+.group:hover .avr-button-card-cta::after {
+  --avr-angle-1: -125deg;
+}
+
+.avr-button-wrap:has(.avr-button:hover) .avr-button-shadow,
+.group:hover .avr-button-wrap:has(.avr-button-card-cta) .avr-button-shadow {
+  opacity: 0.7;
+  filter: blur(10px);
+}
+
+/* Pressed state */
+
+.avr-button:active {
+  transform: scale(0.96) translateY(1px);
+
+  box-shadow:
+    inset 0 2px 4px rgba(41, 43, 39, 0.14),
+    0 1px 3px rgba(41, 43, 39, 0.08);
+}
+
+.avr-button:active::after {
+  --avr-angle-1: -75deg;
+}
+
+.avr-button:active::before {
+  background-position: 50% 50%;
+}
+
+/* Focus accessibility */
+
+.avr-button:focus-visible {
+  outline: 2px solid #A65F45;
+  outline-offset: 4px;
+}
+
+/* Disabled */
+
+.avr-button:disabled,
+.avr-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading state */
+
+.avr-button[aria-busy="true"] {
+  cursor: wait;
+}
+
+/* Touch devices */
+
+@media (hover: none) and (pointer: coarse) {
+  .avr-button:hover,
+  .group:hover .avr-button-card-cta.avr-button-secondary {
+    transform: none;
+  }
+
+  .avr-button:active {
+    transform: scale(0.97);
+  }
+
+  .avr-button::before {
+    display: none;
+  }
+}
+
+/* ========================================
+   AVR HOMES – EXPANDABLE SOCIAL BUTTONS
+   (Facebook, Instagram, YouTube)
+======================================== */
+
+.avr-social-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.avr-facebook {
+  --social-color: #1877F2;
+  --social-hover: #166FE5;
+}
+
+.avr-instagram {
+  --social-color: #C13584;
+  --social-hover: #E1306C;
+}
+
+.avr-youtube {
+  --social-color: #FF0033;
+  --social-hover: #E60023;
+}
+
+.avr-social-button {
+  width: 48px;
+  height: 48px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: var(--social-color);
+  color: #FFFFFF;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow:
+    2px 2px 8px rgba(0, 0, 0, 0.12),
+    0 2px 3px rgba(255, 255, 255, 0.18) inset,
+    0 -2px 3px rgba(0, 0, 0, 0.12) inset;
+
+  transition:
+    width 350ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-radius 350ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.avr-social-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #FFFFFF;
+  z-index: 2;
+}
+
+.avr-social-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  display: block;
+}
+
+.avr-youtube .avr-youtube-play {
+  fill: var(--social-color);
+  transition: fill 300ms ease;
+}
+
+.avr-youtube:hover .avr-youtube-play {
+  fill: var(--social-hover);
+}
+
+.avr-social-label {
+  white-space: nowrap;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+
+  opacity: 0;
+  transform: translateX(12px);
+
+  transition:
+    opacity 250ms ease,
+    transform 350ms ease;
+
+  padding-right: 18px;
+}
+
+/* Hover expansion */
+
+.avr-social-button:hover {
+  width: 155px;
+  border-radius: 999px;
+  background: var(--social-hover);
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.15);
+}
+
+.avr-social-button:hover .avr-social-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Keyboard accessibility */
+
+.avr-social-button:focus-visible {
+  outline: 2px solid #A65F45;
+  outline-offset: 4px;
+}
+
+/* Touch devices */
+
+@media (hover: none) and (pointer: coarse) {
+  .avr-social-button,
+  .avr-social-button:hover {
+    width: 48px;
+    border-radius: 50%;
+  }
+
+  .avr-social-label {
+    display: none;
+  }
+}
+
+/* ========================================
+   AVR HOMES – FOOTER PRIVACY POLICY BADGE POP LINK
+======================================== */
+
+.badgepop-link {
+  position: relative;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #F5F1E9;
+  text-decoration: none;
+  line-height: 1.1;
+  padding: 6px 2px;
+  z-index: 1;
+  transition: color 0.25s ease, transform 0.18s ease;
+}
+
+.badgepop-link:hover,
+.badgepop-link:focus-visible {
+  color: #FFFFFF;
+}
+
+.badgepop-link:focus-visible {
+  outline: 2px solid #D8C8B3;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.badgepop-link .badgepop-text {
+  position: relative;
+  z-index: 3;
+  border-bottom: 1px solid rgba(216, 200, 179, 0.55);
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease;
+}
+
+.badgepop-link:hover .badgepop-text,
+.badgepop-link:focus-visible .badgepop-text {
+  border-bottom-color: #D8C8B3;
+}
+
+.badgepop-link .badgepop-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(.7);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #A65F45, #8B4D36);
+  border: 1px solid rgba(216, 200, 179, 0.55);
+  color: #F5F1E9;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(166, 95, 69, .36);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: badgePopAuto 3s ease-in-out infinite;
+}
+
+.badgepop-link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  height: 160%;
+  transform: translate(-50%, -50%) scale(.85);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(166, 95, 69, .28),
+    rgba(216, 200, 179, .14),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: badgeGlowAuto 3s ease-in-out infinite;
+}
+
+@keyframes badgePopAuto {
+  0%, 78%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.7);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, -145%) scale(1.02);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(-50%, -132%) scale(1);
+  }
+}
+
+@keyframes badgeGlowAuto {
+  0%, 78%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.85);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(-50%, -88%) scale(1.08);
+  }
+}
+
+.badgepop-link:hover .badgepop-badge,
+.badgepop-link:focus-visible .badgepop-badge {
+  animation: badgePopHover .55s ease forwards;
+}
+
+.badgepop-link:hover::before,
+.badgepop-link:focus-visible::before {
+  animation: badgeGlowHover .55s ease forwards;
+}
+
+@keyframes badgePopHover {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -152%) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -136%) scale(1);
+  }
+}
+
+@keyframes badgeGlowHover {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -90%) scale(1.12);
+  }
+}
+
+.badgepop-link:active {
+  transform: scale(.96);
+}
+
+.badgepop-link:active .badgepop-badge {
+  animation: badgePopClick .28s ease;
+}
+
+.badgepop-link:active::before {
+  animation: badgeGlowClick .28s ease;
+}
+
+@keyframes badgePopClick {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -136%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -150%) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -136%) scale(1);
+  }
+}
+
+@keyframes badgeGlowClick {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -90%) scale(1.12);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -90%) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -90%) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .avr-social-button,
+  .avr-social-label {
+    transition: none;
+  }
+  .avr-button,
+  .avr-button::before,
+  .avr-button::after,
+  .avr-button-gold::before,
+  .avr-button-shadow,
+  .avr-button-wrap,
+  .avr-whatsapp-button,
+  .avr-whatsapp-button *,
+  .avr-whatsapp-outline::before {
+    transition: none !important;
+    animation: none !important;
+  }
+  .avr-button:hover,
+  .avr-button:active,
+  .avr-whatsapp-button:hover,
+  .avr-whatsapp-button:active,
+  .group:hover .avr-button-card-cta.avr-button-secondary {
+    transform: none;
+  }
+  .avr-nav-menu .avr-nav-link {
+    transition: none;
+  }
+  .avr-nav-menu .avr-nav-link:hover {
+    transform: none;
+  }
+  .avr-status-ribbon,
+  .avr-status-ribbon::after {
+    animation: none !important;
+  }
+  .avr-card3d-stage {
+    perspective: none;
+  }
+  .avr-card3d,
+  .avr-card3d-frame,
+  .avr-card3d-media,
+  .avr-card3d-badge,
+  .avr-card3d-body,
+  .avr-card3d-cta,
+  .avr-card3d-sheen,
+  .avr-card3d-zoom {
+    transform: none !important;
+    transform-style: flat !important;
+  }
+  .avr-reviews-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.5rem;
+  }
+  .avr-reviews-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .avr-reviews-clone {
+    display: none !important;
+  }
+  .badgepop-link,
+  .badgepop-link .badgepop-badge,
+  .badgepop-link::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .badgepop-link:active {
+    transform: none !important;
+  }
+  .badgepop-link .badgepop-badge,
+  .badgepop-link::before {
+    opacity: 0 !important;
+  }
+}
