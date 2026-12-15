@@ -60,6 +60,23 @@ function createReferenceId(): string {
   return `avr-${Date.now().toString(36)}`;
 }
 
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs = 10000,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timerId = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      ...init,
+      signal: controller.signal,
+    });
+  } finally {
+    window.clearTimeout(timerId);
+  }
+}
+
 export function EnquiryModal() {
   const { modalState, closeEnquiry, grantFloorPlanAccess } = useEnquiry();
   const [fullName, setFullName] = useState('');
@@ -188,57 +205,46 @@ export function EnquiryModal() {
     setSubmitting(true);
 
     try {
-      const formSubmitPromise = fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: submittedName,
-          phone: submittedPhone,
-          email: submittedEmail,
-          project: displayProjectName,
-          projectSlug: selectedSlug,
-          enquiryType: actionLabel,
-          page: modalState.originatingPage,
-          message: submittedMessage || '(No additional message provided)',
-          _subject: `AVR HOMES ${actionLabel} — ${displayProjectName}`,
-          _replyto: submittedEmail,
-          _template: 'table',
-          _honey: companyWebsite,
-          _captcha: 'false',
-        }),
-      });
-
-      const localApiPromise = fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: submittedName,
-          phone: submittedPhone,
-          email: submittedEmail,
-          projectSlug: selectedSlug,
-          originatingPage: modalState.originatingPage,
-          actionSource: modalState.actionSource,
-          message: submittedMessage,
-          companyWebsite,
-          formOpenedAt,
-        }),
-      }).catch(() => null);
-
-      const [formSubmitRes, localApiRes] = await Promise.all([formSubmitPromise, localApiPromise]);
-
-      const formSubmitData = (await formSubmitRes.json().catch(() => ({}))) as {
-        success?: boolean | string;
-        message?: string;
+      const payload = {
+        fullName: submittedName,
+        phone: submittedPhone,
+        email: submittedEmail,
+        projectSlug: selectedSlug,
+        projectName: displayProjectName,
+        enquiryType: actionLabel,
+        originatingPage: modalState.originatingPage,
+        actionSource: modalState.actionSource,
+        message: submittedMessage,
+        companyWebsite,
+        formOpenedAt,
       };
-      const formSubmitOk =
-        formSubmitRes.ok &&
-        (formSubmitData.success === true ||
-          formSubmitData.success === 'true' ||
-          (typeof formSubmitData.message === 'string' &&
-            formSubmitData.message.toLowerCase().includes('success')));
+
+      const [phpRes, localApiRes] = await Promise.all([
+        fetchWithTimeout(
+          '/api/send-enquiry.php',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          },
+          8000,
+        ).catch(() => null),
+        fetchWithTimeout(
+          '/api/enquiries',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          },
+          6000,
+        ).catch(() => null),
+      ]);
+
+      let phpDelivered = false;
+      if (phpRes && phpRes.ok) {
+        const phpData = (await phpRes.json().catch(() => null)) as { ok?: boolean } | null;
+        phpDelivered = Boolean(phpData?.ok);
+      }
 
       let localData: {
         ok?: boolean;
@@ -260,10 +266,56 @@ export function EnquiryModal() {
         localData = await localApiRes.json().catch(() => null);
       }
 
-      if (!formSubmitOk) {
+      let formSubmitOk = false;
+      let formSubmitErrorMessage = '';
+
+      if (!phpDelivered) {
+        const fsBody = new FormData();
+        fsBody.append('name', submittedName);
+        fsBody.append('phone', submittedPhone);
+        fsBody.append('email', submittedEmail);
+        fsBody.append('project', displayProjectName);
+        fsBody.append('projectSlug', selectedSlug);
+        fsBody.append('enquiryType', actionLabel);
+        fsBody.append('page', modalState.originatingPage);
+        fsBody.append('message', submittedMessage || '(No additional message provided)');
+        fsBody.append('_subject', `AVR HOMES ${actionLabel} — ${displayProjectName}`);
+        fsBody.append('_replyto', submittedEmail);
+        fsBody.append('_template', 'table');
+        fsBody.append('_honey', companyWebsite);
+        fsBody.append('_captcha', 'false');
+
+        const formSubmitRes = await fetchWithTimeout(
+          FORMSUBMIT_ENDPOINT,
+          {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: fsBody,
+          },
+          10000,
+        ).catch(() => null);
+
+        if (formSubmitRes) {
+          const formSubmitData = (await formSubmitRes.json().catch(() => ({}))) as {
+            success?: boolean | string;
+            message?: string;
+          };
+          formSubmitOk =
+            formSubmitRes.ok &&
+            (formSubmitData.success === true ||
+              formSubmitData.success === 'true' ||
+              (typeof formSubmitData.message === 'string' &&
+                formSubmitData.message.toLowerCase().includes('success')));
+          if (!formSubmitOk && typeof formSubmitData.message === 'string') {
+            formSubmitErrorMessage = formSubmitData.message;
+          }
+        }
+      }
+
+      if (!phpDelivered && !formSubmitOk && !localData?.ok) {
         setServerError(
-          formSubmitData.message ||
-            'Could not submit your request right now. Please try again or call +91 73972 87999.',
+          formSubmitErrorMessage ||
+            'Email delivery timed out. Please try again or reach us directly on +91 73972 87999 or sales@avrhomes.in.',
         );
         return;
       }
