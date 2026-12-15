@@ -2,13 +2,12 @@
   "name": "react-example",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
   "scripts": {
     "dev": "node ./node_modules/tsx/dist/cli.mjs server.ts",
-    "start": "node server.cjs",
-    "build": "node ./node_modules/vite/bin/vite.js build && node ./node_modules/esbuild/bin/esbuild server.ts --bundle --platform=node --format=cjs --packages=external --define:globalThis.__AVR_PRODUCTION_BUNDLE__=true --outfile=server.cjs",
+    "start": "node app.js",
+    "build": "node ./node_modules/vite/bin/vite.js build && node ./node_modules/esbuild/bin/esbuild server.ts --bundle --platform=node --format=cjs --external:vite --external:pg-native --define:globalThis.__AVR_PRODUCTION_BUNDLE__=true --outfile=app.js",
     "preview": "node ./node_modules/vite/bin/vite.js preview",
-    "clean": "rm -rf dist server.cjs",
+    "clean": "rm -rf dist app.js",
     "lint": "node ./node_modules/typescript/bin/tsc --noEmit"
   },
   "dependencies": {

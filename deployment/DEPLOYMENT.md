@@ -10,18 +10,17 @@ npm run build
 npm start
 ```
 
-### Deploying to cPanel (Setup Node.js App)
+### Deploying to cPanel (Application Manager)
 
-1. Place the application files in a folder outside `public_html` (e.g., `/home/<user>/avrhomes`).
-2. In cPanel **Setup Node.js App**:
-   - **Node.js version**: Select `22` (or `20.19+` if running `npm run build` on the server, as `vite` 8 requires Node `^20.19.0 || >=22.12.0`).
-   - **Application mode**: `Production`
-   - **Application root**: `avrhomes` (the folder path from step 1)
-   - **Application startup file**: `server.cjs`
-3. Click **Run NPM Install**.
-4. Ensure `dist/` is built:
-   - Either run `npm run build` in the cPanel Node.js terminal/SSH, **or** run `npm run build` locally and upload the generated `dist/` folder alongside the repo.
-5. Add your environment variables (`NODE_ENV=production`, `DATABASE_URL`, `SITE_BASE_URL`, `VITE_GOOGLE_MAPS_API_KEY`, etc.) in the Node.js App settings, then click **Restart**.
+1. Place the application files in a folder outside `public_html` (e.g., `/home1/<user>/avrhomes`).
+2. `npm run build` outputs:
+   - `dist/` — compiled React/Vite client assets
+   - `app.js` — standalone CommonJS Phusion Passenger startup bundle (`express`, `dotenv`, and `pg` bundled in; no `node_modules` needed at runtime)
+3. In cPanel **Application Manager**:
+   - Register the application pointing to your folder (e.g., `avrhomes`).
+   - cPanel Phusion Passenger automatically boots `app.js` in production mode.
+4. Make sure `dist/`, `app.js`, `public/brochures/`, and `server/private-assets/` are present in that folder (upload a `.zip` via File Manager if Terminal/Git is unavailable).
+5. Add your production environment variables (`.env` in the app root or via Application Manager env vars: `DATABASE_URL`, `SITE_BASE_URL`, `VITE_GOOGLE_MAPS_API_KEY`, etc.), then create/touch `tmp/restart.txt` inside the app folder to restart Passenger.
 
 > **Note on Serverless Hosting (Vercel / Cloud Run):**
 > Local file storage (`data/leads.json`) is **for local development only** and is NOT persistent across serverless cold starts or container restarts. Always configure `DATABASE_URL` pointing to Supabase PostgreSQL (or Cloud SQL / Neon) in production.

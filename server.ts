@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import './server/bootstrap.ts';
 import express from 'express';
 import path from 'path';
 import { securityHeaders } from './server/middleware/security.ts';
