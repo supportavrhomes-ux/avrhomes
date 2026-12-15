@@ -1,7 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import { securityHeaders } from './server/middleware/security.ts';
 import enquiryRoutes from './server/routes/enquiries.ts';
 import brochureRoutes from './server/routes/brochures.ts';
@@ -9,8 +8,14 @@ import floorPlanRoutes from './server/routes/floorPlans.ts';
 import googleReviewsRoutes from './server/routes/googleReviews.ts';
 import { getStorageMode } from './server/database/leadStore.ts';
 
-const PORT = Number(process.env.PORT) || 3000;
-const isProduction = process.env.NODE_ENV === 'production';
+const rawPort = process.env.PORT?.trim();
+const PORT: number | string = rawPort ? (/^\d+$/.test(rawPort) ? Number(rawPort) : rawPort) : 3000;
+const isBundledServer = Boolean(
+  (globalThis as { __AVR_PRODUCTION_BUNDLE__?: boolean }).__AVR_PRODUCTION_BUNDLE__,
+);
+const isProduction =
+  process.env.NODE_ENV === 'production' ||
+  (isBundledServer && process.env.NODE_ENV !== 'development');
 
 async function startServer() {
   const app = express();
@@ -65,6 +70,7 @@ async function startServer() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -72,11 +78,18 @@ async function startServer() {
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const onListen = () => {
+    const endpoint = typeof PORT === 'number' ? `http://0.0.0.0:${PORT}` : PORT;
     console.log(
-      `[AVR HOMES] Server listening on http://0.0.0.0:${PORT} (${isProduction ? 'production' : 'development'}, leads: ${getStorageMode()})`,
+      `[AVR HOMES] Server listening on ${endpoint} (${isProduction ? 'production' : 'development'}, leads: ${getStorageMode()})`,
     );
-  });
+  };
+
+  if (typeof PORT === 'number') {
+    app.listen(PORT, '0.0.0.0', onListen);
+  } else {
+    app.listen(PORT, onListen);
+  }
 }
 
 startServer().catch((err) => {

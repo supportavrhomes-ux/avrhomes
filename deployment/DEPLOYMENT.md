@@ -10,6 +10,19 @@ npm run build
 npm start
 ```
 
+### Deploying to cPanel (Setup Node.js App)
+
+1. Place the application files in a folder outside `public_html` (e.g., `/home/<user>/avrhomes`).
+2. In cPanel **Setup Node.js App**:
+   - **Node.js version**: Select `22` (or `20.19+` if running `npm run build` on the server, as `vite` 8 requires Node `^20.19.0 || >=22.12.0`).
+   - **Application mode**: `Production`
+   - **Application root**: `avrhomes` (the folder path from step 1)
+   - **Application startup file**: `server.cjs`
+3. Click **Run NPM Install**.
+4. Ensure `dist/` is built:
+   - Either run `npm run build` in the cPanel Node.js terminal/SSH, **or** run `npm run build` locally and upload the generated `dist/` folder alongside the repo.
+5. Add your environment variables (`NODE_ENV=production`, `DATABASE_URL`, `SITE_BASE_URL`, `VITE_GOOGLE_MAPS_API_KEY`, etc.) in the Node.js App settings, then click **Restart**.
+
 > **Note on Serverless Hosting (Vercel / Cloud Run):**
 > Local file storage (`data/leads.json`) is **for local development only** and is NOT persistent across serverless cold starts or container restarts. Always configure `DATABASE_URL` pointing to Supabase PostgreSQL (or Cloud SQL / Neon) in production.
 
