@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node ./node_modules/tsx/dist/cli.mjs server.ts",
     "start": "node app.js",
-    "build": "node ./node_modules/vite/bin/vite.js build && node ./node_modules/esbuild/bin/esbuild server.ts --bundle --platform=node --format=cjs --external:vite --external:pg-native --define:globalThis.__AVR_PRODUCTION_BUNDLE__=true --outfile=app.js",
+    "build": "node ./node_modules/vite/bin/vite.js build && node scripts/build-server.cjs",
     "preview": "node ./node_modules/vite/bin/vite.js preview",
     "clean": "rm -rf dist app.js",
     "lint": "node ./node_modules/typescript/bin/tsc --noEmit"
