@@ -36,8 +36,8 @@ export const OFFICIAL_SOCIAL_PROFILES: OfficialSocialProfile[] = [
   },
   {
     platform: 'Instagram',
-    handle: '@avr_homes',
-    url: 'https://www.instagram.com/avr_homes/',
+    handle: '@avr__homes',
+    url: 'https://www.instagram.com/avr__homes/',
     accessNote: 'Follow on Instagram for visual reels and site updates.',
   },
   {

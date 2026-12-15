@@ -87,9 +87,9 @@ export const CORPORATE_CONFIG = {
   socials: [
     {
       name: 'Instagram',
-      handle: '@avr_homes',
-      href: 'https://www.instagram.com/avr_homes/',
-      ariaLabel: 'AVR HOMES official Instagram (@avr_homes)',
+      handle: '@avr__homes',
+      href: 'https://www.instagram.com/avr__homes/',
+      ariaLabel: 'AVR HOMES official Instagram (@avr__homes)',
     },
     {
       name: 'Facebook',

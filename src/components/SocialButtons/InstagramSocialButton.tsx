@@ -2,7 +2,7 @@ import { CORPORATE_CONFIG } from '../../config/siteConfig';
 
 const INSTAGRAM_URL =
   CORPORATE_CONFIG.socials.find((s) => s.name === 'Instagram')?.href ??
-  'https://www.instagram.com/avr_homes/';
+  'https://www.instagram.com/avr__homes/';
 
 export function InstagramSocialButton() {
   return (
