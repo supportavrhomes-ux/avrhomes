@@ -56,11 +56,16 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
       try {
         const fetched = await Promise.all(
           accessGrant.plans.map(async (plan) => {
-            const response = await fetch(plan.endpoint, {
-              headers: {
-                Authorization: `Bearer ${accessGrant.token}`,
-              },
-            });
+            const response = await fetch(
+              plan.endpoint,
+              plan.endpoint.startsWith('/api/')
+                ? {
+                    headers: {
+                      Authorization: `Bearer ${accessGrant.token}`,
+                    },
+                  }
+                : undefined,
+            );
             if (!response.ok) {
               throw new Error(`HTTP_${response.status}`);
             }

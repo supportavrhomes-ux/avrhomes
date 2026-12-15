@@ -30,6 +30,35 @@ interface SubmissionResult {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/sales@avrhomes.in';
+
+const STATIC_BROCHURE_MAP: Record<string, { url: string; filename: string }> = {
+  'avr-aura': { url: '/brochures/aura/AVR-Aura-Brochure.pdf', filename: 'AVR-Aura-Brochure.pdf' },
+  'avr-lorex': { url: '/brochures/lorex/AVR-Lorex-Brochure.pdf', filename: 'AVR-Lorex-Brochure.pdf' },
+  'avr-luxe': { url: '/brochures/luxe/AVR-Luxe-Brochure.pdf', filename: 'AVR-Luxe-Brochure.pdf' },
+  'avr-vista': { url: '/brochures/vista/AVR-Vista-Brochure.pdf', filename: 'AVR-Vista-Brochure.pdf' },
+  'avr-grand': { url: '/brochures/grand/AVR-Grand-Brochure.pdf', filename: 'AVR-Grand-Brochure.pdf' },
+  'avr-pansy': { url: '/brochures/pansy/AVR-Pansy-Brochure.pdf', filename: 'AVR-Pansy-Brochure.pdf' },
+  'avr-malar-enclave': {
+    url: '/brochures/malar-enclave/AVR-Malar-Enclave-Brochure.pdf',
+    filename: 'AVR-Malar-Enclave-Brochure.pdf',
+  },
+  'avr-duplex-villa': {
+    url: '/brochures/duplex-villa/AVR-Duplex-Villa-Brochure.pdf',
+    filename: 'AVR-Duplex-Villa-Brochure.pdf',
+  },
+  'avr-paradise': {
+    url: '/brochures/paradise/AVR-Paradise-Brochure.pdf',
+    filename: 'AVR-Paradise-Brochure.pdf',
+  },
+};
+
+function createReferenceId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `avr-${Date.now().toString(36)}`;
+}
 
 export function EnquiryModal() {
   const { modalState, closeEnquiry, grantFloorPlanAccess } = useEnquiry();
@@ -129,6 +158,16 @@ export function EnquiryModal() {
     e.preventDefault();
     setServerError(null);
 
+    if (companyWebsite.trim().length > 0) {
+      setServerError('Spam check failed. Please submit the form normally.');
+      return;
+    }
+
+    if (Date.now() - formOpenedAt < 800) {
+      setServerError('Submission was too fast. Please review your details and submit again.');
+      return;
+    }
+
     const errors = validateClient();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
@@ -139,12 +178,40 @@ export function EnquiryModal() {
     const submittedPhone = phone.trim();
     const submittedEmail = email.trim();
     const submittedMessage = message.trim();
+    const actionLabel = isBrochure
+      ? 'Brochure Download'
+      : isFloorPlan
+        ? 'Floor Plan Request'
+        : 'Project / Site Visit Enquiry';
 
     setFieldErrors({});
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/enquiries', {
+      const formSubmitPromise = fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: submittedName,
+          phone: submittedPhone,
+          email: submittedEmail,
+          project: displayProjectName,
+          projectSlug: selectedSlug,
+          enquiryType: actionLabel,
+          page: modalState.originatingPage,
+          message: submittedMessage || '(No additional message provided)',
+          _subject: `AVR HOMES ${actionLabel} — ${displayProjectName}`,
+          _replyto: submittedEmail,
+          _template: 'table',
+          _honey: companyWebsite,
+          _captcha: 'false',
+        }),
+      });
+
+      const localApiPromise = fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -158,54 +225,118 @@ export function EnquiryModal() {
           companyWebsite,
           formOpenedAt,
         }),
-      });
+      }).catch(() => null);
 
-      const data = await response.json();
+      const [formSubmitRes, localApiRes] = await Promise.all([formSubmitPromise, localApiPromise]);
 
-      if (!response.ok || !data.ok) {
-        if (data.fieldErrors) {
-          setFieldErrors(data.fieldErrors);
-        }
-        setServerError(data.error || 'Could not submit your request. Please try again.');
+      const formSubmitData = (await formSubmitRes.json().catch(() => ({}))) as {
+        success?: boolean | string;
+        message?: string;
+      };
+      const formSubmitOk =
+        formSubmitRes.ok &&
+        (formSubmitData.success === true ||
+          formSubmitData.success === 'true' ||
+          (typeof formSubmitData.message === 'string' &&
+            formSubmitData.message.toLowerCase().includes('success')));
+
+      let localData: {
+        ok?: boolean;
+        leadId?: string;
+        projectSlug?: string;
+        projectName?: string;
+        actionSource?: LeadActionSource;
+        brochureDownloadUrl?: string | null;
+        brochureFilename?: string | null;
+        floorPlanAccess?: {
+          projectSlug: string;
+          token: string;
+          expiresAt: string;
+          plans: Array<{ id: string; label: string; endpoint: string }>;
+        } | null;
+      } | null = null;
+
+      if (localApiRes && localApiRes.ok) {
+        localData = await localApiRes.json().catch(() => null);
+      }
+
+      if (!formSubmitOk) {
+        setServerError(
+          formSubmitData.message ||
+            'Could not submit your request right now. Please try again or call +91 73972 87999.',
+        );
         return;
       }
 
+      const resolvedSlug = localData?.projectSlug || selectedSlug;
+      const resolvedProjectName = localData?.projectName || displayProjectName;
+      const resolvedActionSource = localData?.actionSource || modalState.actionSource;
+      const resolvedLeadId = localData?.leadId || createReferenceId();
+
+      const staticBrochure = STATIC_BROCHURE_MAP[resolvedSlug];
+      const brochureDownloadUrl =
+        resolvedActionSource === 'brochure_download'
+          ? localData?.brochureDownloadUrl || staticBrochure?.url || null
+          : null;
+      const brochureFilename =
+        resolvedActionSource === 'brochure_download'
+          ? localData?.brochureFilename || staticBrochure?.filename || null
+          : null;
+
+      const fallbackFloorPlanAccess =
+        resolvedActionSource === 'floor_plan_view' &&
+        activeProject?.floorPlanMeta?.available &&
+        activeProject.floorPlanMeta.previews?.length
+          ? {
+              projectSlug: resolvedSlug,
+              token: 'static-formsubmit',
+              expiresAt: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
+              plans: activeProject.floorPlanMeta.previews.map((preview) => ({
+                id: preview.id,
+                label: preview.label,
+                endpoint: preview.previewSrc,
+              })),
+            }
+          : null;
+
+      const resolvedFloorPlanAccess =
+        localData?.floorPlanAccess &&
+        typeof localData.floorPlanAccess.token === 'string' &&
+        Array.isArray(localData.floorPlanAccess.plans)
+          ? localData.floorPlanAccess
+          : fallbackFloorPlanAccess;
+
       const whatsappUrl =
-        data.actionSource === 'brochure_download'
+        resolvedActionSource === 'brochure_download'
           ? buildBrochureWhatsAppUrl({
               customerName: submittedName,
               customerPhone: submittedPhone,
               customerEmail: submittedEmail,
-              projectName: data.projectName || displayProjectName,
+              projectName: resolvedProjectName,
             })
           : null;
 
       const confirmed: SubmissionResult = {
-        leadId: data.leadId,
-        projectSlug: data.projectSlug,
-        projectName: data.projectName,
-        actionSource: data.actionSource,
-        brochureDownloadUrl: data.brochureDownloadUrl,
-        brochureFilename: data.brochureFilename,
+        leadId: resolvedLeadId,
+        projectSlug: resolvedSlug,
+        projectName: resolvedProjectName,
+        actionSource: resolvedActionSource,
+        brochureDownloadUrl,
+        brochureFilename,
         whatsappUrl,
-        floorPlanCount: Array.isArray(data.floorPlanAccess?.plans)
-          ? data.floorPlanAccess.plans.length
+        floorPlanCount: Array.isArray(resolvedFloorPlanAccess?.plans)
+          ? resolvedFloorPlanAccess.plans.length
           : 0,
       };
       setResult(confirmed);
 
-      if (
-        confirmed.actionSource === 'floor_plan_view' &&
-        data.floorPlanAccess &&
-        typeof data.floorPlanAccess.token === 'string' &&
-        Array.isArray(data.floorPlanAccess.plans)
-      ) {
+      if (confirmed.actionSource === 'floor_plan_view' && resolvedFloorPlanAccess) {
         grantFloorPlanAccess({
-          projectSlug: data.floorPlanAccess.projectSlug,
-          leadId: data.leadId,
-          token: data.floorPlanAccess.token,
-          expiresAt: data.floorPlanAccess.expiresAt,
-          plans: data.floorPlanAccess.plans,
+          projectSlug: resolvedFloorPlanAccess.projectSlug,
+          leadId: resolvedLeadId,
+          token: resolvedFloorPlanAccess.token,
+          expiresAt: resolvedFloorPlanAccess.expiresAt,
+          plans: resolvedFloorPlanAccess.plans,
         });
       }
 
@@ -228,7 +359,7 @@ export function EnquiryModal() {
       setMessage('');
       setWhatsappConsent(false);
     } catch {
-      setServerError('Network error while saving your enquiry. Please try again or call +91 73972 87999.');
+      setServerError('Network error while sending your enquiry. Please try again or call +91 73972 87999.');
     } finally {
       setSubmitting(false);
     }
