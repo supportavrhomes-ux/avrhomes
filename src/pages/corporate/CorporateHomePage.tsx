@@ -134,7 +134,7 @@ export function CorporateHomePage() {
               <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 min-h-[580px] sm:min-h-[640px] lg:min-h-[720px] xl:min-h-[780px] flex items-center py-20 md:py-24">
                 <div className="max-w-xl lg:max-w-2xl">
                   <RevealText immediate delay={0.05}>
-                    <EditorialRule label="AVR HOMES · Chennai · Since 2011" dark />
+                    <EditorialRule label="AVR HOMES · Since 2011" dark />
                   </RevealText>
 
                   <div className="mt-6 font-serif font-light leading-[1.12] tracking-[0.02em]">
