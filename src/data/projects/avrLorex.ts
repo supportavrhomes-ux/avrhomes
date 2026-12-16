@@ -55,7 +55,7 @@ export const avrLorex: ProjectData = {
     { title: 'Biometric Security Entrance', icon: 'fingerprint' },
     { title: 'Video Door Calling System', icon: 'video' },
     { title: 'Smart Door Lock', icon: 'lock' },
-    { title: 'Borewell and Sump Water Connection with Automatic Control', icon: 'droplet' },
+    { title: 'Borewell and Sump Water Connection', icon: 'droplet' },
     { title: 'Rainwater Harvesting System', icon: 'cloudRain' },
     { title: 'Quality Hardware & Sanitaryware', icon: 'sparkles' },
     { title: 'Automatic Timer-Controlled Common Area Lighting', icon: 'lightbulb' },

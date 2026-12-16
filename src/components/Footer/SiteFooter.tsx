@@ -28,13 +28,14 @@ export function SiteFooter({ project }: SiteFooterProps) {
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-normal text-[#FFFFFF]/95 min-w-0">
               <div className="inline-flex flex-wrap items-center gap-2.5 tabular-nums">
                 <Phone className="h-4 w-4 text-[#E5B869] shrink-0" />
-                <a href={CORPORATE_CONFIG.phones[0].href} className="hover:text-[#F2E5CE] transition-colors">
-                  {CORPORATE_CONFIG.phones[0].display}
-                </a>
-                <span className="text-[#D8C8B3]/50">|</span>
-                <a href={CORPORATE_CONFIG.phones[1].href} className="hover:text-[#F2E5CE] transition-colors">
-                  {CORPORATE_CONFIG.phones[1].display}
-                </a>
+                {CORPORATE_CONFIG.phones.map((phone, idx) => (
+                  <span key={phone.href} className="inline-flex items-center gap-2.5">
+                    {idx > 0 && <span className="text-[#D8C8B3]/50">|</span>}
+                    <a href={phone.href} className="hover:text-[#F2E5CE] transition-colors">
+                      {phone.display}
+                    </a>
+                  </span>
+                ))}
               </div>
 
               <a

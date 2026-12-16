@@ -1,13 +1,13 @@
 /**
  * Verified AVR HOMES WhatsApp Business contact details & click-to-chat message builder.
- * Uses the official WhatsApp click-to-chat URL format (https://wa.me/919791800123).
+ * Uses the official WhatsApp click-to-chat URL format (https://wa.me/917397287999).
  * Visitors review and send the prefilled message themselves in WhatsApp mobile or WhatsApp Web.
  */
 export const AVR_WHATSAPP_CONFIG = {
   /** Digits only with India country code (+91) for wa.me */
-  phoneE164Digits: '919791800123',
-  displayNumber: '+91 9791800123',
-  baseUrl: 'https://wa.me/919791800123',
+  phoneE164Digits: '917397287999',
+  displayNumber: '+91 73972 87999',
+  baseUrl: 'https://wa.me/917397287999',
   corporateSupportingText: 'Have questions about a property? Connect directly with AVR HOMES.',
 } as const;
 

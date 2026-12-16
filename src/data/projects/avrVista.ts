@@ -52,7 +52,7 @@ export const avrVista: ProjectData = {
     { title: 'Biometric Security Entrance', icon: 'fingerprint' },
     { title: 'Video Door Calling', icon: 'video' },
     { title: 'Power Backup for Lift', icon: 'zap' },
-    { title: 'Automatic Borewell & Metro-Water Connection', icon: 'droplet' },
+    { title: 'Borewell & Metro-Water Connection', icon: 'droplet' },
     { title: 'Rainwater Harvesting System', icon: 'cloudRain' },
     { title: 'Individual Piped Gas', icon: 'flame' },
   ],

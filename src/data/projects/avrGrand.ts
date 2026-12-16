@@ -18,7 +18,7 @@ export const avrGrand: ProjectData = {
   heroSubline: 'Crafting Spaces, Creating Lifestyles · Ready-to-Move Spacious 3 BHK Flats',
   cardSummary:
     'Ready-to-move 1,300 sq. ft. east-facing spacious 3 BHK flats in Jaswanth Nagar, Mogappair — 3 floors, only 6 apartments.',
-  brochurePhone: '7200003937',
+  brochurePhone: '7397287999',
   brochureFilename: 'AVR_Grand_-_02_V2_c1136421.pdf',
   brochureDownloadName: 'AVR-Grand-Brochure.pdf',
   heroImage: '/images/projects/grand/elevation-night.jpg',

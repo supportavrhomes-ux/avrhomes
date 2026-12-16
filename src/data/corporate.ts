@@ -59,7 +59,7 @@ export const CORPORATE_SERVICES: CorporateService[] = [
     number: '04',
     title: 'Transparent Documentation & Utilities',
     description:
-      'Clear property title documentation, rainwater harvesting, automatic borewell & metro-water provisioning, biometric entry, and dedicated post-handover support.',
+      'Clear property title documentation, rainwater harvesting, borewell & metro-water provisioning, biometric entry, and dedicated post-handover support.',
   },
 ];
 
@@ -156,13 +156,13 @@ export const CORPORATE_INSIGHTS: CorporateInsight[] = [
     category: 'Homebuyer Guide',
     title: 'What to Look for in a Low-Density 3 BHK Apartment Before You Move In',
     excerpt:
-      'Evaluating floor density, natural daylight, covered parking, automatic water provisioning, and ready-to-move inspection points.',
+      'Evaluating floor density, natural daylight, covered parking, borewell & metro-water provisioning, and ready-to-move inspection points.',
     readTime: '4 min read',
     relatedProjectSlug: 'avr-grand',
     relatedProjectName: 'AVR Grand',
     body: [
       'Low-density stilt + 3-floor developments—such as 6-apartment blocks or single-flat-per-floor buildings—offer noticeably quieter common areas, stronger cross-ventilation, and higher personal privacy compared to dense high-rises.',
-      'During a site visit, inspect natural daylight across living rooms and bedrooms, verify automatic borewell and metro-water connections along with controlled sump-water systems and rainwater harvesting, and confirm dedicated covered car parking and lift power backup.',
+      'During a site visit, inspect natural daylight across living rooms and bedrooms, verify borewell and metro-water connections along with controlled sump-water systems and rainwater harvesting, and confirm dedicated covered car parking and lift power backup.',
       'Ready-to-move projects like AVR Aura and AVR Grand in Mogappair allow prospective homeowners to walk through completed spaces and verify architectural designs firsthand before making a decision.',
     ],
   },

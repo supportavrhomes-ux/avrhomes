@@ -26,12 +26,11 @@ export const CORPORATE_CONFIG = {
     'Chennai-based residential real estate developer creating thoughtful apartments and duplex villas across Mogappair, Nolambur, Mugalivakkam, Ayanambakkam, Athipet, Maduravoyal and Porur.',
   phones: [
     { display: '7397287999', formatted: '+91 73972 87999', href: 'tel:+917397287999' },
-    { display: '7200003937', formatted: '+91 72000 03937', href: 'tel:+917200003937' },
   ],
   whatsapp: {
-    digits: '919791800123',
-    formatted: '+91 9791800123',
-    href: 'https://wa.me/919791800123',
+    digits: '917397287999',
+    formatted: '+91 73972 87999',
+    href: 'https://wa.me/917397287999',
   },
   email: 'sales@avrhomes.in',
   emailHref: 'mailto:sales@avrhomes.in',

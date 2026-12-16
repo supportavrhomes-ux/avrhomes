@@ -32,7 +32,7 @@ export const avrParadise: ProjectData = {
   overviewHeading: 'Comfort & Elegance Near Nolambur',
   overviewParagraphs: [
     'AVR Paradise is an ongoing spacious 3 BHK residential apartment development located on Vignesh Nagar Main Road in Mogappair, near Nolambur, within Chennai Corporation limits. Every home is planned with an east-facing main entrance, two balconies, and three toilets.',
-    'Offered in two spacious built-up configurations—1,282 sq. ft. (F1, S1, T1) and 1,290 sq. ft. (F2, S2, T2)—AVR Paradise pairs spacious, well-planned architectural designs with automatic lift access, covered car parking, video door calling, and automatic borewell, sump, and metro-water & drainage connectivity.',
+    'Offered in two spacious built-up configurations—1,282 sq. ft. (F1, S1, T1) and 1,290 sq. ft. (F2, S2, T2)—AVR Paradise pairs spacious, well-planned architectural designs with automatic lift access, covered car parking, video door calling, and borewell, sump, and metro-water & drainage connectivity.',
   ],
   keyFacts: [
     { label: 'Spacious 3 BHK Flats', sublabel: '1,282 & 1,290 sq. ft. Built-up', icon: 'home' },
@@ -72,7 +72,7 @@ export const avrParadise: ProjectData = {
     { label: 'Balconies & Toilets', value: '2 Balconies · 3 Toilets' },
     { label: 'Approach Road', value: '30-Feet-Wide Road · Easy Approach and Access' },
     { label: 'Civic Jurisdiction', value: 'Within Chennai Corporation Limits' },
-    { label: 'Water & Drainage', value: 'Metro Water, Drainage, Sump & Borewell (Automatic Control)' },
+    { label: 'Water & Drainage', value: 'Metro Water, Drainage, Sump & Borewell' },
     { label: 'Vertical Access & Parking', value: 'Automatic Lift & Covered Car Parking' },
     { label: 'Security & Common Utilities', value: 'Video Door Calling & Automatic Common-Light Control' },
     { label: 'Documentation', value: 'Clear Property Title & Documentation' },
@@ -87,7 +87,7 @@ export const avrParadise: ProjectData = {
     { title: 'Video Door Calling', icon: 'video' },
     { title: '30-Feet-Wide Road · Easy Approach and Access', icon: 'road' },
     { title: 'Automatic Common-Light Control', icon: 'lightbulb' },
-    { title: 'Sump & Borewell (Automatic Control)', icon: 'droplet' },
+    { title: 'Sump & Borewell', icon: 'droplet' },
     { title: 'Metro Water & Drainage System', icon: 'check' },
   ],
   locationLayout: 'dark-icons-with-drawer',

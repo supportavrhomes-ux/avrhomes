@@ -548,18 +548,15 @@ export function CorporateHomePage() {
                         <div className="flex items-start gap-2.5 tabular-nums">
                           <Phone className="mt-0.5 h-3.5 w-3.5 text-[#8F4B32] shrink-0" />
                           <div className="flex flex-col gap-1.5 leading-snug">
-                            <a
-                              href={CORPORATE_CONFIG.phones[0].href}
-                              className="whitespace-nowrap hover:text-[#8F4B32] transition-colors"
-                            >
-                              {CORPORATE_CONFIG.phones[0].formatted}
-                            </a>
-                            <a
-                              href={CORPORATE_CONFIG.phones[1].href}
-                              className="whitespace-nowrap hover:text-[#8F4B32] transition-colors"
-                            >
-                              {CORPORATE_CONFIG.phones[1].formatted}
-                            </a>
+                            {CORPORATE_CONFIG.phones.map((phone) => (
+                              <a
+                                key={phone.href}
+                                href={phone.href}
+                                className="whitespace-nowrap hover:text-[#8F4B32] transition-colors"
+                              >
+                                {phone.formatted}
+                              </a>
+                            ))}
                           </div>
                         </div>
                         <p className="flex items-center gap-2.5 break-all sm:break-normal">

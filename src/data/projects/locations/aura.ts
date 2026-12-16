@@ -9,7 +9,7 @@ export const avrAuraLocationConfig: ProjectLocationConfig = {
   verifiedPlaceId: null,
   verifiedAddress: null,
   brochureLocality: 'Mogappair, Chennai',
-  brochureRoadNote: '40-Feet Wide Road · East-Facing Entrance · Ready to Move',
+  brochureRoadNote: 'Easy Approach and Access · East-Facing Entrance · Ready to Move',
   projectSearchQuery: 'AVR Aura Mogappair Chennai Tamil Nadu India',
   localitySearchQuery: 'Mogappair, Chennai, Tamil Nadu, India',
   regionCode: 'IN',
