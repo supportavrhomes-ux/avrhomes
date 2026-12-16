@@ -289,7 +289,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                       >
                         <span className="inline-flex items-center gap-2 border border-[#D8C8B3] bg-[#292B27]/92 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F1E9] shadow-sm transition-colors duration-300 group-hover:border-[#A65F45] group-hover:bg-[#A65F45]">
                           <Lock className="h-3.5 w-3.5 shrink-0" />
-                          Enquire to Unlock Floor Plan
+                          View Floor Plans
                         </span>
                         <span className="mt-2.5 text-[11px] font-medium tracking-[0.04em] text-[#292B27] bg-[#FFFFFF]/88 px-3 py-1 border border-[#D8C8B3]/80">
                           Click to view full-resolution floor plan

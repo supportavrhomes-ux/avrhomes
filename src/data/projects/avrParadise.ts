@@ -40,28 +40,6 @@ export const avrParadise: ProjectData = {
     { label: 'Easy Approach and Access', icon: 'road' },
     { label: 'Vignesh Nagar Main Road', sublabel: 'Mogappair, near Nolambur', icon: 'pin' },
   ],
-  apartmentConfigurations: [
-    {
-      units: 'F1, S1, T1',
-      builtUpArea: '1,282 sq. ft.',
-      bedrooms: '3 BHK',
-      entranceFacing: 'East Facing',
-      balconies: 2,
-      toilets: 3,
-      interiorImage: '/images/projects/paradise/interior-kitchen.jpg',
-      interiorTitle: 'F1, S1, T1 — Brochure Kitchen Visual',
-    },
-    {
-      units: 'F2, S2, T2',
-      builtUpArea: '1,290 sq. ft.',
-      bedrooms: '3 BHK',
-      entranceFacing: 'East Facing',
-      balconies: 2,
-      toilets: 3,
-      interiorImage: '/images/projects/paradise/interior-bedroom.jpg',
-      interiorTitle: 'F2, S2, T2 — Brochure Bedroom Visual',
-    },
-  ],
   technicalSpecifications: [
     { label: 'Project Status', value: 'ONGOING' },
     { label: 'Configuration', value: 'Spacious 3 BHK Flats' },
