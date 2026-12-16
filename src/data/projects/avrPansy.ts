@@ -12,7 +12,7 @@ export const avrPansy: ProjectData = {
   displayBottom: 'Pansy',
   propertyType: 'Spacious 3 BHK Flats',
   status: 'Ready to Move',
-  location: 'Vignesh Nagar, Nolambur, Mogappair, Chennai',
+  location: 'Mogappair West, Nolambur, Vignesh Nagar, Chennai',
   shortLocation: 'Mogappair, Chennai',
   tagline: 'Where Elegance Meets Comfort',
   heroSubline: 'A Perfect Address for a Better Lifestyle in Mogappair.',

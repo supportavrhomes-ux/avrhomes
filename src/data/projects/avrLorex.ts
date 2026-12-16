@@ -12,12 +12,12 @@ export const avrLorex: ProjectData = {
   displayBottom: 'Lorex',
   propertyType: 'Spacious 2, 3 & 4 BHK Flats',
   status: 'Ready to Move',
-  location: 'Mogappair Extension, Chennai · Near Velammal Vidyalaya (CBSE)',
+  location: 'Mogappair West Extension, Chennai · Near Velammal Vidyalaya (CBSE)',
   shortLocation: 'Mogappair, Chennai',
   tagline: 'Crafted for Elevated Living',
   heroSubline: 'Stilt + 3 Floors · Where modern architecture meets timeless comfort.',
   cardSummary:
-    'Stilt + 3 Floors development offering spacious 2, 3 & 4 BHK flats in Mogappair Extension with biometric security and well-planned architectural designs.',
+    'Stilt + 3 Floors development offering spacious 2, 3 & 4 BHK flats in Mogappair West Extension with biometric security and well-planned architectural designs.',
   brochurePhone: '7397287999',
   brochureFilename: 'AVR_Lorex_-_CP_a3643a99.pdf',
   brochureDownloadName: 'AVR-Lorex-Brochure.pdf',
@@ -30,12 +30,12 @@ export const avrLorex: ProjectData = {
   overviewKicker: 'Project Overview',
   overviewHeading: 'A Perfect Blend of Comfort, Elegance & Modern Living',
   overviewParagraphs: [
-    'AVR Lorex is a residential project thoughtfully designed for families seeking comfort, elegance, and modern living. Located in Mogappair Extension near Velammal Vidyalaya (CBSE), the project offers spacious 2, 3 & 4 BHK flats, quality red-brick construction, and spacious, well-planned architectural designs.',
+    'AVR Lorex is a residential project thoughtfully designed for families seeking comfort, elegance, and modern living. Located in Mogappair West Extension near Velammal Vidyalaya (CBSE), the project offers spacious 2, 3 & 4 BHK flats, quality red-brick construction, and spacious, well-planned architectural designs.',
     'With easy approach and access to schools, hospitals, shopping centers, and key city destinations, AVR Lorex delivers the ideal blend of convenience, architectural style, and everyday comfort.',
   ],
   keyFacts: [
     { label: 'Spacious 2, 3 & 4 BHK Flats', sublabel: 'Stilt + 3 Floors', icon: 'layers' },
-    { label: 'Near Velammal Vidyalaya (CBSE)', sublabel: 'Mogappair Extension, Chennai', icon: 'pin' },
+    { label: 'Near Velammal Vidyalaya (CBSE)', sublabel: 'Mogappair West Extension, Chennai', icon: 'pin' },
     { label: 'Easy Approach and Access', sublabel: 'Connected Residential Hub', icon: 'road' },
     { label: 'Spacious, Well-Planned Architectural Designs', sublabel: 'Red-Brick Construction', icon: 'layout' },
   ],
@@ -54,7 +54,6 @@ export const avrLorex: ProjectData = {
     { title: 'Covered Car Parking', icon: 'car' },
     { title: 'Biometric Security Entrance', icon: 'fingerprint' },
     { title: 'Video Door Calling System', icon: 'video' },
-    { title: 'Smart Door Lock', icon: 'lock' },
     { title: 'Borewell and Sump Water Connection', icon: 'droplet' },
     { title: 'Rainwater Harvesting System', icon: 'cloudRain' },
     { title: 'Quality Hardware & Sanitaryware', icon: 'sparkles' },
@@ -65,7 +64,7 @@ export const avrLorex: ProjectData = {
   locationKicker: 'Easy Approach and Access',
   locationHeading: "Well-Connected to Life's Essentials",
   locationSubtext:
-    'Strategically located in Mogappair Extension near Velammal Vidyalaya (CBSE), with easy approach and access to schools, hospitals, shopping, Metro, and bus connectivity.',
+    'Strategically located in Mogappair West Extension near Velammal Vidyalaya (CBSE), with easy approach and access to schools, hospitals, shopping, Metro, and bus connectivity.',
   locationCategories: buildMogappairNearbyCategories({
     extraSchools: [
       { name: 'Dawn School', distance: 'Nolambur' },
@@ -100,7 +99,7 @@ export const avrLorex: ProjectData = {
     {
       src: '/images/projects/lorex/elevation-dusk.jpg',
       title: 'AVR Lorex Night Illumination',
-      caption: 'Evening architectural perspective of AVR Lorex at Mogappair Extension.',
+      caption: 'Evening architectural perspective of AVR Lorex at Mogappair West Extension.',
       authenticity: 'brochure_elevation',
     },
   ],
@@ -116,11 +115,11 @@ export const avrLorex: ProjectData = {
     ],
   },
   ctaHeading: 'AVR Lorex',
-  ctaSubtext: 'Schedule a private walkthrough at Mogappair Extension today.',
+  ctaSubtext: 'Schedule a private walkthrough at Mogappair West Extension today.',
   seo: {
-    title: 'AVR Lorex — Spacious 2, 3 & 4 BHK Flats in Mogappair Extension | AVR HOMES',
+    title: 'AVR Lorex — Spacious 2, 3 & 4 BHK Flats in Mogappair West Extension | AVR HOMES',
     description:
-      'Discover AVR Lorex by AVR HOMES in Mogappair Extension, Chennai. Stilt + 3 Floors with spacious 2, 3 & 4 BHK flats, biometric security, piped gas, and well-planned architectural designs.',
-    keywords: ['AVR Lorex', 'Mogappair Extension flats', 'Spacious 2 3 4 BHK Chennai', 'AVR HOMES'],
+      'Discover AVR Lorex by AVR HOMES in Mogappair West Extension, Chennai. Stilt + 3 Floors with spacious 2, 3 & 4 BHK flats, biometric security, piped gas, and well-planned architectural designs.',
+    keywords: ['AVR Lorex', 'Mogappair West Extension flats', 'Spacious 2 3 4 BHK Chennai', 'AVR HOMES'],
   },
 };

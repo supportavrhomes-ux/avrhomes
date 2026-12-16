@@ -6,6 +6,7 @@ import {
   Expand,
   Layers,
   Loader2,
+  Lock,
   RotateCcw,
   X,
   ZoomIn,
@@ -169,16 +170,16 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#D8C8B3]">
           <div className="max-w-2xl">
             <RevealText>
-              <EditorialRule label="Architectural Layouts" />
+              <EditorialRule label="Architectural Floor Plans" />
             </RevealText>
             <RevealText delay={0.08} className="mt-3">
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light text-[#292B27] leading-tight">
-                Floor Plans &amp; Layouts
+                Floor Plans
               </h2>
             </RevealText>
             <FadeInSection delay={0.14}>
               <p className="mt-2.5 text-sm font-light text-[#5A5C56] leading-relaxed">
-                Explore the architectural layouts of this project.
+                Explore the architectural floor plans of this project.
               </p>
             </FadeInSection>
           </div>
@@ -243,7 +244,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                   {project.name} · {meta.groupTitle} ({previewPlans.length} Floor Levels)
                 </p>
                 <p className="text-xs font-light text-[#5A5C56]">
-                  Click any layout or select View Floor Plans for full-resolution zoom inspection
+                  Click any floor plan or select View Floor Plans for full-resolution zoom inspection
                 </p>
               </div>
             )}
@@ -252,7 +253,9 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
               className={
                 previewPlans.length === 1
                   ? 'mx-auto max-w-5xl'
-                  : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'
+                  : previewPlans.length === 2
+                    ? 'mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-7'
+                    : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'
               }
             >
               {previewPlans.map((plan, idx) => (
@@ -265,7 +268,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                       className="relative block w-full bg-[#F5F1E9] p-3 sm:p-5 text-left cursor-pointer overflow-hidden"
                     >
                       <div
-                        className={`flex items-center justify-center w-full ${
+                        className={`flex items-center justify-center w-full overflow-hidden ${
                           previewPlans.length === 1
                             ? 'min-h-[240px] sm:min-h-[360px] max-h-[600px]'
                             : 'aspect-[16/11]'
@@ -275,16 +278,23 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                           src={plan.previewSrc}
                           alt={`${project.name} — ${plan.label} architectural preview`}
                           loading="lazy"
-                          className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                          draggable={false}
+                          onContextMenu={(e) => e.preventDefault()}
+                          className="max-h-full max-w-full w-auto h-auto object-contain blur-md scale-[1.03] select-none pointer-events-none transition-transform duration-500 group-hover:scale-[1.05]"
                         />
                       </div>
-                      <span
+                      <div
                         aria-hidden="true"
-                        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#292B27]/88 text-[#F5F1E9] text-[10px] font-medium uppercase tracking-[0.16em] group-hover:bg-[#A65F45] transition-colors duration-300"
+                        className="absolute inset-0 bg-[#F5F1E9]/25 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center transition-colors duration-300 group-hover:bg-[#F5F1E9]/15"
                       >
-                        <ZoomIn className="h-3.5 w-3.5" />
-                        Full Resolution
-                      </span>
+                        <span className="inline-flex items-center gap-2 border border-[#D8C8B3] bg-[#292B27]/92 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F1E9] shadow-sm transition-colors duration-300 group-hover:border-[#A65F45] group-hover:bg-[#A65F45]">
+                          <Lock className="h-3.5 w-3.5 shrink-0" />
+                          Enquire to Unlock Floor Plan
+                        </span>
+                        <span className="mt-2.5 text-[11px] font-medium tracking-[0.04em] text-[#292B27] bg-[#FFFFFF]/88 px-3 py-1 border border-[#D8C8B3]/80">
+                          Click to view full-resolution floor plan
+                        </span>
+                      </div>
                     </button>
 
                     <figcaption className="px-5 py-4 border-t border-[#D8C8B3]/80 bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
@@ -292,7 +302,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                         <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#A65F45]">
                           {previewPlans.length > 1
                             ? `Floor Plan 0${idx + 1} of 0${previewPlans.length}`
-                            : 'Architectural Layout Preview'}
+                            : 'Architectural Floor Plan Preview'}
                         </p>
                         <h3 className="mt-1 font-serif text-xl sm:text-2xl font-normal text-[#292B27] leading-snug">
                           {plan.label}
@@ -386,7 +396,9 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
               className={
                 loadedPlans.length === 1
                   ? 'mx-auto max-w-5xl'
-                  : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'
+                  : loadedPlans.length === 2
+                    ? 'mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-7'
+                    : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'
               }
             >
               {loadedPlans.map((plan, idx) => (

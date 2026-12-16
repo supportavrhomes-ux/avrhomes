@@ -18,6 +18,11 @@ export function ProjectCtaBand({
   const hasBackdropImage = Boolean(project.ctaBackdropImage && project.ctaBackdropImage.trim().length > 0);
   const hasBrochure = project.brochureAvailable !== false;
 
+  const useContainFit = project.ctaBackdropFit === 'contain';
+  const objectPositionClass = project.ctaBackdropObjectPositionClass || '';
+  const backdropAlt =
+    project.ctaBackdropAlt || 'Illustrative residential living space — Enquire with AVR HOMES';
+
   return (
     <section
       id="contact"
@@ -26,15 +31,23 @@ export function ProjectCtaBand({
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <FadeInSection>
           <div className="group border border-[#D8C8B3] bg-[#FFFFFF] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Left Interior Architectural Image */}
-            <div className="relative lg:col-span-4 min-h-[240px] overflow-hidden bg-[#292B27]">
+            {/* Left Interior Architectural Image / Official Project Visual */}
+            <div
+              className={`relative lg:col-span-4 min-h-[240px] overflow-hidden bg-[#292B27] ${
+                useContainFit ? 'flex items-center justify-center' : ''
+              }`}
+            >
               {hasBackdropImage ? (
                 <img
                   src={project.ctaBackdropImage}
-                  alt="Illustrative residential living space — Enquire with AVR HOMES"
+                  alt={backdropAlt}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="arch-img-zoom h-full w-full object-cover"
+                  className={
+                    useContainFit
+                      ? `arch-img-zoom w-full h-auto max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 lg:h-full lg:w-full object-contain ${objectPositionClass}`
+                      : `arch-img-zoom h-full w-full object-cover ${objectPositionClass}`
+                  }
                 />
               ) : (
                 <div className="flex h-full min-h-[240px] w-full flex-col items-center justify-center bg-gradient-to-br from-[#292B27] via-[#222420] to-[#171916] p-8 text-center">

@@ -3,7 +3,6 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import type { GalleryImage, MediaAuthenticity, ProjectData } from '../../types/project';
 import { EditorialRule } from '../common/OrnamentalSvg';
 import { FadeInSection, RevealText } from '../common/MotionPrimitives';
-import { ProjectOfficialVideoBlock } from '../Media/OfficialVideoShowcase';
 
 function formatAuthenticityLabel(type: MediaAuthenticity): string {
   switch (type) {
@@ -117,10 +116,6 @@ export function ProjectGallery({ project }: { project: ProjectData }) {
             </FadeInSection>
           ))}
         </div>
-
-        {project.officialVideo && (
-          <ProjectOfficialVideoBlock projectName={project.name} video={project.officialVideo} />
-        )}
       </div>
 
       {/* Architectural Lightbox Modal */}

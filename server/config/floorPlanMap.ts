@@ -91,8 +91,21 @@ export const FLOOR_PLAN_MAP: Record<string, FloorPlanAssetRecord[]> = {
       mimeType: 'image/jpeg',
     },
   ],
+  'avr-vista': [
+    {
+      id: 'floor-plan-1',
+      label: 'AVR Vista — Floor Plan 1',
+      relativePath: 'avr-vista/avr-vista-floor-plan-1.png',
+      mimeType: 'image/png',
+    },
+    {
+      id: 'floor-plan-2',
+      label: 'AVR Vista — Floor Plan 2',
+      relativePath: 'avr-vista/avr-vista-floor-plan-2.png',
+      mimeType: 'image/png',
+    },
+  ],
   // Explicitly confirmed: no supplied floor plans yet
-  'avr-vista': [],
   'avr-paradise': [],
 };
 

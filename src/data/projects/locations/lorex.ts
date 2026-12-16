@@ -8,17 +8,17 @@ export const avrLorexLocationConfig: ProjectLocationConfig = {
   verifiedEntranceCoordinates: null,
   verifiedPlaceId: null,
   verifiedAddress: null,
-  brochureLocality: 'Mogappair Extension, Chennai · Near Velammal Vidyalaya (CBSE)',
-  brochureRoadNote: 'Stilt + 3 Floors · Mogappair Extension',
-  projectSearchQuery: 'AVR Lorex Mogappair Extension Chennai Tamil Nadu India',
-  localitySearchQuery: 'Mogappair Extension, Ayanambakkam, Chennai, Tamil Nadu, India',
+  brochureLocality: 'Mogappair West Extension, Chennai · Near Velammal Vidyalaya (CBSE)',
+  brochureRoadNote: 'Stilt + 3 Floors · Mogappair West Extension',
+  projectSearchQuery: 'AVR Lorex Mogappair West Extension Chennai Tamil Nadu India',
+  localitySearchQuery: 'Mogappair West Extension, Ayanambakkam, Chennai, Tamil Nadu, India',
   regionCode: 'IN',
   defaultCategory: 'schools',
   markerInfo: {
     title: 'AVR Lorex',
-    subtitle: 'Spacious 2, 3 & 4 BHK Flats · Mogappair Extension, Chennai',
+    subtitle: 'Spacious 2, 3 & 4 BHK Flats · Mogappair West Extension, Chennai',
     badgeText: 'AVR Lorex',
   },
   verificationNote:
-    'Exact building entrance coordinates for AVR Lorex are pending site verification. Live nearby landmarks are discovered around Mogappair Extension, Chennai.',
+    'Exact building entrance coordinates for AVR Lorex are pending site verification. Live nearby landmarks are discovered around Mogappair West Extension, Chennai.',
 };

@@ -26,7 +26,9 @@ export const avrVista: ProjectData = {
   cardImage: '/images/projects/vista/elevation-evening.jpg',
   overviewImage: '/images/projects/vista/facade-detail.jpg',
   overviewImageAuthenticity: 'brochure_elevation',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/AVR_Vista_at_Golden_Sunset_7e9398d6.png',
+  ctaBackdropObjectPositionClass: 'object-[30%_center]',
+  ctaBackdropAlt: 'AVR Vista residential building exterior at sunset — AVR HOMES',
   overviewKicker: 'Project Introduction',
   overviewHeading: 'Thoughtfully Planned Homes in Mogappair',
   overviewParagraphs: [
@@ -97,8 +99,20 @@ export const avrVista: ProjectData = {
     },
   ],
   floorPlanMeta: {
-    available: false,
-    planCount: 0,
+    available: true,
+    planCount: 2,
+    previews: [
+      {
+        id: 'floor-plan-1',
+        label: 'AVR Vista — Floor Plan 1',
+        previewSrc: '/assets/aistudio/1_AVR_Vista_c1758d78.png',
+      },
+      {
+        id: 'floor-plan-2',
+        label: 'AVR Vista — Floor Plan 2',
+        previewSrc: '/assets/aistudio/2_AVR_Vista.png_5f0b6a56.png',
+      },
+    ],
   },
   ctaHeading: 'AVR Vista',
   ctaSubtext: 'Get in touch to know more about AVR Vista, architectural designs, availability, and site visits.',

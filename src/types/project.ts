@@ -170,6 +170,9 @@ export interface ProjectData {
   overviewImage: string;
   overviewImageAuthenticity: MediaAuthenticity;
   ctaBackdropImage: string;
+  ctaBackdropFit?: 'cover' | 'contain';
+  ctaBackdropObjectPositionClass?: string;
+  ctaBackdropAlt?: string;
   overviewKicker: string;
   overviewHeading: string;
   overviewParagraphs: string[];

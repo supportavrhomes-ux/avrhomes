@@ -124,19 +124,6 @@ export const avrAura: ProjectData = {
       },
     ],
   },
-  officialVideo: {
-    videoId: 'bjjIK46qbv0',
-    watchUrl: 'https://www.youtube.com/watch?v=bjjIK46qbv0',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/bjjIK46qbv0?rel=0',
-    thumbnailUrl: 'https://i.ytimg.com/vi/bjjIK46qbv0/maxresdefault.jpg',
-    title: 'AVR Aura — Official YouTube Presentation',
-    originalYoutubeTitle: 'Youtube videos',
-    format: 'video',
-    publishedDate: '2026-08-06',
-    caption:
-      'Published on @avrhomeschennai highlighting AVR Aura spacious 3 BHK single-flat-per-floor living in Mogappair, Chennai.',
-    sourceLabel: 'Official YouTube Channel (@avrhomeschennai)',
-  },
   ctaHeading: 'AVR Aura',
   ctaSubtext:
     'Schedule a private walkthrough of our ready-to-move spacious 3 BHK flats in Mogappair, Chennai.',
