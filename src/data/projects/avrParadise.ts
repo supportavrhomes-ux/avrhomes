@@ -11,14 +11,14 @@ export const avrParadise: ProjectData = {
   displayTop: 'AVR',
   displayBottom: 'Paradise',
   propertyType: 'Spacious 3 BHK Flats',
-  status: 'ONGOING',
+  status: 'Ready to Move',
   location: 'Vignesh Nagar Main Road, Mogappair, near Nolambur, Chennai – 600095',
   shortLocation: 'Mogappair, Chennai',
   tagline: 'Experience refined living where comfort meets elegance.',
   heroSubline:
     'East-facing spacious 3 BHK flats with 2 balconies and 3 toilets on a 30-feet-wide road within Chennai Corporation limits.',
   cardSummary:
-    'East-facing spacious 3 BHK flats (1,282 & 1,290 sq. ft.) on a 30-feet-wide road near Nolambur with automatic lift and covered parking.',
+    'East-facing spacious 3 BHK flats (1,300 sq. ft.) on a 30-feet-wide road near Nolambur with automatic lift and covered parking.',
   brochurePhone: '7397287999',
   brochureFilename: 'AVR-Paradise-Brochure.pdf',
   brochureDownloadName: 'AVR-Paradise-Brochure.pdf',
@@ -31,20 +31,19 @@ export const avrParadise: ProjectData = {
   overviewKicker: 'Project Overview',
   overviewHeading: 'Comfort & Elegance Near Nolambur',
   overviewParagraphs: [
-    'AVR Paradise is an ongoing spacious 3 BHK residential apartment development located on Vignesh Nagar Main Road in Mogappair, near Nolambur, within Chennai Corporation limits. Every home is planned with an east-facing main entrance, two balconies, and three toilets.',
-    'Offered in two spacious built-up configurations—1,282 sq. ft. (F1, S1, T1) and 1,290 sq. ft. (F2, S2, T2)—AVR Paradise pairs spacious, well-planned architectural designs with automatic lift access, covered car parking, video door calling, and borewell, sump, and metro-water & drainage connectivity.',
+    'AVR Paradise is a ready-to-move spacious 3 BHK residential apartment development located on Vignesh Nagar Main Road in Mogappair, near Nolambur, within Chennai Corporation limits. Every home is planned with an east-facing main entrance, two balconies, and three toilets.',
+    'Offered with a spacious 1,300 sq. ft. built-up area, AVR Paradise pairs spacious, well-planned architectural designs with automatic lift access, covered car parking, video door calling, and borewell, sump, and metro-water & drainage connectivity.',
   ],
   keyFacts: [
-    { label: 'Spacious 3 BHK Flats', sublabel: '1,282 & 1,290 sq. ft. Built-up', icon: 'home' },
+    { label: 'Spacious 3 BHK Flats', sublabel: '1,300 sq. ft. Built-up', icon: 'home' },
     { label: 'East-Facing Entrance', sublabel: '2 Balconies · 3 Toilets', icon: 'compass' },
     { label: 'Easy Approach and Access', icon: 'road' },
     { label: 'Vignesh Nagar Main Road', sublabel: 'Mogappair, near Nolambur', icon: 'pin' },
   ],
   technicalSpecifications: [
-    { label: 'Project Status', value: 'ONGOING' },
+    { label: 'Project Status', value: 'Ready to Move' },
     { label: 'Configuration', value: 'Spacious 3 BHK Flats' },
-    { label: 'Built-up Area (F1, S1, T1)', value: '1,282 sq. ft.' },
-    { label: 'Built-up Area (F2, S2, T2)', value: '1,290 sq. ft.' },
+    { label: 'Built-up Area', value: '1,300 sq. ft.' },
     { label: 'Main Entrance', value: 'East Facing' },
     { label: 'Vastu', value: '100% Vastu' },
     { label: 'Balconies & Toilets', value: '2 Balconies · 3 Toilets' },
@@ -104,14 +103,14 @@ export const avrParadise: ProjectData = {
       src: '/images/projects/paradise/interior-kitchen.jpg',
       title: 'Modular Kitchen Visual (F1, S1, T1)',
       caption:
-        'Interior visual from the official AVR Paradise brochure for the 1,282 sq. ft. 3 BHK configuration.',
+        'Interior visual from the official AVR Paradise brochure for the 1,300 sq. ft. 3 BHK configuration.',
       authenticity: 'brochure_interior_render',
     },
     {
       src: '/images/projects/paradise/interior-bedroom.jpg',
       title: 'Bedroom Interior Visual (F2, S2, T2)',
       caption:
-        'Daylit bedroom interior visual from the official AVR Paradise brochure for the 1,290 sq. ft. 3 BHK configuration.',
+        'Daylit bedroom interior visual from the official AVR Paradise brochure for the 1,300 sq. ft. 3 BHK configuration.',
       authenticity: 'brochure_interior_render',
     },
   ],
@@ -123,9 +122,9 @@ export const avrParadise: ProjectData = {
   ctaSubtext:
     'Connect with AVR HOMES for the official AVR Paradise brochure, architectural designs, and site visit scheduling in Mogappair.',
   seo: {
-    title: 'AVR Paradise — Ongoing Spacious 3 BHK Flats in Mogappair, Nolambur | AVR HOMES',
+    title: 'AVR Paradise — Ready-to-Move Spacious 3 BHK Flats in Mogappair, Nolambur | AVR HOMES',
     description:
-      'Explore AVR Paradise by AVR HOMES on Vignesh Nagar Main Road, Mogappair near Nolambur, Chennai. Ongoing east-facing spacious 3 BHK apartments (1,282 & 1,290 sq. ft.) with automatic lift, covered parking, and video door calling.',
+      'Explore AVR Paradise by AVR HOMES on Vignesh Nagar Main Road, Mogappair near Nolambur, Chennai. Ready-to-move east-facing spacious 3 BHK apartments (1,300 sq. ft.) with automatic lift, covered parking, and video door calling.',
     keywords: [
       'AVR Paradise',
       'Spacious 3 BHK flats Mogappair',

@@ -36,7 +36,7 @@ export const avrPansy: ProjectData = {
   keyFacts: [
     { label: 'Spacious 3 BHK Flats', sublabel: 'Refined Urban Living', icon: 'home' },
     { label: 'Easy Approach and Access', icon: 'road' },
-    { label: 'Vignesh Nagar, Nolambur', sublabel: 'Mogappair, Chennai', icon: 'pin' },
+    { label: 'Nolambur, Vignesh Nagar', sublabel: 'Mogappair, Chennai', icon: 'pin' },
     { label: 'Biometric & Video Security', sublabel: 'Lift Backup & Covered Parking', icon: 'key' },
   ],
   highlightsKicker: 'Project Highlights',

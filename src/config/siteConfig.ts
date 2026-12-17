@@ -181,7 +181,7 @@ export const PROJECT_ROUTES: Record<ProjectSlug, ProjectRouteConfig> = {
   'avr-paradise': {
     slug: 'avr-paradise',
     name: 'AVR Paradise',
-    availabilityStatus: 'ONGOING',
+    availabilityStatus: 'READY TO MOVE',
     localPath: '/projects/avr-paradise',
     externalDomain: null,
     brochureAssetPath: '/brochures/paradise/AVR-Paradise-Brochure.pdf',

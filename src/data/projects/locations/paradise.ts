@@ -28,7 +28,7 @@ export const avrParadiseLocationConfig: ProjectLocationConfig = {
   defaultCategory: 'hospitals',
   markerInfo: {
     title: 'AVR Paradise',
-    subtitle: 'ONGOING · Spacious 3 BHK Flats · Vignesh Nagar Main Road, Mogappair (near Nolambur)',
+    subtitle: 'READY TO MOVE · Spacious 3 BHK Flats · Vignesh Nagar Main Road, Mogappair (near Nolambur)',
     badgeText: 'AVR Paradise',
   },
   verificationNote:

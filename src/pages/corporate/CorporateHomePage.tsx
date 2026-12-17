@@ -43,6 +43,7 @@ import {
   type WhyChooseItem,
 } from '../../data/corporate';
 import { CORPORATE_CONFIG, getProjectHref } from '../../config/siteConfig';
+import chennaiSkylineImg from '../../assets/chennai-skyline.jpg';
 
 function WhyIcon({ icon }: { icon: WhyChooseItem['icon'] }) {
   const cls = 'h-6 w-6 text-[#8F4B32] stroke-[1.45]';
@@ -570,12 +571,12 @@ export function CorporateHomePage() {
 
                     <div className="pt-5 border-t border-[#D8C8B3]/70">
                       <img
-                        src="/images/corporate/chennai-skyline.jpg"
+                        src={chennaiSkylineImg}
                         alt="Chennai heritage temple and residential skyline illustration"
                         width={460}
                         height={105}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
+                        loading="eager"
+                        decoding="async"
                         className="w-full h-auto max-h-[150px] object-contain object-center mix-blend-multiply opacity-95"
                       />
                     </div>

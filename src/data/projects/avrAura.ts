@@ -26,7 +26,9 @@ export const avrAura: ProjectData = {
   cardImage: '/images/projects/aura/elevation-day.jpg',
   overviewImage: '/images/projects/aura/balcony-detail.jpg',
   overviewImageAuthenticity: 'illustrative_visual',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_1.04.00_PM_6f2d8beb.jpeg',
+  ctaBackdropObjectPositionClass: 'object-[45%_45%]',
+  ctaBackdropAlt: 'AVR Aura residential building exterior — AVR HOMES',
   overviewKicker: 'Project Overview',
   overviewHeading: 'A Home for Refined Living',
   overviewParagraphs: [
@@ -126,7 +128,7 @@ export const avrAura: ProjectData = {
   },
   ctaHeading: 'AVR Aura',
   ctaSubtext:
-    'Schedule a private walkthrough of our ready-to-move spacious 3 BHK flats in Mogappair, Chennai.',
+    'Get in touch to know more about AVR Aura, architectural designs, availability, and site visits.',
   seo: {
     title: 'AVR Aura — Ready-to-Move Spacious 3 BHK Flats in Mogappair, Chennai | AVR HOMES',
     description:
