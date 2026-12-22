@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowUpRight,
   Award,
   BookOpen,
   Compass,
@@ -14,12 +12,12 @@ import {
   Phone,
   ShieldCheck,
   Users,
-  X,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { SiteHeader } from '../../components/Header/SiteHeader';
 import { SiteFooter } from '../../components/Footer/SiteFooter';
 import { SeoHead } from '../../components/SEO/SeoHead';
+import { HomeFaqSection } from '../../components/SEO/HomeFaqSection';
 import { ProjectCard } from '../../components/ProjectCard/ProjectCard';
 import { CustomerReviews } from '../../components/CustomerReviews/CustomerReviews';
 import { WhatsAppButton } from '../../components/WhatsAppEnquiry/WhatsAppButton';
@@ -39,10 +37,10 @@ import {
   CORPORATE_INSIGHTS,
   CORPORATE_SERVICES,
   WHY_CHOOSE_AVR,
-  type CorporateInsight,
   type WhyChooseItem,
 } from '../../data/corporate';
 import { CORPORATE_CONFIG, getProjectHref } from '../../config/siteConfig';
+import { buildHomeStructuredData } from '../../seo/structuredData';
 import chennaiSkylineImg from '../../assets/chennai-skyline.jpg';
 
 function WhyIcon({ icon }: { icon: WhyChooseItem['icon'] }) {
@@ -65,31 +63,16 @@ function WhyIcon({ icon }: { icon: WhyChooseItem['icon'] }) {
 
 export function CorporateHomePage() {
   const { openEnquiry } = useEnquiry();
-  const [activeInsight, setActiveInsight] = useState<CorporateInsight | null>(null);
-
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'RealEstateAgent',
-    name: CORPORATE_CONFIG.brandName,
-    url: `${CORPORATE_CONFIG.mainDomain}/`,
-    email: CORPORATE_CONFIG.email,
-    telephone: CORPORATE_CONFIG.phones.map((p) => p.formatted),
-    foundingDate: String(CORPORATE_CONFIG.foundingYear),
-    areaServed: CORPORATE_CONFIG.chennaiFootprintAreas.map((name) => ({
-      '@type': 'Place',
-      name: `${name}, Chennai`,
-    })),
-    sameAs: CORPORATE_CONFIG.socials.map((s) => s.href),
-    description: `${CORPORATE_CONFIG.companyDescription} Residential plots also available across Chennai.`,
-  };
+  const structuredData = buildHomeStructuredData();
 
   return (
     <>
       <SeoHead
-        title="AVR HOMES — Creating Dreams Since 2011 | Flats, Duplex Villas & Plots in Chennai"
-        description={`${CORPORATE_CONFIG.companyDescription} Trusted residential developer in Chennai since 2011, also offering plots across Chennai.`}
+        title="AVR HOMES Chennai | Flats, Duplex Villas & Residential Plots"
+        description="AVR HOMES builds 2, 3 & 4 BHK flats and duplex villas across Mogappair, Nolambur, Mugalivakkam & Porur, plus clear-title residential plots in Chennai."
         canonicalPath="/"
         ogImage="/images/corporate/hero-cinematic.jpg"
+        ogImageAlt="AVR HOMES — Residential Apartments, Duplex Villas & Plots in Chennai"
         structuredData={structuredData}
       />
 
@@ -143,6 +126,9 @@ export function CorporateHomePage() {
                       <h1 className="pb-2 text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-light text-[#FFFFFF]">
                         <span className="block">Building Aspirations.</span>
                         <span className="block italic text-[#F2E5CE] mt-1">Delivering Value.</span>
+                        <span className="mt-4 block font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#F2E5CE]/95">
+                          2, 3 &amp; 4 BHK Flats, Duplex Villas &amp; Plots in Chennai
+                        </span>
                       </h1>
                     </RevealText>
                   </div>
@@ -497,9 +483,10 @@ export function CorporateHomePage() {
 
                         <div className="mt-6 pt-4 border-t border-[#D8C8B3]/70 flex flex-wrap items-center justify-between gap-3">
                           <AvrButton
+                            as="link"
+                            to={`/insights/${article.id}`}
                             variant="secondary"
                             size="compact"
-                            onClick={() => setActiveInsight(article)}
                           >
                             <BookOpen className="h-4 w-4 shrink-0" />
                             Read Guide
@@ -508,7 +495,7 @@ export function CorporateHomePage() {
                             to={getProjectHref(article.relatedProjectSlug)}
                             className="text-xs font-medium text-[#444640] hover:text-[#8F4B32] transition-colors"
                           >
-                            {article.relatedProjectName} →
+                            Explore {article.relatedProjectName} →
                           </Link>
                         </div>
                       </article>
@@ -520,6 +507,9 @@ export function CorporateHomePage() {
 
             {/* 7. Verified Google Customer Reviews & WhatsApp Assistance */}
             <CustomerReviews />
+
+            {/* 7b. Visible Homebuyer FAQs (AEO / GEO grounded 1:1 with FAQPage JSON-LD) */}
+            <HomeFaqSection />
 
             {/* 8. Our Presence in Chennai & Contact Band */}
             <section
@@ -654,63 +644,6 @@ export function CorporateHomePage() {
 
         {/* Direct WhatsApp Quick-Action */}
         <WhatsAppButton variant="floating" />
-
-        {/* Journal Article Reader Modal */}
-        {activeInsight && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E201D]/75 backdrop-blur-xs p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="avr-insight-title"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setActiveInsight(null);
-            }}
-          >
-            <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#F5F1E9] border border-[#D8C8B3] shadow-2xl">
-              <div className="sticky top-0 bg-[#292B27] px-7 py-6 text-[#F5F1E9] border-b border-[#D8C8B3]/25 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F2E5CE]">
-                    {activeInsight.category} · {activeInsight.readTime}
-                  </p>
-                  <h2 id="avr-insight-title" className="mt-1.5 font-serif text-3xl font-light text-[#FFFFFF] leading-tight">
-                    {activeInsight.title}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveInsight(null)}
-                  aria-label="Close article"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#F2E5CE] hover:text-[#FFFFFF] cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="p-7 space-y-4 text-[15px] font-normal leading-[1.8] text-[#292B27]/88">
-                {activeInsight.body.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-                <div className="pt-5 border-t border-[#D8C8B3] flex flex-wrap items-center justify-between gap-4">
-                  <AvrButton
-                    as="link"
-                    to={getProjectHref(activeInsight.relatedProjectSlug)}
-                    onClick={() => setActiveInsight(null)}
-                    variant="gold"
-                  >
-                    Explore {activeInsight.relatedProjectName}
-                    <ArrowUpRight className="h-4 w-4 shrink-0" />
-                  </AvrButton>
-                  <AvrButton
-                    variant="secondary"
-                    size="compact"
-                    onClick={() => setActiveInsight(null)}
-                  >
-                    Close Guide
-                  </AvrButton>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </>
   );

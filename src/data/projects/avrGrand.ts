@@ -152,9 +152,9 @@ export const avrGrand: ProjectData = {
   ctaSubtext:
     'Book your site visit today to inspect our ready-to-move spacious 3 BHK homes in Mogappair.',
   seo: {
-    title: 'AVR Grand — Ready-to-Move Spacious 3 BHK Flats in Mogappair | AVR HOMES',
+    title: 'AVR Grand | Ready-to-Move 3 BHK Flats, Jaswanth Nagar',
     description:
-      'Explore AVR Grand by AVR HOMES in Jaswanth Nagar, Mogappair, Chennai. Ready-to-move east-facing spacious 3 BHK apartments across 3 floors with only 6 residences.',
-    keywords: ['AVR Grand', '3BHK Mogappair', 'Ready to move flats Mogappair', 'AVR HOMES'],
+      'AVR Grand in Jaswanth Nagar, Mogappair offers ready-to-move east-facing 3 BHK flats across 3 floors with only 6 homes, lift, piped gas & covered parking.',
+    keywords: ['AVR Grand', '3 BHK flats Jaswanth Nagar Mogappair', 'Ready to move flats Mogappair', 'AVR HOMES'],
   },
 };

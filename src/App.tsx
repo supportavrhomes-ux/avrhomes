@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { X } from 'lucide-react';
@@ -6,17 +6,46 @@ import { EnquiryProvider } from './components/EnquiryForm/EnquiryContext';
 import { EnquiryModal } from './components/EnquiryForm/EnquiryModal';
 import { GoogleMapsProvider } from './components/ProjectLocationExplorer/GoogleMapsContext';
 import { CorporateHomePage } from './pages/corporate/CorporateHomePage';
-import { AvrAuraPage } from './pages/projects/aura';
-import { AvrLorexPage } from './pages/projects/lorex';
-import { AvrLuxePage } from './pages/projects/luxe';
-import { AvrVistaPage } from './pages/projects/vista';
-import { AvrGrandPage } from './pages/projects/grand';
-import { AvrPansyPage } from './pages/projects/pansy';
-import { AvrMalarEnclavePage } from './pages/projects/malar-enclave';
-import { AvrDuplexVillaPage } from './pages/projects/duplex-villa';
-import { AvrParadisePage } from './pages/projects/paradise';
-import { AvrEnclavePage } from './pages/projects/enclave';
-import { PrivacyPolicyPage } from './pages/legal/PrivacyPolicyPage';
+
+const AvrAuraPage = lazy(() =>
+  import('./pages/projects/aura').then((m) => ({ default: m.AvrAuraPage })),
+);
+const AvrLorexPage = lazy(() =>
+  import('./pages/projects/lorex').then((m) => ({ default: m.AvrLorexPage })),
+);
+const AvrLuxePage = lazy(() =>
+  import('./pages/projects/luxe').then((m) => ({ default: m.AvrLuxePage })),
+);
+const AvrVistaPage = lazy(() =>
+  import('./pages/projects/vista').then((m) => ({ default: m.AvrVistaPage })),
+);
+const AvrGrandPage = lazy(() =>
+  import('./pages/projects/grand').then((m) => ({ default: m.AvrGrandPage })),
+);
+const AvrPansyPage = lazy(() =>
+  import('./pages/projects/pansy').then((m) => ({ default: m.AvrPansyPage })),
+);
+const AvrMalarEnclavePage = lazy(() =>
+  import('./pages/projects/malar-enclave').then((m) => ({ default: m.AvrMalarEnclavePage })),
+);
+const AvrDuplexVillaPage = lazy(() =>
+  import('./pages/projects/duplex-villa').then((m) => ({ default: m.AvrDuplexVillaPage })),
+);
+const AvrParadisePage = lazy(() =>
+  import('./pages/projects/paradise').then((m) => ({ default: m.AvrParadisePage })),
+);
+const AvrEnclavePage = lazy(() =>
+  import('./pages/projects/enclave').then((m) => ({ default: m.AvrEnclavePage })),
+);
+const InsightDetailPage = lazy(() =>
+  import('./pages/insights/InsightDetailPage').then((m) => ({ default: m.InsightDetailPage })),
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/legal/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+);
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -78,6 +107,16 @@ function MapsQuotaNoticeBanner() {
   );
 }
 
+function RouteFallback() {
+  return (
+    <div className="min-h-screen bg-[#F5F1E9] text-[#292B27] flex items-center justify-center px-6">
+      <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#8F4B32]">
+        Loading AVR HOMES…
+      </p>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -86,29 +125,34 @@ export default function App() {
           <EnquiryProvider>
             <MapsQuotaNoticeBanner />
             <ScrollToTop />
-            <Routes>
-              {/* Central AVR HOMES Corporate Gateway */}
-              <Route path="/" element={<CorporateHomePage />} />
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                {/* Central AVR HOMES Corporate Gateway */}
+                <Route path="/" element={<CorporateHomePage />} />
 
-              {/* Legal & Policy Pages */}
-              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="/privacy-policy-2" element={<Navigate to="/privacy-policy" replace />} />
+                {/* Crawlable Homebuyer Guides / Insights */}
+                <Route path="/insights/:slug" element={<InsightDetailPage />} />
 
-              {/* Ten Independent Project Landing Pages */}
-              <Route path="/projects/avr-aura" element={<AvrAuraPage />} />
-              <Route path="/projects/avr-lorex" element={<AvrLorexPage />} />
-              <Route path="/projects/avr-luxe" element={<AvrLuxePage />} />
-              <Route path="/projects/avr-vista" element={<AvrVistaPage />} />
-              <Route path="/projects/avr-grand" element={<AvrGrandPage />} />
-              <Route path="/projects/avr-pansy" element={<AvrPansyPage />} />
-              <Route path="/projects/avr-malar-enclave" element={<AvrMalarEnclavePage />} />
-              <Route path="/projects/avr-duplex-villa" element={<AvrDuplexVillaPage />} />
-              <Route path="/projects/avr-paradise" element={<AvrParadisePage />} />
-              <Route path="/projects/avr-enclave" element={<AvrEnclavePage />} />
+                {/* Legal & Policy Pages */}
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="/privacy-policy-2" element={<Navigate to="/privacy-policy" replace />} />
 
-              {/* Fallback redirect to Corporate Home */}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+                {/* Ten Independent Project Landing Pages */}
+                <Route path="/projects/avr-aura" element={<AvrAuraPage />} />
+                <Route path="/projects/avr-lorex" element={<AvrLorexPage />} />
+                <Route path="/projects/avr-luxe" element={<AvrLuxePage />} />
+                <Route path="/projects/avr-vista" element={<AvrVistaPage />} />
+                <Route path="/projects/avr-grand" element={<AvrGrandPage />} />
+                <Route path="/projects/avr-pansy" element={<AvrPansyPage />} />
+                <Route path="/projects/avr-malar-enclave" element={<AvrMalarEnclavePage />} />
+                <Route path="/projects/avr-duplex-villa" element={<AvrDuplexVillaPage />} />
+                <Route path="/projects/avr-paradise" element={<AvrParadisePage />} />
+                <Route path="/projects/avr-enclave" element={<AvrEnclavePage />} />
+
+                {/* Branded 404 Page (noindex, follow — prevents Soft 404s) */}
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
 
             {/* Unified Reusable Lead Capture & Brochure Download Modal */}
             <EnquiryModal />
@@ -118,4 +162,3 @@ export default function App() {
     </MotionConfig>
   );
 }
-

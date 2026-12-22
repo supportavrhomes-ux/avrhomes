@@ -130,9 +130,9 @@ export const avrAura: ProjectData = {
   ctaSubtext:
     'Get in touch to know more about AVR Aura, architectural designs, availability, and site visits.',
   seo: {
-    title: 'AVR Aura — Ready-to-Move Spacious 3 BHK Flats in Mogappair, Chennai | AVR HOMES',
+    title: 'AVR Aura | Ready-to-Move 3 BHK Flats in Mogappair, Chennai',
     description:
-      'Explore AVR Aura by AVR HOMES in Mogappair, Chennai. Ready-to-move east-facing spacious 3 BHK flats with Parryware fittings, GM switches, semi-interior finish, and clear property title.',
+      'AVR Aura offers ready-to-move east-facing 3 BHK flats in Mogappair, Chennai—one flat per floor, semi-interior finish, covered parking & clear title.',
     keywords: [
       'AVR Aura',
       'Ready to move 3 BHK flats Mogappair',

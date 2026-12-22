@@ -132,9 +132,9 @@ export const avrPansy: ProjectData = {
   ctaHeading: 'AVR Pansy',
   ctaSubtext: 'Get in touch to know more about AVR Pansy, architectural designs, and site visits.',
   seo: {
-    title: 'AVR Pansy — Spacious 3 BHK Flats in Mogappair, Chennai | AVR HOMES',
+    title: 'AVR Pansy | Ready-to-Move 3 BHK Flats in Nolambur, Mogappair',
     description:
-      'Discover AVR Pansy by AVR HOMES in Mogappair, Chennai. Contemporary spacious 3 BHK flats on a 30-feet road with biometric entrance, lift power backup, piped gas, and rainwater harvesting.',
-    keywords: ['AVR Pansy', '3 BHK flats Mogappair', 'AVR HOMES Chennai', 'Mogappair apartments'],
+      'AVR Pansy offers ready-to-move 3 BHK flats in Vignesh Nagar, Nolambur, Mogappair West on a 30-ft road with biometric entry, piped gas & covered car parking.',
+    keywords: ['AVR Pansy', '3 BHK flats Nolambur Mogappair', 'Vignesh Nagar apartments', 'AVR HOMES Chennai'],
   },
 };

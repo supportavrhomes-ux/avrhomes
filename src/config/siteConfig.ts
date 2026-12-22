@@ -35,6 +35,14 @@ export const CORPORATE_CONFIG = {
   email: 'sales@avrhomes.in',
   emailHref: 'mailto:sales@avrhomes.in',
   city: 'Chennai, Tamil Nadu',
+  officeAddress: {
+    streetAddress: 'HIG, First Floor, No. 192, 7th Cross Street, Nolambur Phase II, Mogappair West',
+    addressLocality: 'Mogappair West, Nolambur, Chennai',
+    addressRegion: 'Tamil Nadu',
+    postalCode: '600095',
+    addressCountry: 'IN',
+  },
+  verifiedGoogleMapsUrl: 'https://maps.google.com/?cid=5799968183984626451',
   chennaiFootprintAreas: [
     'Mogappair',
     'Nolambur',

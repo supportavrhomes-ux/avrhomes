@@ -22,7 +22,7 @@ export function SiteFooter({ project }: SiteFooterProps) {
               aria-label="AVR HOMES — Creating Dreams"
               className="inline-flex items-center self-start md:self-center shrink-0"
             >
-              <BrandLogo variant="dark" />
+              <BrandLogo variant="dark" loading="lazy" decoding="async" />
             </Link>
 
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-normal text-[#FFFFFF]/95 min-w-0">

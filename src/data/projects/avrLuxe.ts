@@ -126,12 +126,12 @@ export const avrLuxe: ProjectData = {
   ctaHeading: 'AVR Luxe',
   ctaSubtext: 'Take the next step towards a refined lifestyle in Mogappair – Eri Scheme.',
   seo: {
-    title: 'AVR Luxe — Spacious 2 & 3 BHK Flats in Mogappair Eri Scheme, Chennai | AVR HOMES',
+    title: 'AVR Luxe | 2 & 3 BHK Flats in Mogappair Eri Scheme, Chennai',
     description:
-      'Explore AVR Luxe by AVR HOMES in Mogappair – Eri Scheme, Chennai. East-facing spacious 2 & 3 BHK flats on a 30-feet wide road with biometric security and well-planned architectural designs.',
+      'AVR Luxe offers ready-to-move east-facing 2 & 3 BHK flats in Mogappair Eri Scheme on a 30-ft road with automatic lift, covered parking & biometric security.',
     keywords: [
       'AVR Luxe',
-      '2 and 3 BHK flats Mogappair Eri Scheme',
+      '2 & 3 BHK flats Mogappair Eri Scheme',
       'East facing flats Mogappair',
       'AVR HOMES Chennai',
     ],

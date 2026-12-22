@@ -53,9 +53,50 @@ async function startServer() {
 
   if (isProduction) {
     const distDir = path.resolve(process.cwd(), 'dist');
+    const validPrerenderRoutes = new Set([
+      '/privacy-policy',
+      '/insights/mogappair-connectivity-guide',
+      '/insights/low-density-apartments-checklist',
+      '/insights/villa-vs-apartment-west-chennai',
+      '/projects/avr-aura',
+      '/projects/avr-lorex',
+      '/projects/avr-luxe',
+      '/projects/avr-vista',
+      '/projects/avr-grand',
+      '/projects/avr-pansy',
+      '/projects/avr-malar-enclave',
+      '/projects/avr-duplex-villa',
+      '/projects/avr-paradise',
+      '/projects/avr-enclave',
+    ]);
+
+    app.use('/__routes', (_req, res) => {
+      res.status(404).setHeader('Cache-Control', 'no-cache').sendFile(path.join(distDir, '404.html'));
+    });
+
+    app.get('/privacy-policy-2', (_req, res) => {
+      res.redirect(301, '/privacy-policy');
+    });
+
+    app.use((req, res, next) => {
+      if (
+        (req.method === 'GET' || req.method === 'HEAD') &&
+        req.path.length > 1 &&
+        req.path.endsWith('/') &&
+        !req.path.startsWith('/api/')
+      ) {
+        const queryIdx = req.originalUrl.indexOf('?');
+        const query = queryIdx >= 0 ? req.originalUrl.slice(queryIdx) : '';
+        res.redirect(301, `${req.path.slice(0, -1)}${query}`);
+        return;
+      }
+      next();
+    });
+
     app.use(
       express.static(distDir, {
         maxAge: '7d',
+        redirect: false,
         setHeaders: (res, filePath) => {
           if (filePath.endsWith('.html')) {
             res.setHeader('Cache-Control', 'no-cache');
@@ -66,8 +107,18 @@ async function startServer() {
       }),
     );
 
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    app.get('*', (req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
+      if (req.path.startsWith('/api/')) {
+        res.status(404).json({ ok: false, error: 'Not found' });
+        return;
+      }
+      if (validPrerenderRoutes.has(req.path)) {
+        const relHtml = `${req.path.slice(1)}.html`;
+        res.sendFile(path.join(distDir, '__routes', relHtml));
+        return;
+      }
+      res.status(404).sendFile(path.join(distDir, '404.html'));
     });
   } else {
     const { createServer: createViteServer } = await import('vite');

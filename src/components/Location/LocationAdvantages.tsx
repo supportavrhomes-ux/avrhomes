@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import {
   Building2,
   Bus,
@@ -18,7 +18,12 @@ import type {
 } from '../../types/project';
 import { EditorialRule, SkylineLineArt } from '../common/OrnamentalSvg';
 import { FadeInSection, RevealText } from '../common/MotionPrimitives';
-import { ProjectLocationExplorer } from '../ProjectLocationExplorer/ProjectLocationExplorer';
+
+const ProjectLocationExplorer = lazy(() =>
+  import('../ProjectLocationExplorer/ProjectLocationExplorer').then((m) => ({
+    default: m.ProjectLocationExplorer,
+  })),
+);
 
 function CategoryIcon({
   icon,
@@ -254,12 +259,16 @@ export function LocationAdvantages({ project }: { project: ProjectData }) {
                 >
                   {project.locationCategories.map((cat) => {
                     const selected = cat.id === activeCategory?.id;
+                    const tabId = `loc-tab-${project.slug}-${cat.id}`;
+                    const panelId = `loc-panel-${project.slug}-${cat.id}`;
                     return (
                       <button
                         key={cat.id}
+                        id={tabId}
                         type="button"
                         role="tab"
                         aria-selected={selected}
+                        aria-controls={panelId}
                         onClick={() => setActiveCategoryId(cat.id)}
                         className={`flex flex-col items-center justify-center px-3 py-5 text-center transition-colors duration-300 cursor-pointer border-r border-b border-[#D8C8B3]/25 ${
                           selected
@@ -285,42 +294,51 @@ export function LocationAdvantages({ project }: { project: ProjectData }) {
                   })}
                 </div>
 
-                {/* Active Category Verified Landmarks List */}
-                {activeCategory && (
-                  <div
-                    role="tabpanel"
-                    className="mt-6 bg-[#1E201D] border border-[#D8C8B3]/30 px-6 py-6"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#D8C8B3]/25">
-                      <h3 className="font-serif text-2xl font-normal text-[#FFFFFF]">
-                        {activeCategory.title} — {project.name}
-                      </h3>
-                      {activeCategory.travelTime && (
-                        <span className="text-[11px] uppercase tracking-[0.14em] text-[#F2E5CE] tabular-nums">
-                          Reference estimate: {activeCategory.travelTime}
-                        </span>
-                      )}
-                    </div>
-                    <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm font-light text-[#F5F1E9]">
-                      {activeCategory.items.map((item) => (
-                        <li key={item.name} className="flex items-start gap-2.5">
-                          <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#E6B87D]"
-                            aria-hidden="true"
-                          />
-                          <span>
-                            <span className="font-normal text-[#FFFFFF]">{item.name}</span>
-                            {item.distance && (
-                              <span className="ml-1.5 text-xs text-[#EFE4D2]/90">
-                                ({item.distance})
-                              </span>
-                            )}
+                {/* Verified Landmarks Lists (WAI-ARIA tabpanels) */}
+                {project.locationCategories.map((cat) => {
+                  const selected = cat.id === activeCategory?.id;
+                  const tabId = `loc-tab-${project.slug}-${cat.id}`;
+                  const panelId = `loc-panel-${project.slug}-${cat.id}`;
+                  return (
+                    <div
+                      key={cat.id}
+                      id={panelId}
+                      role="tabpanel"
+                      aria-labelledby={tabId}
+                      hidden={!selected}
+                      className="mt-6 bg-[#1E201D] border border-[#D8C8B3]/30 px-6 py-6"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#D8C8B3]/25">
+                        <h3 className="font-serif text-2xl font-normal text-[#FFFFFF]">
+                          {cat.title} — {project.name}
+                        </h3>
+                        {cat.travelTime && (
+                          <span className="text-[11px] uppercase tracking-[0.14em] text-[#F2E5CE] tabular-nums">
+                            Reference estimate: {cat.travelTime}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                        )}
+                      </div>
+                      <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm font-light text-[#F5F1E9]">
+                        {cat.items.map((item) => (
+                          <li key={item.name} className="flex items-start gap-2.5">
+                            <span
+                              className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#E6B87D]"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              <span className="font-normal text-[#FFFFFF]">{item.name}</span>
+                              {item.distance && (
+                                <span className="ml-1.5 text-xs text-[#EFE4D2]/90">
+                                  ({item.distance})
+                                </span>
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
               </FadeInSection>
             )}
           </div>
@@ -354,7 +372,15 @@ export function LocationAdvantages({ project }: { project: ProjectData }) {
 
       {project.connectivityStrip && <ConnectivityStripBar items={project.connectivityStrip} />}
 
-      <ProjectLocationExplorer project={project} />
+      <Suspense
+        fallback={
+          <div className="bg-[#FAF8F4] border-b border-[#D8C8B3] py-14 text-center text-xs uppercase tracking-[0.18em] text-[#5A5C56]">
+            Loading Interactive Map Explorer…
+          </div>
+        }
+      >
+        <ProjectLocationExplorer project={project} />
+      </Suspense>
     </section>
   );
 }

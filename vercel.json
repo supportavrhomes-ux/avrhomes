@@ -1,11 +1,80 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/privacy-policy-2",
+      "destination": "/privacy-policy",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|logo/|brochures/|videos/|favicon/).*)",
-      "destination": "/index.html"
+      "source": "/privacy-policy",
+      "destination": "/__routes/privacy-policy.html"
+    },
+    {
+      "source": "/insights/mogappair-connectivity-guide",
+      "destination": "/__routes/insights/mogappair-connectivity-guide.html"
+    },
+    {
+      "source": "/insights/low-density-apartments-checklist",
+      "destination": "/__routes/insights/low-density-apartments-checklist.html"
+    },
+    {
+      "source": "/insights/villa-vs-apartment-west-chennai",
+      "destination": "/__routes/insights/villa-vs-apartment-west-chennai.html"
+    },
+    {
+      "source": "/projects/avr-aura",
+      "destination": "/__routes/projects/avr-aura.html"
+    },
+    {
+      "source": "/projects/avr-lorex",
+      "destination": "/__routes/projects/avr-lorex.html"
+    },
+    {
+      "source": "/projects/avr-luxe",
+      "destination": "/__routes/projects/avr-luxe.html"
+    },
+    {
+      "source": "/projects/avr-vista",
+      "destination": "/__routes/projects/avr-vista.html"
+    },
+    {
+      "source": "/projects/avr-grand",
+      "destination": "/__routes/projects/avr-grand.html"
+    },
+    {
+      "source": "/projects/avr-pansy",
+      "destination": "/__routes/projects/avr-pansy.html"
+    },
+    {
+      "source": "/projects/avr-malar-enclave",
+      "destination": "/__routes/projects/avr-malar-enclave.html"
+    },
+    {
+      "source": "/projects/avr-duplex-villa",
+      "destination": "/__routes/projects/avr-duplex-villa.html"
+    },
+    {
+      "source": "/projects/avr-paradise",
+      "destination": "/__routes/projects/avr-paradise.html"
+    },
+    {
+      "source": "/projects/avr-enclave",
+      "destination": "/__routes/projects/avr-enclave.html"
     }
   ],
   "headers": [
+    {
+      "source": "/__routes/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/videos/(.*)",
       "headers": [

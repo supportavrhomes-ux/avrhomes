@@ -270,7 +270,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                       <div
                         className={`flex items-center justify-center w-full overflow-hidden ${
                           previewPlans.length === 1
-                            ? 'min-h-[240px] sm:min-h-[360px] max-h-[600px]'
+                            ? 'aspect-[16/10] min-h-[240px] sm:min-h-[360px] max-h-[600px]'
                             : 'aspect-[16/11]'
                         }`}
                       >
@@ -413,7 +413,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                       <div
                         className={`flex items-center justify-center w-full ${
                           loadedPlans.length === 1
-                            ? 'min-h-[260px] sm:min-h-[380px] max-h-[640px]'
+                            ? 'aspect-[16/10] min-h-[260px] sm:min-h-[380px] max-h-[640px]'
                             : 'aspect-[16/11]'
                         }`}
                       >

@@ -117,9 +117,9 @@ export const avrLorex: ProjectData = {
   ctaHeading: 'AVR Lorex',
   ctaSubtext: 'Schedule a private walkthrough at Mogappair West Extension today.',
   seo: {
-    title: 'AVR Lorex — Spacious 2, 3 & 4 BHK Flats in Mogappair West Extension | AVR HOMES',
+    title: 'AVR Lorex | 2, 3 & 4 BHK Flats in Mogappair West Extension',
     description:
-      'Discover AVR Lorex by AVR HOMES in Mogappair West Extension, Chennai. Stilt + 3 Floors with spacious 2, 3 & 4 BHK flats, biometric security, piped gas, and well-planned architectural designs.',
-    keywords: ['AVR Lorex', 'Mogappair West Extension flats', 'Spacious 2 3 4 BHK Chennai', 'AVR HOMES'],
+      'AVR Lorex offers ready-to-move 2, 3 & 4 BHK flats in Mogappair West Extension near Velammal Vidyalaya—stilt + 3 floors, red-brick build & biometric entry.',
+    keywords: ['AVR Lorex', 'Mogappair West Extension flats', '2 3 4 BHK flats Chennai', 'AVR HOMES'],
   },
 };

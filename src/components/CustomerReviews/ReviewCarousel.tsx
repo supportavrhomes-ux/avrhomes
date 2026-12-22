@@ -79,6 +79,8 @@ export function ReviewCarousel({ reviews }: ReviewCarouselProps) {
     return () => observer.disconnect();
   }, [uniqueReviews.length]);
 
+  const startRafRef = useRef<(() => void) | null>(null);
+
   // Pause animation automatically when scrolled off-screen
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -86,7 +88,11 @@ export function ReviewCarousel({ reviews }: ReviewCarouselProps) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        inViewRef.current = entries[0]?.isIntersecting ?? true;
+        const isVisible = entries[0]?.isIntersecting ?? true;
+        inViewRef.current = isVisible;
+        if (isVisible) {
+          startRafRef.current?.();
+        }
       },
       { threshold: 0.05 },
     );
@@ -109,7 +115,7 @@ export function ReviewCarousel({ reviews }: ReviewCarouselProps) {
     }
   }, [reducedMotion]);
 
-  // Continuous right-to-left rAF glide loop
+  // Continuous right-to-left rAF glide loop (stops scheduling while off-screen)
   useEffect(() => {
     if (reducedMotion || uniqueReviews.length === 0) return;
 
@@ -117,6 +123,11 @@ export function ReviewCarousel({ reviews }: ReviewCarouselProps) {
     let lastTime = performance.now();
 
     const step = (now: number) => {
+      rafId = 0;
+      if (!inViewRef.current) {
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
@@ -127,8 +138,7 @@ export function ReviewCarousel({ reviews }: ReviewCarouselProps) {
         focusPausedRef.current ||
         touchPausedRef.current ||
         manualSteppingRef.current ||
-        expandedCountRef.current > 0 ||
-        !inViewRef.current;
+        expandedCountRef.current > 0;
 
       if (viewport && halfWidth > 0 && !isPaused) {
         const speed = window.innerWidth < 640 ? MOBILE_SPEED_PX_PER_SEC : DESKTOP_SPEED_PX_PER_SEC;
@@ -143,8 +153,19 @@ export function ReviewCarousel({ reviews }: ReviewCarouselProps) {
       rafId = window.requestAnimationFrame(step);
     };
 
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (rafId === 0 && inViewRef.current) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    startRafRef.current = startLoop;
+    startLoop();
+    return () => {
+      startRafRef.current = null;
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
   }, [reducedMotion, uniqueReviews.length]);
 
   useEffect(() => {

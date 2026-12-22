@@ -7,28 +7,19 @@ import { PageTransition } from '../../components/common/MotionPrimitives';
 import { WhatsAppButton } from '../../components/WhatsAppEnquiry/WhatsAppButton';
 import { CORPORATE_CONFIG } from '../../config/siteConfig';
 
+import { buildPrivacyStructuredData } from '../../seo/structuredData';
+
 export function PrivacyPolicyPage() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Privacy Policy — AVR HOMES',
-    url: `${CORPORATE_CONFIG.mainDomain}/privacy-policy`,
-    description:
-      'Privacy Policy for AVR Homes outlining how we collect, use, and safeguard your information.',
-    isPartOf: {
-      '@type': 'WebSite',
-      name: CORPORATE_CONFIG.brandName,
-      url: `${CORPORATE_CONFIG.mainDomain}/`,
-    },
-  };
+  const structuredData = buildPrivacyStructuredData();
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F1E9] text-[#292B27]">
       <SeoHead
         title="Privacy Policy | AVR HOMES — Chennai"
-        description="Privacy Policy for AVR Homes (avrhomes.in) outlining how we collect, use, and safeguard your personal and non-personal information."
+        description="Privacy Policy for AVR HOMES (www.avrhomes.in) outlining how we collect, use, and safeguard your personal and non-personal information."
         canonicalPath="/privacy-policy"
         ogImage="/images/corporate/hero-cinematic.jpg"
+        ogImageAlt="AVR HOMES Privacy Policy"
         structuredData={structuredData}
       />
 
@@ -66,10 +57,10 @@ export function PrivacyPolicyPage() {
                 <p className="mt-5 text-[15px] sm:text-base font-light text-[#F5F1E9]/90 leading-[1.75] max-w-2xl">
                   At AVR Homes, accessible from{' '}
                   <a
-                    href="https://avrhomes.in"
+                    href="https://www.avrhomes.in/"
                     className="text-[#F2E5CE] underline decoration-[#E5B869]/70 underline-offset-4 hover:text-[#FFFFFF] transition-colors"
                   >
-                    https://avrhomes.in
+                    https://www.avrhomes.in/
                   </a>
                   , we are committed to protecting your privacy. This Privacy Policy outlines how we
                   collect, use, and safeguard your information.

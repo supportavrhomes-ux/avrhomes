@@ -1,6 +1,8 @@
 interface BrandLogoProps {
   compact?: boolean;
   variant?: 'light' | 'dark';
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async';
 }
 
 /**
@@ -10,7 +12,12 @@ interface BrandLogoProps {
  * Renders genuinely transparent PNGs tailored for light (#F5F1E9) and dark (#292B27) surfaces
  * with no background panel, card, or rectangular border.
  */
-export function BrandLogo({ compact = false, variant = 'light' }: BrandLogoProps) {
+export function BrandLogo({
+  compact = false,
+  variant = 'light',
+  loading = 'eager',
+  decoding = 'sync',
+}: BrandLogoProps) {
   const isDarkSurface = variant === 'dark';
 
   const imgClassName = compact
@@ -24,8 +31,8 @@ export function BrandLogo({ compact = false, variant = 'light' }: BrandLogoProps
         alt="AVR HOMES — Creating Dreams"
         width={487}
         height={380}
-        loading="eager"
-        decoding="sync"
+        loading={loading}
+        decoding={decoding}
         className={imgClassName}
       />
     </span>

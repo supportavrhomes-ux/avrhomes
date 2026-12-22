@@ -11,6 +11,8 @@ import { QualityPolicySection } from '../../components/QualityPolicy/QualityPoli
 import { ALL_PROJECTS } from '../../data/projects';
 import { CORPORATE_CONFIG, getProjectHref } from '../../config/siteConfig';
 
+import { buildProjectStructuredData } from '../../seo/structuredData';
+
 interface ProjectPageShellProps {
   project: ProjectData;
   children: ReactNode;
@@ -24,28 +26,7 @@ export function ProjectPageShell({ project, children }: ProjectPageShellProps) {
       ? project.heroImage
       : '/images/corporate/hero-cinematic.jpg';
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': project.slug === 'avr-duplex-villa' ? 'Residence' : 'ApartmentComplex',
-    name: project.name,
-    description: project.seo.description,
-    url: `${CORPORATE_CONFIG.mainDomain}/projects/${project.slug}`,
-    image: resolvedOgImage,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: project.location,
-      addressRegion: 'Tamil Nadu',
-      addressCountry: 'IN',
-    },
-    provider: {
-      '@type': 'RealEstateAgent',
-      name: CORPORATE_CONFIG.brandName,
-      url: `${CORPORATE_CONFIG.mainDomain}/`,
-      telephone: project.brochurePhone
-        ? `+91-${project.brochurePhone}`
-        : CORPORATE_CONFIG.phones[0].formatted,
-    },
-  };
+  const structuredData = buildProjectStructuredData(project);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F1E9] text-[#292B27]">
@@ -54,6 +35,7 @@ export function ProjectPageShell({ project, children }: ProjectPageShellProps) {
         description={project.seo.description}
         canonicalPath={`/projects/${project.slug}`}
         ogImage={resolvedOgImage}
+        ogImageAlt={`${project.name} — ${project.propertyType} in ${project.location}`}
         structuredData={structuredData}
       />
 
