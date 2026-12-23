@@ -1,5 +1,5 @@
 import { CORPORATE_CONFIG, getProjectAvailabilityStatus } from '../config/siteConfig';
-import { ALL_PROJECTS } from '../data/projects';
+import { PROJECT_SUMMARIES } from '../data/projects/summaries';
 import type { CorporateInsight } from '../data/corporate';
 import { HOME_FAQS } from '../data/seoFaqs';
 import type { ProjectData } from '../types/project';
@@ -65,8 +65,8 @@ export function buildHomeStructuredData(): Record<string, unknown> {
         '@type': 'ItemList',
         '@id': `${BASE_URL}/#featured-projects`,
         name: 'Featured Residential Projects by AVR HOMES in Chennai',
-        numberOfItems: ALL_PROJECTS.length,
-        itemListElement: ALL_PROJECTS.map((project, index) => ({
+        numberOfItems: PROJECT_SUMMARIES.length,
+        itemListElement: PROJECT_SUMMARIES.map((project, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           name: project.name,

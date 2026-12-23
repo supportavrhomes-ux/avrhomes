@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin } from 'lucide-react';
-import type { ProjectData } from '../../types/project';
+import type { ProjectSummary } from '../../data/projects/summaries';
 import {
   getProjectAvailabilityStatus,
   getProjectHref,
@@ -11,7 +11,7 @@ import { AvrButton } from '../common/AvrButton';
 import { ResponsiveImage } from '../common/ResponsiveImage';
 
 interface ProjectCardProps {
-  project: ProjectData;
+  project: ProjectSummary;
 }
 
 // Refined architectural tilt ceilings (subtle, never exaggerated)
@@ -140,6 +140,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <>
               <ResponsiveImage
                 src={project.cardImage}
+                variant="card"
                 alt={`${project.name} — ${project.propertyType} in ${project.shortLocation}`}
                 loading="lazy"
                 decoding="async"

@@ -4,11 +4,11 @@ import { SiteHeader } from '../components/Header/SiteHeader';
 import { SiteFooter } from '../components/Footer/SiteFooter';
 import { SeoHead } from '../components/SEO/SeoHead';
 import { AvrButton } from '../components/common/AvrButton';
-import { ALL_PROJECTS } from '../data/projects';
+import { PROJECT_SUMMARIES } from '../data/projects/summaries';
 import { CORPORATE_CONFIG, getProjectHref } from '../config/siteConfig';
 
 export function NotFoundPage() {
-  const featured = ALL_PROJECTS.slice(0, 6);
+  const featured = PROJECT_SUMMARIES.slice(0, 6);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F1E9] text-[#292B27]">

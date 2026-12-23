@@ -1,4 +1,5 @@
 import type { ProjectData } from '../../types/project';
+import { GoogleMapsProvider } from '../../components/ProjectLocationExplorer/GoogleMapsContext';
 import { ProjectPageShell } from './ProjectPageShell';
 import { ProjectHero } from '../../components/Hero/ProjectHero';
 import { ProjectOverview } from '../../components/ProjectOverview/ProjectOverview';
@@ -25,15 +26,17 @@ import { ProjectCtaBand } from '../../components/EnquiryForm/ProjectCtaBand';
  */
 export function ProjectDetailTemplate({ project }: { project: ProjectData }) {
   return (
-    <ProjectPageShell project={project}>
-      <ProjectHero project={project} exploreLabel="Explore Project" />
-      <ProjectOverview project={project} />
-      <ApartmentSpecsSection project={project} />
-      <ProjectHighlights project={project} />
-      <ProjectGallery project={project} />
-      <ProjectFloorPlans project={project} />
-      <LocationAdvantages project={project} />
-      <ProjectCtaBand project={project} />
-    </ProjectPageShell>
+    <GoogleMapsProvider>
+      <ProjectPageShell project={project}>
+        <ProjectHero project={project} exploreLabel="Explore Project" />
+        <ProjectOverview project={project} />
+        <ApartmentSpecsSection project={project} />
+        <ProjectHighlights project={project} />
+        <ProjectGallery project={project} />
+        <ProjectFloorPlans project={project} />
+        <LocationAdvantages project={project} />
+        <ProjectCtaBand project={project} />
+      </ProjectPageShell>
+    </GoogleMapsProvider>
   );
 }

@@ -3,9 +3,11 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { MotionConfig } from 'motion/react';
 import { X } from 'lucide-react';
 import { EnquiryProvider } from './components/EnquiryForm/EnquiryContext';
-import { EnquiryModal } from './components/EnquiryForm/EnquiryModal';
-import { GoogleMapsProvider } from './components/ProjectLocationExplorer/GoogleMapsContext';
 import { CorporateHomePage } from './pages/corporate/CorporateHomePage';
+
+const EnquiryModal = lazy(() =>
+  import('./components/EnquiryForm/EnquiryModal').then((m) => ({ default: m.EnquiryModal })),
+);
 
 const AvrAuraPage = lazy(() =>
   import('./pages/projects/aura').then((m) => ({ default: m.AvrAuraPage })),
@@ -120,45 +122,45 @@ function RouteFallback() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <GoogleMapsProvider>
-        <BrowserRouter>
-          <EnquiryProvider>
-            <MapsQuotaNoticeBanner />
-            <ScrollToTop />
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                {/* Central AVR HOMES Corporate Gateway */}
-                <Route path="/" element={<CorporateHomePage />} />
+      <BrowserRouter>
+        <EnquiryProvider>
+          <MapsQuotaNoticeBanner />
+          <ScrollToTop />
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              {/* Central AVR HOMES Corporate Gateway */}
+              <Route path="/" element={<CorporateHomePage />} />
 
-                {/* Crawlable Homebuyer Guides / Insights */}
-                <Route path="/insights/:slug" element={<InsightDetailPage />} />
+              {/* Crawlable Homebuyer Guides / Insights */}
+              <Route path="/insights/:slug" element={<InsightDetailPage />} />
 
-                {/* Legal & Policy Pages */}
-                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-                <Route path="/privacy-policy-2" element={<Navigate to="/privacy-policy" replace />} />
+              {/* Legal & Policy Pages */}
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/privacy-policy-2" element={<Navigate to="/privacy-policy" replace />} />
 
-                {/* Ten Independent Project Landing Pages */}
-                <Route path="/projects/avr-aura" element={<AvrAuraPage />} />
-                <Route path="/projects/avr-lorex" element={<AvrLorexPage />} />
-                <Route path="/projects/avr-luxe" element={<AvrLuxePage />} />
-                <Route path="/projects/avr-vista" element={<AvrVistaPage />} />
-                <Route path="/projects/avr-grand" element={<AvrGrandPage />} />
-                <Route path="/projects/avr-pansy" element={<AvrPansyPage />} />
-                <Route path="/projects/avr-malar-enclave" element={<AvrMalarEnclavePage />} />
-                <Route path="/projects/avr-duplex-villa" element={<AvrDuplexVillaPage />} />
-                <Route path="/projects/avr-paradise" element={<AvrParadisePage />} />
-                <Route path="/projects/avr-enclave" element={<AvrEnclavePage />} />
+              {/* Ten Independent Project Landing Pages */}
+              <Route path="/projects/avr-aura" element={<AvrAuraPage />} />
+              <Route path="/projects/avr-lorex" element={<AvrLorexPage />} />
+              <Route path="/projects/avr-luxe" element={<AvrLuxePage />} />
+              <Route path="/projects/avr-vista" element={<AvrVistaPage />} />
+              <Route path="/projects/avr-grand" element={<AvrGrandPage />} />
+              <Route path="/projects/avr-pansy" element={<AvrPansyPage />} />
+              <Route path="/projects/avr-malar-enclave" element={<AvrMalarEnclavePage />} />
+              <Route path="/projects/avr-duplex-villa" element={<AvrDuplexVillaPage />} />
+              <Route path="/projects/avr-paradise" element={<AvrParadisePage />} />
+              <Route path="/projects/avr-enclave" element={<AvrEnclavePage />} />
 
-                {/* Branded 404 Page (noindex, follow — prevents Soft 404s) */}
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
+              {/* Branded 404 Page (noindex, follow — prevents Soft 404s) */}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
 
-            {/* Unified Reusable Lead Capture & Brochure Download Modal */}
+          {/* Unified Reusable Lead Capture & Brochure Download Modal */}
+          <Suspense fallback={null}>
             <EnquiryModal />
-          </EnquiryProvider>
-        </BrowserRouter>
-      </GoogleMapsProvider>
+          </Suspense>
+        </EnquiryProvider>
+      </BrowserRouter>
     </MotionConfig>
   );
 }

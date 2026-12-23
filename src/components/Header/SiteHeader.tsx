@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { AvrButton } from '../common/AvrButton';
-import { ALL_PROJECTS } from '../../data/projects';
+import { PROJECT_SUMMARIES } from '../../data/projects/summaries';
 import { getProjectHref, isExternalProjectUrl } from '../../config/siteConfig';
 import { useEnquiry } from '../EnquiryForm/EnquiryContext';
 import { ResponsiveImage } from '../common/ResponsiveImage';
@@ -166,7 +166,7 @@ export function SiteHeader({ project }: SiteHeaderProps) {
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 )}
-                {ALL_PROJECTS.map((item) => {
+                {PROJECT_SUMMARIES.map((item) => {
                   const href = getProjectHref(item.slug);
                   const external = isExternalProjectUrl(item.slug);
                   const isCurrentProject = project?.slug === item.slug;
@@ -392,7 +392,7 @@ export function SiteHeader({ project }: SiteHeaderProps) {
                     </a>
                   )}
 
-                  {ALL_PROJECTS.map((item) => {
+                  {PROJECT_SUMMARIES.map((item) => {
                     const href = getProjectHref(item.slug);
                     const external = isExternalProjectUrl(item.slug);
                     const isCurrentProject = project?.slug === item.slug;

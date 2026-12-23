@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -20,8 +21,13 @@ import { SiteFooter } from '../../components/Footer/SiteFooter';
 import { SeoHead } from '../../components/SEO/SeoHead';
 import { HomeFaqSection } from '../../components/SEO/HomeFaqSection';
 import { ProjectCard } from '../../components/ProjectCard/ProjectCard';
-import { CustomerReviews } from '../../components/CustomerReviews/CustomerReviews';
 import { WhatsAppButton } from '../../components/WhatsAppEnquiry/WhatsAppButton';
+
+const CustomerReviews = lazy(() =>
+  import('../../components/CustomerReviews/CustomerReviews').then((m) => ({
+    default: m.CustomerReviews,
+  })),
+);
 import { EditorialRule } from '../../components/common/OrnamentalSvg';
 import { AvrButton } from '../../components/common/AvrButton';
 import { ResponsiveImage } from '../../components/common/ResponsiveImage';
@@ -33,7 +39,7 @@ import {
   RevealText,
 } from '../../components/common/MotionPrimitives';
 import { useEnquiry } from '../../components/EnquiryForm/EnquiryContext';
-import { ALL_PROJECTS } from '../../data/projects';
+import { PROJECT_SUMMARIES } from '../../data/projects/summaries';
 import {
   CORPORATE_ABOUT,
   CORPORATE_INSIGHTS,
@@ -89,6 +95,7 @@ export function CorporateHomePage() {
               <div className="absolute inset-0">
                 <ResponsiveImage
                   src="/assets/aistudio/image_e821907a.png"
+                  mobileWebpSrc="/assets/aistudio/image_e821907a-768w.webp"
                   alt="Luxury twilight residential architecture overlooking tranquil waters — AVR HOMES"
                   width={1554}
                   height={1012}
@@ -191,7 +198,7 @@ export function CorporateHomePage() {
 
                 {/* Residential Projects Grid — Increased Scale (3-Column Large Imagery Showcase) */}
                 <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10 lg:gap-x-8 lg:gap-y-12">
-                  {ALL_PROJECTS.map((project, idx) => (
+                  {PROJECT_SUMMARIES.map((project, idx) => (
                     <FadeInSection
                       key={project.slug}
                       delay={Math.min(idx * 0.05, 0.25)}
@@ -508,7 +515,9 @@ export function CorporateHomePage() {
             </section>
 
             {/* 7. Verified Google Customer Reviews & WhatsApp Assistance */}
-            <CustomerReviews />
+            <Suspense fallback={<div className="bg-[#F5F1E9] min-h-[380px] border-t border-[#D8C8B3]" />}>
+              <CustomerReviews />
+            </Suspense>
 
             {/* 7b. Visible Homebuyer FAQs (AEO / GEO grounded 1:1 with FAQPage JSON-LD) */}
             <HomeFaqSection />

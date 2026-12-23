@@ -8,7 +8,7 @@ import { AvrButton } from '../../components/common/AvrButton';
 import { WhatsAppButton } from '../../components/WhatsAppEnquiry/WhatsAppButton';
 import { useEnquiry } from '../../components/EnquiryForm/EnquiryContext';
 import { CORPORATE_INSIGHTS } from '../../data/corporate';
-import { ALL_PROJECTS } from '../../data/projects';
+import { PROJECT_SUMMARIES } from '../../data/projects/summaries';
 import { getProjectHref } from '../../config/siteConfig';
 import { buildInsightStructuredData } from '../../seo/structuredData';
 import { NotFoundPage } from '../NotFoundPage';
@@ -22,7 +22,7 @@ export function InsightDetailPage() {
     return <NotFoundPage />;
   }
 
-  const relatedProject = ALL_PROJECTS.find((p) => p.slug === article.relatedProjectSlug);
+  const relatedProject = PROJECT_SUMMARIES.find((p) => p.slug === article.relatedProjectSlug);
   const otherInsights = CORPORATE_INSIGHTS.filter((item) => item.id !== article.id);
 
   return (

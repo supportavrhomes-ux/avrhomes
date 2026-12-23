@@ -10,7 +10,7 @@ import {
   buildPrivacyStructuredData,
   buildProjectStructuredData,
 } from '../src/seo/structuredData';
-import { getWebpSrc } from '../src/data/webpManifest';
+import { getCardWebpSrc, getWebpSrc } from '../src/data/webpManifest';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const ROUTES_OUT_DIR = path.join(DIST_DIR, '__routes');
@@ -43,6 +43,7 @@ interface RouteRenderSpec {
   ogType?: 'website' | 'article';
   noIndex?: boolean;
   preloadImage?: string;
+  preloadMobileImage?: string;
   structuredData?: Record<string, unknown>;
   bodyHtml: string;
 }
@@ -123,9 +124,12 @@ function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string
     const webpPreload = getWebpSrc(spec.preloadImage);
     const preloadHref = webpPreload ?? spec.preloadImage;
     const preloadTypeAttr = webpPreload ? ' type="image/webp"' : '';
+    const mobileLine = spec.preloadMobileImage
+      ? `<link rel="preload" as="image" href="${escapeHtml(spec.preloadMobileImage)}" type="image/webp" media="(max-width: 767px)" />\n    <link rel="preload" as="image" href="${escapeHtml(preloadHref)}"${preloadTypeAttr} media="(min-width: 768px)" />`
+      : `<link rel="preload" as="image" href="${escapeHtml(preloadHref)}"${preloadTypeAttr} />`;
     html = html.replace(
       /<link\s+rel="preload"\s+as="image"\s+href="\/logo\/avr-homes-header-logo\.webp"[^>]*\/>/i,
-      `<link rel="preload" as="image" href="${escapeHtml(preloadHref)}"${preloadTypeAttr} />\n    <link rel="preload" as="image" href="/logo/avr-homes-header-logo.webp" type="image/webp" />`,
+      `${mobileLine}\n    <link rel="preload" as="image" href="/logo/avr-homes-header-logo.webp" type="image/webp" />`,
     );
   }
 
@@ -228,7 +232,7 @@ function renderHomeBody(): string {
   const projectCards = ALL_PROJECTS.map((p) => {
     const status = getProjectAvailabilityStatus(p.slug);
     const imgHtml = p.cardImage
-      ? `<picture class="contents"><source srcset="${escapeHtml(getWebpSrc(p.cardImage) ?? p.cardImage)}" type="image/webp" /><img src="${escapeHtml(p.cardImage)}" alt="${escapeHtml(p.name)} — ${escapeHtml(p.propertyType)} in ${escapeHtml(p.shortLocation)}" loading="lazy" class="h-full w-full object-cover object-top" /></picture>`
+      ? `<picture class="contents"><source srcset="${escapeHtml(getCardWebpSrc(p.cardImage) ?? p.cardImage)}" type="image/webp" /><img src="${escapeHtml(p.cardImage)}" alt="${escapeHtml(p.name)} — ${escapeHtml(p.propertyType)} in ${escapeHtml(p.shortLocation)}" loading="lazy" class="h-full w-full object-cover object-top" /></picture>`
       : `<div class="flex h-full w-full items-center justify-center bg-[#292B27] p-6 text-center font-serif text-xl text-[#FFFFFF]">${escapeHtml(p.name)}</div>`;
     return `
       <article class="bg-[#FFFFFF] border border-[#D8C8B3] hover:border-[#8F4B32] transition-colors">
@@ -262,6 +266,7 @@ function renderHomeBody(): string {
     <section class="relative overflow-hidden bg-[#18202C] text-[#F5F1E9] border-b border-[#D8C8B3]/30">
       <div class="absolute inset-0">
         <picture class="contents">
+          <source media="(max-width: 767px)" srcset="/assets/aistudio/image_e821907a-768w.webp" type="image/webp" />
           <source srcset="/assets/aistudio/image_e821907a.webp" type="image/webp" />
           <img src="/assets/aistudio/image_e821907a.png" alt="Luxury twilight residential architecture overlooking tranquil waters — AVR HOMES" width="1554" height="1012" class="h-full w-full object-cover object-[76%_54%] sm:object-[72%_52%] lg:object-[center_52%] select-none" />
         </picture>
@@ -471,6 +476,7 @@ function main(): void {
       ogImage: '/images/corporate/hero-cinematic.jpg',
       ogImageAlt: 'AVR HOMES — Residential Apartments, Duplex Villas & Plots in Chennai',
       preloadImage: '/assets/aistudio/image_e821907a.png',
+      preloadMobileImage: '/assets/aistudio/image_e821907a-768w.webp',
       structuredData: buildHomeStructuredData(),
       bodyHtml: renderHomeBody(),
     },

@@ -78,3 +78,19 @@ export const WEBP_MANIFEST: Record<string, string> = {
 export function getWebpSrc(src: string): string | undefined {
   return WEBP_MANIFEST[src];
 }
+
+export const CARD_WEBP_MANIFEST: Record<string, string> = {
+  "/images/projects/aura/elevation-day.jpg": "/images/projects/aura/elevation-day-640w.webp",
+  "/images/projects/lorex/elevation-day.jpg": "/images/projects/lorex/elevation-day-640w.webp",
+  "/images/projects/luxe/elevation-day.jpg": "/images/projects/luxe/elevation-day-640w.webp",
+  "/images/projects/vista/elevation-evening.jpg": "/images/projects/vista/elevation-evening-640w.webp",
+  "/images/projects/grand/elevation-night.jpg": "/images/projects/grand/elevation-night-640w.webp",
+  "/images/projects/pansy/elevation-evening.jpg": "/images/projects/pansy/elevation-evening-640w.webp",
+  "/images/projects/malar-enclave/elevation-day.jpg": "/images/projects/malar-enclave/elevation-day-640w.webp",
+  "/images/projects/duplex-villa/elevation-night.jpg": "/images/projects/duplex-villa/elevation-night-640w.webp",
+  "/images/projects/paradise/elevation.jpg": "/images/projects/paradise/elevation-640w.webp"
+};
+
+export function getCardWebpSrc(src: string): string | undefined {
+  return CARD_WEBP_MANIFEST[src] ?? WEBP_MANIFEST[src];
+}

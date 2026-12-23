@@ -3,7 +3,7 @@ import { Globe, Mail, Phone } from 'lucide-react';
 import { BrandLogo, SkylineLineArt } from '../common/OrnamentalSvg';
 import { SocialMediaGroup } from '../SocialButtons/SocialMediaGroup';
 import { CORPORATE_CONFIG, getProjectHref } from '../../config/siteConfig';
-import { ALL_PROJECTS } from '../../data/projects';
+import { PROJECT_SUMMARIES } from '../../data/projects/summaries';
 import type { ProjectData } from '../../types/project';
 
 interface SiteFooterProps {
@@ -87,7 +87,7 @@ export function SiteFooter({ project }: SiteFooterProps) {
               All Projects
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-5 gap-y-4">
-              {ALL_PROJECTS.map((item) => (
+              {PROJECT_SUMMARIES.map((item) => (
                 <Link
                   key={item.slug}
                   to={getProjectHref(item.slug)}
