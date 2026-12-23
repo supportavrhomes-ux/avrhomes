@@ -157,7 +157,7 @@ function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string
 function renderSharedShell(innerHtml: string): string {
   const projectFooterLinks = ALL_PROJECTS.map(
     (item) =>
-      `<a href="/projects/${escapeHtml(item.slug)}" class="group block text-[#FFFFFF]/92 hover:text-[#FFFFFF] transition-colors"><span class="block font-serif text-base lg:text-lg font-normal leading-snug group-hover:text-[#F2E5CE]">${escapeHtml(item.name)}</span><span class="block text-[10px] font-normal uppercase tracking-[0.12em] text-[#F2E5CE]/90 mt-0.5">${escapeHtml(item.shortLocation)}</span></a>`,
+      `<a href="/projects/${escapeHtml(item.slug)}" class="block font-serif text-base lg:text-lg font-normal leading-snug text-[#FFFFFF]/92 hover:text-[#F2E5CE] transition-colors">${escapeHtml(item.name)}</a>`,
   ).join('\n');
 
   const socialLinks = CORPORATE_CONFIG.socials
@@ -207,7 +207,7 @@ function renderSharedShell(innerHtml: string): string {
           <div class="grid grid-cols-1 md:grid-cols-12 gap-10 py-10 text-sm">
             <div class="md:col-span-4 space-y-3">
               <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2E5CE]">AVR HOMES · Since ${CORPORATE_CONFIG.foundingYear}</p>
-              <p class="text-sm font-normal text-[#F5F1E9]/95 leading-relaxed max-w-sm">${escapeHtml(CORPORATE_CONFIG.companyDescription)} Also offering residential plots across Chennai.</p>
+              <p class="text-sm font-normal text-[#F5F1E9]/95 leading-relaxed max-w-sm">Trusted Chennai residential builder since ${CORPORATE_CONFIG.foundingYear} — crafting low-density apartments, independent duplex villas, and clear-title plots.</p>
               <p class="text-xs text-[#F2E5CE]/90">${escapeHtml(CORPORATE_CONFIG.officeAddress.streetAddress)}, Chennai, ${escapeHtml(CORPORATE_CONFIG.officeAddress.addressRegion)} ${escapeHtml(CORPORATE_CONFIG.officeAddress.postalCode)}</p>
             </div>
             <div class="md:col-span-8">
@@ -231,15 +231,16 @@ function renderHomeBody(): string {
       ? `<picture class="contents"><source srcset="${escapeHtml(getWebpSrc(p.cardImage) ?? p.cardImage)}" type="image/webp" /><img src="${escapeHtml(p.cardImage)}" alt="${escapeHtml(p.name)} — ${escapeHtml(p.propertyType)} in ${escapeHtml(p.shortLocation)}" loading="lazy" class="h-full w-full object-cover object-top" /></picture>`
       : `<div class="flex h-full w-full items-center justify-center bg-[#292B27] p-6 text-center font-serif text-xl text-[#FFFFFF]">${escapeHtml(p.name)}</div>`;
     return `
-      <a href="/projects/${escapeHtml(p.slug)}" class="block bg-[#FFFFFF] border border-[#D8C8B3] hover:border-[#8F4B32] transition-colors">
+      <article class="bg-[#FFFFFF] border border-[#D8C8B3] hover:border-[#8F4B32] transition-colors">
         <div class="aspect-[4/3] w-full overflow-hidden bg-[#292B27]">${imgHtml}</div>
         <div class="p-5 sm:p-6">
           <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8F4B32]">${escapeHtml(status)} · ${escapeHtml(p.propertyType)}</p>
-          <h3 class="mt-2 font-serif text-2xl font-normal text-[#292B27] leading-tight">${escapeHtml(p.name)}</h3>
+          <p class="mt-2 font-serif text-2xl font-normal text-[#292B27] leading-tight">${escapeHtml(p.name)}</p>
           <p class="mt-1.5 text-xs font-medium text-[#444640]">${escapeHtml(p.shortLocation)}</p>
           <p class="mt-3 text-[13.5px] font-normal leading-relaxed text-[#444640]">${escapeHtml(p.cardSummary)}</p>
+          <p class="mt-4 pt-3 border-t border-[#D8C8B3]/70"><a href="/projects/${escapeHtml(p.slug)}" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8F4B32] hover:underline">View ${escapeHtml(p.name)}</a></p>
         </div>
-      </a>`;
+      </article>`;
   }).join('\n');
 
   const servicesHtml = CORPORATE_SERVICES.map(
@@ -249,12 +250,12 @@ function renderHomeBody(): string {
 
   const insightsHtml = CORPORATE_INSIGHTS.map(
     (g) =>
-      `<article class="bg-[#FFFFFF] border border-[#D8C8B3] p-7 flex flex-col justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8F4B32]">${escapeHtml(g.category)} · ${escapeHtml(g.readTime)}</p><h3 class="mt-3 font-serif text-2xl font-normal text-[#292B27] leading-snug">${escapeHtml(g.title)}</h3><p class="mt-3 text-sm text-[#444640] leading-[1.7]">${escapeHtml(g.excerpt)}</p></div><div class="mt-6 pt-4 border-t border-[#D8C8B3]/70 flex items-center justify-between gap-3"><a href="/insights/${escapeHtml(g.id)}" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8F4B32] hover:underline">Read Guide</a><a href="/projects/${escapeHtml(g.relatedProjectSlug)}" class="text-xs font-medium text-[#444640] hover:text-[#8F4B32]">Explore ${escapeHtml(g.relatedProjectName)} →</a></div></article>`,
+      `<article class="bg-[#FFFFFF] border border-[#D8C8B3] p-7 flex flex-col justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8F4B32]">${escapeHtml(g.category)} · ${escapeHtml(g.readTime)}</p><h3 class="mt-3 font-serif text-2xl font-normal text-[#292B27] leading-snug">${escapeHtml(g.title)}</h3><p class="mt-3 text-sm text-[#444640] leading-[1.7]">${escapeHtml(g.excerpt)}</p></div><div class="mt-6 pt-4 border-t border-[#D8C8B3]/70 flex items-center justify-between gap-3"><a href="/insights/${escapeHtml(g.id)}" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8F4B32] hover:underline">Read ${escapeHtml(g.category)}</a><a href="/projects/${escapeHtml(g.relatedProjectSlug)}" class="text-xs font-medium text-[#444640] hover:text-[#8F4B32]">Explore ${escapeHtml(g.relatedProjectName)}</a></div></article>`,
   ).join('\n');
 
   const faqsHtml = HOME_FAQS.map(
     (f) =>
-      `<article class="h-full bg-[#FFFFFF] border border-[#D8C8B3] p-6 sm:p-7"><h3 class="font-serif text-xl sm:text-[23px] font-normal text-[#292B27] leading-snug">${escapeHtml(f.question)}</h3><p class="mt-3 text-sm sm:text-[14.5px] font-normal text-[#444640] leading-[1.75]">${escapeHtml(f.answer)}</p></article>`,
+      `<article class="h-full bg-[#FFFFFF] border border-[#D8C8B3] p-6 sm:p-7"><p class="font-serif text-xl sm:text-[23px] font-normal text-[#292B27] leading-snug">${escapeHtml(f.question)}</p><p class="mt-3 text-sm sm:text-[14.5px] font-normal text-[#444640] leading-[1.75]">${escapeHtml(f.answer)}</p></article>`,
   ).join('\n');
 
   return renderSharedShell(`

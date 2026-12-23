@@ -33,9 +33,9 @@ export const CORPORATE_ABOUT = {
   kicker: 'Our Legacy · Since 2011',
   heading: 'Crafting Homes in Chennai',
   summary:
-    'Chennai-based residential real estate developer creating thoughtful apartments and duplex villas across Mogappair, Nolambur, Mugalivakkam, Ayanambakkam, Athipet, Maduravoyal and Porur.',
+    'Building aspirations and delivering lasting value across Mogappair, Nolambur, Mugalivakkam, Ayanambakkam, Athipet, Maduravoyal and Porur since 2011.',
   extended:
-    'With a heritage of trust since 2011, experienced site engineers, carefully selected construction materials, and spacious, well-planned architectural designs, AVR HOMES also offers residential plots across Chennai alongside apartments and independent duplex villas crafted for lasting family value.',
+    'With experienced site engineers, carefully selected construction materials, and spacious, well-planned architectural designs, AVR HOMES creates thoughtful apartments, independent duplex villas, and residential plots across Chennai.',
 };
 
 export const CORPORATE_SERVICES: CorporateService[] = [

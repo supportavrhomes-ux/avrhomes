@@ -69,7 +69,8 @@ export function SiteFooter({ project }: SiteFooterProps) {
               {project ? `${project.name} · AVR HOMES` : `AVR HOMES · Since ${CORPORATE_CONFIG.foundingYear}`}
             </p>
             <p className="text-sm font-normal text-[#F5F1E9]/95 leading-relaxed max-w-sm">
-              {CORPORATE_CONFIG.companyDescription} Also offering residential plots across Chennai.
+              Trusted Chennai residential builder since {CORPORATE_CONFIG.foundingYear} — crafting
+              low-density apartments, independent duplex villas, and clear-title plots.
             </p>
             {project && (
               <Link
