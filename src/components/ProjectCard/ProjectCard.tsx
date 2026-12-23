@@ -8,6 +8,7 @@ import {
   isExternalProjectUrl,
 } from '../../config/siteConfig';
 import { AvrButton } from '../common/AvrButton';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 
 interface ProjectCardProps {
   project: ProjectData;
@@ -137,10 +138,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="avr-card3d-media relative aspect-[4/3] w-full overflow-hidden bg-[#292B27]">
           {hasCardImage ? (
             <>
-              <img
+              <ResponsiveImage
                 src={project.cardImage}
                 alt={`${project.name} — ${project.propertyType} in ${project.shortLocation}`}
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="avr-card3d-zoom h-full w-full object-cover object-top"
               />
@@ -151,9 +153,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </>
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#292B27] via-[#222420] to-[#1A1C19] px-6 text-center">
-              <img
+              <ResponsiveImage
                 src="/logo/avr-homes-emblem.png"
                 alt="AVR HOMES emblem"
+                loading="lazy"
                 className="h-14 w-14 object-contain opacity-95"
               />
               <p className="mt-3 font-serif text-xl font-light text-[#FFFFFF] tracking-wide">

@@ -24,9 +24,9 @@ export function RevealText({
     return (
       <div className={`overflow-hidden pb-[0.18em] -mb-[0.18em] ${className}`}>
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 1, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.95, delay, ease: ARCH_EASE }}
+          transition={{ duration: 0.7, delay, ease: ARCH_EASE }}
         >
           {children}
         </motion.div>
@@ -88,9 +88,9 @@ interface PageTransitionProps {
 export function PageTransition({ children, className = '' }: PageTransitionProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 1, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, ease: ARCH_EASE }}
+      transition={{ duration: 0.4, ease: ARCH_EASE }}
       className={className}
     >
       {children}

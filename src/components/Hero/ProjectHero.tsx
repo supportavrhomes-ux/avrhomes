@@ -5,6 +5,7 @@ import { getProjectAvailabilityStatus } from '../../config/siteConfig';
 import { EditorialRule } from '../common/OrnamentalSvg';
 import { AvrButton } from '../common/AvrButton';
 import { ARCH_EASE, RevealText } from '../common/MotionPrimitives';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 import { useEnquiry } from '../EnquiryForm/EnquiryContext';
 
 interface ProjectHeroProps {
@@ -134,7 +135,7 @@ export function ProjectHero({ project, exploreLabel = 'Explore Project' }: Proje
             <figure className="group overflow-hidden border border-[#D8C8B3]/35 bg-[#1E201D]">
               <div className="aspect-[16/11] sm:aspect-[16/10.5] w-full overflow-hidden">
                 {hasHeroImage ? (
-                  <img
+                  <ResponsiveImage
                     src={project.heroImage}
                     alt={`${project.name} official architectural building elevation in ${project.location}`}
                     loading="eager"
@@ -145,7 +146,7 @@ export function ProjectHero({ project, exploreLabel = 'Explore Project' }: Proje
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#292B27] via-[#20221E] to-[#171916] px-8 text-center">
-                    <img
+                    <ResponsiveImage
                       src="/logo/avr-homes-emblem.png"
                       alt="AVR HOMES approved emblem"
                       className="h-24 w-24 object-contain"

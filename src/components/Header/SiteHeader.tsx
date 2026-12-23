@@ -5,6 +5,7 @@ import { AvrButton } from '../common/AvrButton';
 import { ALL_PROJECTS } from '../../data/projects';
 import { getProjectHref, isExternalProjectUrl } from '../../config/siteConfig';
 import { useEnquiry } from '../EnquiryForm/EnquiryContext';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 import type { ProjectData } from '../../types/project';
 
 interface SiteHeaderProps {
@@ -78,13 +79,13 @@ export function SiteHeader({ project }: SiteHeaderProps) {
           className="inline-flex items-center gap-[24px] sm:gap-[40px] xl:gap-[60px] shrink-0"
         >
           <span className="inline-flex items-center shrink-0">
-            <img
+            <ResponsiveImage
               src="/logo/avr-homes-header-logo.png"
               alt="AVR HOMES emblem"
               width={487}
               height={380}
               loading="eager"
-              decoding="sync"
+              decoding="async"
               className="h-[44px] sm:h-[58px] lg:h-[66px] w-auto max-w-none object-contain shrink-0 block select-none"
             />
           </span>

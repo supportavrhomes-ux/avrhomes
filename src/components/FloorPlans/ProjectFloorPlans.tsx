@@ -16,6 +16,7 @@ import type { ProjectData } from '../../types/project';
 import { EditorialRule } from '../common/OrnamentalSvg';
 import { AvrButton } from '../common/AvrButton';
 import { FadeInSection, RevealText } from '../common/MotionPrimitives';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 import { useEnquiry } from '../EnquiryForm/EnquiryContext';
 
 interface LoadedFloorPlan {
@@ -274,7 +275,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
                             : 'aspect-[16/11]'
                         }`}
                       >
-                        <img
+                        <ResponsiveImage
                           src={plan.previewSrc}
                           alt={`${project.name} — ${plan.label} architectural preview`}
                           loading="lazy"

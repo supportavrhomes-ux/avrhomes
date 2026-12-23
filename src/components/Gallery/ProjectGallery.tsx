@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import type { GalleryImage, MediaAuthenticity, ProjectData } from '../../types/project';
 import { EditorialRule } from '../common/OrnamentalSvg';
 import { FadeInSection, RevealText } from '../common/MotionPrimitives';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 
 function formatAuthenticityLabel(type: MediaAuthenticity): string {
   switch (type) {
@@ -84,7 +85,7 @@ export function ProjectGallery({ project }: { project: ProjectData }) {
                   className="relative block w-full aspect-[4/3] overflow-hidden bg-[#292B27] text-left cursor-pointer"
                   aria-label={`Enlarge ${img.title}`}
                 >
-                  <img
+                  <ResponsiveImage
                     src={img.src}
                     alt={`${project.name} — ${img.title} (${formatAuthenticityLabel(img.authenticity)})`}
                     loading="lazy"

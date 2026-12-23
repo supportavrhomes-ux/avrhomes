@@ -10,6 +10,7 @@ import {
   buildPrivacyStructuredData,
   buildProjectStructuredData,
 } from '../src/seo/structuredData';
+import { getWebpSrc } from '../src/data/webpManifest';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const ROUTES_OUT_DIR = path.join(DIST_DIR, '__routes');
@@ -119,9 +120,12 @@ function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string
   );
 
   if (spec.preloadImage) {
+    const webpPreload = getWebpSrc(spec.preloadImage);
+    const preloadHref = webpPreload ?? spec.preloadImage;
+    const preloadTypeAttr = webpPreload ? ' type="image/webp"' : '';
     html = html.replace(
-      /<link\s+rel="preload"\s+as="image"\s+href="\/logo\/avr-homes-header-logo\.png"\s*\/>/i,
-      `<link rel="preload" as="image" href="${escapeHtml(spec.preloadImage)}" />\n    <link rel="preload" as="image" href="/logo/avr-homes-header-logo.png" />`,
+      /<link\s+rel="preload"\s+as="image"\s+href="\/logo\/avr-homes-header-logo\.webp"[^>]*\/>/i,
+      `<link rel="preload" as="image" href="${escapeHtml(preloadHref)}"${preloadTypeAttr} />\n    <link rel="preload" as="image" href="/logo/avr-homes-header-logo.webp" type="image/webp" />`,
     );
   }
 
@@ -137,7 +141,7 @@ function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string
 
   html = html.replace(
     /<div\s+id="root"><\/div>/i,
-    `<div id="root">${spec.bodyHtml}</div>`,
+    `<div id="root"></div>\n    <noscript>${spec.bodyHtml}</noscript>`,
   );
 
   const gtmMatches = html.match(new RegExp(GTM_ID, 'g')) ?? [];

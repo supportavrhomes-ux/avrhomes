@@ -1,3 +1,5 @@
+import { ResponsiveImage } from './ResponsiveImage';
+
 interface BrandLogoProps {
   compact?: boolean;
   variant?: 'light' | 'dark';
@@ -16,7 +18,7 @@ export function BrandLogo({
   compact = false,
   variant = 'light',
   loading = 'eager',
-  decoding = 'sync',
+  decoding = 'async',
 }: BrandLogoProps) {
   const isDarkSurface = variant === 'dark';
 
@@ -26,7 +28,7 @@ export function BrandLogo({
 
   return (
     <span className="inline-flex items-center shrink-0">
-      <img
+      <ResponsiveImage
         src={isDarkSurface ? '/logo/avr-homes-footer-logo.png' : '/logo/avr-homes-header-logo.png'}
         alt="AVR HOMES — Creating Dreams"
         width={487}

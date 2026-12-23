@@ -15,6 +15,7 @@ import type { ProjectData, ProjectKeyFact } from '../../types/project';
 import { EditorialRule } from '../common/OrnamentalSvg';
 import { AvrButton } from '../common/AvrButton';
 import { FadeInSection, RevealText } from '../common/MotionPrimitives';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 import { useEnquiry } from '../EnquiryForm/EnquiryContext';
 
 function FactIcon({ icon }: { icon: ProjectKeyFact['icon'] }) {
@@ -57,7 +58,7 @@ export function ProjectOverview({ project }: { project: ProjectData }) {
             <figure className="group overflow-hidden border border-[#D8C8B3] bg-[#FFFFFF]">
               <div className="aspect-[4/3.2] w-full overflow-hidden">
                 {hasOverviewImage ? (
-                  <img
+                  <ResponsiveImage
                     src={project.overviewImage}
                     alt={`${project.name} architectural detail`}
                     loading="lazy"
@@ -66,9 +67,10 @@ export function ProjectOverview({ project }: { project: ProjectData }) {
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-[#292B27] px-6 text-center">
-                    <img
+                    <ResponsiveImage
                       src="/logo/avr-homes-emblem.png"
                       alt="AVR HOMES emblem"
+                      loading="lazy"
                       className="h-16 w-16 object-contain"
                     />
                     <p className="mt-3 font-serif text-xl font-light text-[#FFFFFF]">

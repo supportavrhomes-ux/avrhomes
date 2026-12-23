@@ -4,6 +4,7 @@ import { useEnquiry } from './EnquiryContext';
 import { CORPORATE_CONFIG } from '../../config/siteConfig';
 import { AvrButton } from '../common/AvrButton';
 import { FadeInSection, RevealText } from '../common/MotionPrimitives';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 import { WhatsAppButton } from '../WhatsAppEnquiry/WhatsAppButton';
 
 export function ProjectCtaBand({
@@ -38,7 +39,7 @@ export function ProjectCtaBand({
               }`}
             >
               {hasBackdropImage ? (
-                <img
+                <ResponsiveImage
                   src={project.ctaBackdropImage}
                   alt={backdropAlt}
                   loading="lazy"
@@ -51,9 +52,10 @@ export function ProjectCtaBand({
                 />
               ) : (
                 <div className="flex h-full min-h-[240px] w-full flex-col items-center justify-center bg-gradient-to-br from-[#292B27] via-[#222420] to-[#171916] p-8 text-center">
-                  <img
+                  <ResponsiveImage
                     src="/logo/avr-homes-emblem.png"
                     alt="AVR HOMES emblem"
+                    loading="lazy"
                     className="h-16 w-16 object-contain"
                   />
                   <p className="mt-4 font-serif text-2xl font-light text-[#FFFFFF]">

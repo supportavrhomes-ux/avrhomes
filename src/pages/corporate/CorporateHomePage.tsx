@@ -24,6 +24,7 @@ import { CustomerReviews } from '../../components/CustomerReviews/CustomerReview
 import { WhatsAppButton } from '../../components/WhatsAppEnquiry/WhatsAppButton';
 import { EditorialRule } from '../../components/common/OrnamentalSvg';
 import { AvrButton } from '../../components/common/AvrButton';
+import { ResponsiveImage } from '../../components/common/ResponsiveImage';
 import {
   ARCH_EASE,
   AnimatedCounter,
@@ -86,7 +87,7 @@ export function CorporateHomePage() {
             {/* 1. Architectural Hero — Full-bleed Twilight Residential Background */}
             <section className="relative overflow-hidden bg-[#18202C] text-[#F5F1E9] border-b border-[#D8C8B3]/30">
               <div className="absolute inset-0">
-                <img
+                <ResponsiveImage
                   src="/assets/aistudio/image_e821907a.png"
                   alt="Luxury twilight residential architecture overlooking tranquil waters — AVR HOMES"
                   width={1554}
@@ -576,7 +577,7 @@ export function CorporateHomePage() {
                   {/* Right: Charcoal Architectural Get in Touch Panel */}
                   <FadeInSection delay={0.12} className="lg:col-span-5">
                     <div className="group relative h-full overflow-hidden bg-[#292B27] text-[#F5F1E9] border border-[#292B27]">
-                      <img
+                      <ResponsiveImage
                         src="/images/corporate/cta-living-backdrop.jpg"
                         alt="Warm residential living room backdrop"
                         loading="lazy"

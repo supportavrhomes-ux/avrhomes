@@ -1,6 +1,15 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(webp|avif|jpg|jpeg|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -17,6 +26,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_URI} ^(.+)/$
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
+  # Long-term immutable cache for fingerprinted Vite JS/CSS bundles
+  RewriteRule ^assets/.*\.(js|css)$ - [E=IMMUTABLE_ASSET:1]
+
   # Serve existing static files and directory index (/) directly
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
@@ -27,4 +39,8 @@ ErrorDocument 404 /404.html
 
   # Return true HTTP 404 for unknown paths (avoid Soft 404s)
   RewriteRule ^ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE_ASSET
 </IfModule>
