@@ -71,12 +71,12 @@ export function SiteHeader({ project }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#F5F1E9]/95 backdrop-blur-md border-b border-[#D8C8B3]">
-      <div className="mx-auto max-w-[1440px] flex items-center justify-between gap-2 sm:gap-5 lg:gap-6 xl:gap-8 px-3 sm:px-7 lg:px-10 xl:px-14 h-[80px] sm:h-[88px] lg:h-[96px]">
+      <div className="mx-auto max-w-[1440px] flex items-center justify-between gap-2 sm:gap-5 lg:gap-6 xl:gap-8 px-3 sm:px-7 lg:px-10 xl:px-14 h-[68px] sm:h-[88px] lg:h-[96px]">
         {/* Left — Complete AVR HOMES Brand Identity (Emblem Left + Centred Wordmark/Tagline Right) */}
         <Link
           to="/"
           aria-label="AVR HOMES — Creating Dreams"
-          className="inline-flex items-center gap-[24px] sm:gap-[40px] xl:gap-[60px] shrink-0"
+          className="inline-flex items-center gap-3 sm:gap-[40px] xl:gap-[60px] shrink-0"
         >
           <span className="inline-flex items-center shrink-0">
             <ResponsiveImage

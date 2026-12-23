@@ -174,8 +174,8 @@ function renderSharedShell(innerHtml: string): string {
   return `
     <div class="min-h-screen flex flex-col bg-[#F5F1E9] text-[#292B27]">
       <header class="sticky top-0 z-40 bg-[#F5F1E9]/95 backdrop-blur-md border-b border-[#D8C8B3]">
-        <div class="mx-auto max-w-[1440px] flex items-center justify-between gap-2 sm:gap-5 lg:gap-6 xl:gap-8 px-3 sm:px-7 lg:px-10 xl:px-14 h-[80px] sm:h-[88px] lg:h-[96px]">
-          <a href="/" aria-label="AVR HOMES — Creating Dreams" class="inline-flex items-center gap-[24px] sm:gap-[40px] xl:gap-[60px] shrink-0">
+        <div class="mx-auto max-w-[1440px] flex items-center justify-between gap-2 sm:gap-5 lg:gap-6 xl:gap-8 px-3 sm:px-7 lg:px-10 xl:px-14 h-[68px] sm:h-[88px] lg:h-[96px]">
+          <a href="/" aria-label="AVR HOMES — Creating Dreams" class="inline-flex items-center gap-3 sm:gap-[40px] xl:gap-[60px] shrink-0">
             <span class="inline-flex items-center shrink-0">
               <picture class="contents">
                 <source srcset="/logo/avr-homes-header-logo.webp" type="image/webp" />
@@ -272,18 +272,18 @@ function renderHomeBody(): string {
         </picture>
         <div class="absolute inset-0" style="background: linear-gradient(96deg, rgba(14,20,32,0.76) 0%, rgba(18,24,35,0.52) 44%, rgba(20,25,33,0.16) 72%, rgba(20,25,33,0.04) 100%);" aria-hidden="true"></div>
       </div>
-      <div class="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 min-h-[580px] sm:min-h-[640px] lg:min-h-[720px] xl:min-h-[780px] flex items-center py-20 md:py-24">
+      <div class="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 min-h-[calc(100svh-68px)] sm:min-h-[640px] lg:min-h-[720px] xl:min-h-[780px] flex items-center py-7 pb-16 sm:py-20 md:py-24">
         <div class="max-w-xl lg:max-w-2xl">
           <p class="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2E5CE]">AVR HOMES · Since 2011</p>
-          <h1 class="mt-6 pb-2 font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-light leading-[1.12] tracking-[0.02em] text-[#FFFFFF]">
+          <h1 class="mt-4 sm:mt-6 pb-1 sm:pb-2 font-serif text-[38px] sm:text-6xl md:text-7xl lg:text-[76px] font-light leading-[1.08] sm:leading-[1.12] tracking-[0.02em] text-[#FFFFFF]">
             <span class="block">Building Aspirations.</span>
-            <span class="block italic text-[#F2E5CE] mt-1">Delivering Value.</span>
+            <span class="block italic text-[#F2E5CE] mt-0.5 sm:mt-1">Delivering Value.</span>
           </h1>
-          <p class="mt-4 block font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#F2E5CE]/95">2, 3 &amp; 4 BHK Flats, Duplex Villas &amp; Plots in Chennai</p>
-          <p class="mt-6 text-base sm:text-[17px] font-normal text-[#F5F1E9]/95 leading-[1.75] max-w-xl">${escapeHtml(CORPORATE_CONFIG.companyDescription)} Also offering residential plots across Chennai.</p>
-          <div class="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#projects" class="inline-flex items-center justify-center rounded-full bg-[#E5B869] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1E201D]">Explore Projects</a>
-            <a href="#contact" class="inline-flex items-center justify-center rounded-full border border-[#F2E5CE]/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]">Enquire Now</a>
+          <p class="mt-2.5 sm:mt-4 block font-sans text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#F2E5CE]/95">2, 3 &amp; 4 BHK Flats, Duplex Villas &amp; Plots in Chennai</p>
+          <p class="mt-3.5 sm:mt-6 text-[14.5px] sm:text-[17px] font-normal text-[#F5F1E9]/95 leading-[1.6] sm:leading-[1.75] max-w-xl">${escapeHtml(CORPORATE_CONFIG.companyDescription)} Also offering residential plots across Chennai.</p>
+          <div class="mt-6 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4 pr-14 sm:pr-0">
+            <a href="#projects" class="inline-flex items-center justify-center rounded-full bg-[#E5B869] px-4 py-2.5 sm:px-7 sm:py-3.5 text-[12px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#1E201D]">Explore Projects</a>
+            <a href="#contact" class="inline-flex items-center justify-center rounded-full border border-[#F2E5CE]/60 px-4 py-2.5 sm:px-7 sm:py-3.5 text-[12px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#FFFFFF]">Enquire Now</a>
           </div>
         </div>
       </div>

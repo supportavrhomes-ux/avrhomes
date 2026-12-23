@@ -124,26 +124,26 @@ export function CorporateHomePage() {
                 />
               </div>
 
-              <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 min-h-[580px] sm:min-h-[640px] lg:min-h-[720px] xl:min-h-[780px] flex items-center py-20 md:py-24">
+              <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 min-h-[calc(100svh-68px)] sm:min-h-[640px] lg:min-h-[720px] xl:min-h-[780px] flex items-center py-7 pb-16 sm:py-20 md:py-24">
                 <div className="max-w-xl lg:max-w-2xl">
                   <RevealText immediate delay={0.05}>
                     <EditorialRule label="AVR HOMES · Since 2011" dark />
                   </RevealText>
 
-                  <div className="mt-6 font-serif font-light leading-[1.12] tracking-[0.02em]">
+                  <div className="mt-4 sm:mt-6 font-serif font-light leading-[1.08] sm:leading-[1.12] tracking-[0.02em]">
                     <RevealText immediate delay={0.14}>
-                      <h1 className="pb-2 text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-light text-[#FFFFFF]">
+                      <h1 className="pb-1 sm:pb-2 text-[38px] sm:text-6xl md:text-7xl lg:text-[76px] font-light text-[#FFFFFF]">
                         <span className="block">Building Aspirations.</span>
-                        <span className="block italic text-[#F2E5CE] mt-1">Delivering Value.</span>
+                        <span className="block italic text-[#F2E5CE] mt-0.5 sm:mt-1">Delivering Value.</span>
                       </h1>
-                      <p className="mt-4 block font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#F2E5CE]/95">
+                      <p className="mt-2.5 sm:mt-4 block font-sans text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#F2E5CE]/95">
                         2, 3 &amp; 4 BHK Flats, Duplex Villas &amp; Plots in Chennai
                       </p>
                     </RevealText>
                   </div>
 
-                  <RevealText immediate delay={0.28} className="mt-6">
-                    <p className="text-base sm:text-[17px] font-normal text-[#F5F1E9]/95 leading-[1.75] max-w-xl">
+                  <RevealText immediate delay={0.28} className="mt-3.5 sm:mt-6">
+                    <p className="text-[14.5px] sm:text-[17px] font-normal text-[#F5F1E9]/95 leading-[1.6] sm:leading-[1.75] max-w-xl">
                       {CORPORATE_CONFIG.companyDescription} Also offering residential plots across Chennai.
                     </p>
                   </RevealText>
@@ -152,14 +152,20 @@ export function CorporateHomePage() {
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.85, delay: 0.42, ease: ARCH_EASE }}
-                    className="mt-10 flex flex-wrap items-center gap-4"
+                    className="mt-6 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4 pr-14 sm:pr-0"
                   >
-                    <AvrButton as="a" href="#projects" variant="gold">
+                    <AvrButton
+                      as="a"
+                      href="#projects"
+                      variant="gold"
+                      className="!min-h-[42px] sm:!min-h-[50px] !px-4 sm:!px-7 !text-[13px] sm:!text-[15px]"
+                    >
                       Explore Projects
                     </AvrButton>
 
                     <AvrButton
                       variant="gold"
+                      className="!min-h-[42px] sm:!min-h-[50px] !px-4 sm:!px-7 !text-[13px] sm:!text-[15px]"
                       onClick={() =>
                         openEnquiry({
                           projectSlug: 'corporate',

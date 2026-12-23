@@ -37,9 +37,9 @@ export function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel}
-        className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex h-[54px] w-[54px] sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] shadow-[0_6px_20px_rgba(0,0,0,0.18)] hover:bg-[#20BD5A] hover:shadow-[0_10px_24px_rgba(0,0,0,0.24)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${className}`}
+        className={`fixed bottom-3.5 right-3.5 sm:bottom-6 sm:right-6 z-40 inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] shadow-[0_6px_20px_rgba(0,0,0,0.18)] hover:bg-[#20BD5A] hover:shadow-[0_10px_24px_rgba(0,0,0,0.24)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${className}`}
       >
-        <WhatsAppIcon className="h-7 w-7 sm:h-[30px] sm:w-[30px] shrink-0" />
+        <WhatsAppIcon className="h-6 w-6 sm:h-[30px] sm:w-[30px] shrink-0" />
       </a>
     );
   }
