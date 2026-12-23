@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
+  ArrowUpRight,
   Award,
   BookOpen,
   Compass,
