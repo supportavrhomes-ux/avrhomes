@@ -14,6 +14,8 @@ export interface CorporateInsight {
   id: string;
   category: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   excerpt: string;
   readTime: string;
   body: string[];
@@ -140,6 +142,9 @@ export const CORPORATE_INSIGHTS: CorporateInsight[] = [
     id: 'mogappair-connectivity-guide',
     category: 'Neighbourhood Guide',
     title: 'Why Families Choose Mogappair & Nolambur in West Chennai',
+    seoTitle: 'Mogappair & Nolambur Guide | AVR HOMES',
+    seoDescription:
+      'Explore Mogappair & Nolambur connectivity—Metro stations, CBSE schools, hospitals & shopping hubs near AVR HOMES.',
     excerpt:
       'How proximity to Thirumangalam & Koyambedu Metro, Velammal Vidyalaya (CBSE), SBIOA, DAV & Spartan schools, and multi-speciality hospitals shapes daily life.',
     readTime: '3 min read',
@@ -155,6 +160,9 @@ export const CORPORATE_INSIGHTS: CorporateInsight[] = [
     id: 'low-density-apartments-checklist',
     category: 'Homebuyer Guide',
     title: 'What to Look for in a Low-Density 3 BHK Apartment Before You Move In',
+    seoTitle: 'Low-Density 3 BHK Checklist | AVR HOMES',
+    seoDescription:
+      'Ready-to-move 3 BHK buyer checklist: floor density, daylight, covered parking, rainwater harvesting, borewell & lift backup.',
     excerpt:
       'Evaluating floor density, natural daylight, covered parking, borewell & metro-water provisioning, and ready-to-move inspection points.',
     readTime: '4 min read',
@@ -170,6 +178,9 @@ export const CORPORATE_INSIGHTS: CorporateInsight[] = [
     id: 'villa-vs-apartment-west-chennai',
     category: 'Architecture & Living',
     title: 'Choosing Between an Independent Duplex Villa and a Boutique 3 BHK Flat',
+    seoTitle: 'Duplex Villa vs 3 BHK Flat | AVR HOMES',
+    seoDescription:
+      'Compare 4 BHK red-brick duplex villas vs boutique 2, 3 & 4 BHK flats in Mogappair & Nolambur, West Chennai.',
     excerpt:
       'Comparing multi-level family privacy in a red-brick 4 BHK duplex villa with the convenient lifestyle of well-planned 2, 3 & 4 BHK flats.',
     readTime: '3 min read',

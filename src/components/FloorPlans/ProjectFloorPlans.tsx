@@ -175,7 +175,7 @@ export function ProjectFloorPlans({ project }: { project: ProjectData }) {
             </RevealText>
             <RevealText delay={0.08} className="mt-3">
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light text-[#292B27] leading-tight">
-                Floor Plans
+                {project.name} Floor Plans
               </h2>
             </RevealText>
             <FadeInSection delay={0.14}>

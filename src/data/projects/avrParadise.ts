@@ -122,7 +122,7 @@ export const avrParadise: ProjectData = {
   ctaSubtext:
     'Connect with AVR HOMES for the official AVR Paradise brochure, architectural designs, and site visit scheduling in Mogappair.',
   seo: {
-    title: 'AVR Paradise | Ready-to-Move 3 BHK Flats, Mogappair',
+    title: 'AVR Paradise | 3 BHK Ready Flats, Mogappair',
     description:
       'AVR Paradise on Vignesh Nagar Main Road, Mogappair near Nolambur offers ready-to-move 1,300 sq. ft. 3 BHK flats with brochure PDF & elevation gallery.',
     keywords: [

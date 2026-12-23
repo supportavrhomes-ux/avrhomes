@@ -28,8 +28,8 @@ export function InsightDetailPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F1E9] text-[#292B27]">
       <SeoHead
-        title={`${article.title} | AVR HOMES`}
-        description={article.excerpt}
+        title={article.seoTitle}
+        description={article.seoDescription}
         canonicalPath={`/insights/${article.id}`}
         ogType="article"
         ogImage={relatedProject?.heroImage || '/images/corporate/hero-cinematic.jpg'}

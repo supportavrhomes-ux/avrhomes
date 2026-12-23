@@ -124,7 +124,7 @@ export const avrMalarEnclave: ProjectData = {
   ctaSubtext:
     'Book your site visit in VGN Lakshmi Nagar, Mugalivakkam, Porur and request the complete specification sheet.',
   seo: {
-    title: 'AVR Malar Enclave | 3 BHK Flats in Mugalivakkam, Porur',
+    title: 'AVR Malar Enclave | 3 BHK Flats, Mugalivakkam',
     description:
       'AVR Malar Enclave in VGN Lakshmi Nagar, Mugalivakkam, Porur offers ongoing north-facing 3 BHK flats in a 3-floor, 6-apartment community by AVR HOMES.',
     keywords: [

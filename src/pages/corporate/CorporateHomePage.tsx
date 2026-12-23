@@ -70,8 +70,8 @@ export function CorporateHomePage() {
   return (
     <>
       <SeoHead
-        title="AVR HOMES Chennai | Flats, Duplex Villas & Residential Plots"
-        description="AVR HOMES builds 2, 3 & 4 BHK flats and duplex villas across Mogappair, Nolambur, Mugalivakkam & Porur, plus clear-title residential plots in Chennai."
+        title="AVR HOMES Chennai | Flats, Duplex Villas & Plots"
+        description="AVR HOMES builds 2, 3 & 4 BHK flats and duplex villas in Mogappair, Nolambur, Mugalivakkam & Porur, plus clear-title plots in Chennai."
         canonicalPath="/"
         ogImage="/images/corporate/hero-cinematic.jpg"
         ogImageAlt="AVR HOMES — Residential Apartments, Duplex Villas & Plots in Chennai"
@@ -128,10 +128,10 @@ export function CorporateHomePage() {
                       <h1 className="pb-2 text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-light text-[#FFFFFF]">
                         <span className="block">Building Aspirations.</span>
                         <span className="block italic text-[#F2E5CE] mt-1">Delivering Value.</span>
-                        <span className="mt-4 block font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#F2E5CE]/95">
-                          2, 3 &amp; 4 BHK Flats, Duplex Villas &amp; Plots in Chennai
-                        </span>
                       </h1>
+                      <p className="mt-4 block font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#F2E5CE]/95">
+                        2, 3 &amp; 4 BHK Flats, Duplex Villas &amp; Plots in Chennai
+                      </p>
                     </RevealText>
                   </div>
 

@@ -59,7 +59,7 @@ export const avrPansy: ProjectData = {
   ],
   locationLayout: 'dark-icons-with-drawer',
   locationKicker: 'Easy Approach and Access',
-  locationHeading: 'Close to Key Destinations',
+  locationHeading: 'Close to Key Destinations from Nolambur',
   locationSubtext:
     'Everything your family needs — perfectly connected in Vignesh Nagar, Nolambur, Mogappair, Chennai.',
   locationCategories: buildMogappairNearbyCategories({
@@ -132,9 +132,9 @@ export const avrPansy: ProjectData = {
   ctaHeading: 'AVR Pansy',
   ctaSubtext: 'Get in touch to know more about AVR Pansy, architectural designs, and site visits.',
   seo: {
-    title: 'AVR Pansy | Ready-to-Move 3 BHK Flats in Nolambur, Mogappair',
+    title: 'AVR Pansy | 3 BHK Flats in Nolambur, Mogappair',
     description:
-      'AVR Pansy offers ready-to-move 3 BHK flats in Vignesh Nagar, Nolambur, Mogappair West on a 30-ft road with biometric entry, piped gas & covered car parking.',
+      'AVR Pansy offers ready-to-move 3 BHK flats in Vignesh Nagar, Nolambur, Mogappair West on a 30-ft road with piped gas & covered car parking.',
     keywords: ['AVR Pansy', '3 BHK flats Nolambur Mogappair', 'Vignesh Nagar apartments', 'AVR HOMES Chennai'],
   },
 };

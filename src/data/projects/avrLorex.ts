@@ -62,7 +62,7 @@ export const avrLorex: ProjectData = {
   ],
   locationLayout: 'dark-icons-with-drawer',
   locationKicker: 'Easy Approach and Access',
-  locationHeading: "Well-Connected to Life's Essentials",
+  locationHeading: 'Connected in Mogappair West Extension',
   locationSubtext:
     'Strategically located in Mogappair West Extension near Velammal Vidyalaya (CBSE), with easy approach and access to schools, hospitals, shopping, Metro, and bus connectivity.',
   locationCategories: buildMogappairNearbyCategories({
@@ -117,9 +117,9 @@ export const avrLorex: ProjectData = {
   ctaHeading: 'AVR Lorex',
   ctaSubtext: 'Schedule a private walkthrough at Mogappair West Extension today.',
   seo: {
-    title: 'AVR Lorex | 2, 3 & 4 BHK Flats in Mogappair West Extension',
+    title: 'AVR Lorex | 2–4 BHK Flats, Mogappair West Ext.',
     description:
-      'AVR Lorex offers ready-to-move 2, 3 & 4 BHK flats in Mogappair West Extension near Velammal Vidyalaya—stilt + 3 floors, red-brick build & biometric entry.',
+      'AVR Lorex offers ready-to-move 2, 3 & 4 BHK flats in Mogappair West Extension near Velammal Vidyalaya with red-brick build & biometric entry.',
     keywords: ['AVR Lorex', 'Mogappair West Extension flats', '2 3 4 BHK flats Chennai', 'AVR HOMES'],
   },
 };

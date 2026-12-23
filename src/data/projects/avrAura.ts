@@ -72,7 +72,7 @@ export const avrAura: ProjectData = {
   ],
   locationLayout: 'dark-icons-with-drawer',
   locationKicker: 'Easy Approach and Access',
-  locationHeading: "Well-Connected to Life's Essentials",
+  locationHeading: "Connected Across Mogappair's Essentials",
   locationSubtext:
     'A prime Mogappair address with easy approach and access to schools, healthcare, shopping, IT corridors, Metro, and bus hubs.',
   locationCategories: buildMogappairNearbyCategories({
@@ -130,7 +130,7 @@ export const avrAura: ProjectData = {
   ctaSubtext:
     'Get in touch to know more about AVR Aura, architectural designs, availability, and site visits.',
   seo: {
-    title: 'AVR Aura | Ready-to-Move 3 BHK Flats in Mogappair, Chennai',
+    title: 'AVR Aura | 3 BHK Ready Flats, Mogappair Chennai',
     description:
       'AVR Aura offers ready-to-move east-facing 3 BHK flats in Mogappair, Chennai—one flat per floor, semi-interior finish, covered parking & clear title.',
     keywords: [

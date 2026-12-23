@@ -30,7 +30,7 @@ export const avrEnclave: ProjectData = {
   overviewImageAuthenticity: 'illustrative_visual',
   ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
   overviewKicker: 'Project Overview',
-  overviewHeading: 'Comfort & Elegance Near Nolambur',
+  overviewHeading: 'Thoughtful 3 BHK Living at AVR Enclave',
   overviewParagraphs: [
     'AVR Enclave is an ongoing spacious 3 BHK residential apartment development located on Vignesh Nagar Main Road in Mogappair, near Nolambur, within Chennai Corporation limits. Every home is planned with an east-facing main entrance, two balconies, and three toilets.',
     'Offered in two spacious built-up configurations—1,282 sq. ft. (F1, S1, T1) and 1,290 sq. ft. (F2, S2, T2)—AVR Enclave pairs spacious, well-planned architectural designs with automatic lift access, covered car parking, video door calling, and borewell, sump, and metro-water & drainage connectivity.',
@@ -57,7 +57,7 @@ export const avrEnclave: ProjectData = {
     { label: 'Documentation', value: 'Clear Property Title & Documentation' },
   ],
   highlightsKicker: 'Project Highlights & Facilities',
-  highlightsHeading: 'Essential Comforts Built Into Every Floor',
+  highlightsHeading: 'Everyday Comforts at AVR Enclave',
   highlights: [
     { title: 'Spacious, Well-Planned Architectural Designs', icon: 'layout' },
     { title: '100% Vastu', icon: 'compass' },
@@ -71,7 +71,7 @@ export const avrEnclave: ProjectData = {
   ],
   locationLayout: 'dark-icons-with-drawer',
   locationKicker: 'Easy Approach and Access',
-  locationHeading: 'Connected Across Mogappair & Nolambur',
+  locationHeading: 'Convenient Access from AVR Enclave',
   locationSubtext:
     'Situated on Vignesh Nagar Main Road near Nolambur with easy approach and access to schools, hospitals, shopping, IT corridors, Metro, and bus hubs.',
   locationCategories: buildMogappairNearbyCategories({
@@ -109,7 +109,7 @@ export const avrEnclave: ProjectData = {
   ctaSubtext:
     'Connect with AVR HOMES for AVR Enclave specifications, architectural designs, and site visit scheduling in Mogappair.',
   seo: {
-    title: 'AVR Enclave | Ongoing 3 BHK Flats near Nolambur, Mogappair',
+    title: 'AVR Enclave | 3 BHK Flats, Nolambur Mogappair',
     description:
       'AVR Enclave offers ongoing 1,282 & 1,290 sq. ft. east-facing 3 BHK flats near Nolambur, Mogappair with floor plan preview, lift & covered parking.',
     keywords: [

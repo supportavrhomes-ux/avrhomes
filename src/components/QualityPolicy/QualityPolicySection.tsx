@@ -21,7 +21,7 @@ export function QualityPolicySection({ projectName }: { projectName: string }) {
                 id="avr-quality-policy-heading"
                 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light text-[#292B27] leading-tight"
               >
-                {AVR_QUALITY_POLICY.heading}
+                Quality &amp; Transparency at {projectName}
               </h2>
             </RevealText>
           </div>

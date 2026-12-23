@@ -117,7 +117,7 @@ export const avrVista: ProjectData = {
   ctaHeading: 'AVR Vista',
   ctaSubtext: 'Get in touch to know more about AVR Vista, architectural designs, availability, and site visits.',
   seo: {
-    title: 'AVR Vista | Ready-to-Move 2, 3 & 4 BHK Flats in Mogappair',
+    title: 'AVR Vista | 2, 3 & 4 BHK Flats in Mogappair',
     description:
       'Explore AVR Vista in Mogappair, Chennai—ready-to-move 2, 3 & 4 BHK Vastu flats with biometric entry, piped gas, lift power backup & covered car parking.',
     keywords: ['AVR Vista', '2 3 4 BHK flats Mogappair', 'Mogappair flats Chennai', 'AVR HOMES'],

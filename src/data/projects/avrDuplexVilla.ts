@@ -162,7 +162,7 @@ export const avrDuplexVilla: ProjectData = {
   ctaHeading: 'AVR Duplex Villa',
   ctaSubtext: 'Take the next step towards your red-brick 4 BHK villa in Mogappair @ Nolambur.',
   seo: {
-    title: 'AVR Duplex Villa | 4 BHK Red-Brick Villa, Mogappair-Nolambur',
+    title: 'AVR Duplex Villa | 4 BHK Villa, Mogappair-Nolambur',
     description:
       'Ready-to-move 4 BHK independent red-brick duplex villa in Mogappair & Nolambur, Chennai—G+2 floors, automatic lift, covered car parking & terrace living.',
     keywords: ['AVR Duplex Villa', '4 BHK duplex villa Nolambur', 'Red brick villa Mogappair', 'AVR HOMES Chennai'],

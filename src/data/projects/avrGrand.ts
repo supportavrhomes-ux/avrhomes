@@ -54,7 +54,7 @@ export const avrGrand: ProjectData = {
   ],
   locationLayout: 'dark-icons-with-drawer',
   locationKicker: 'Easy Approach and Access',
-  locationHeading: 'Close to Key Destinations',
+  locationHeading: 'Close to Essentials Around Jaswanth Nagar',
   locationSubtext:
     'Strategically located in Jaswanth Nagar, Mogappair, AVR GRAND connects your family to everyday essentials.',
   locationCategories: buildMogappairNearbyCategories({
@@ -152,7 +152,7 @@ export const avrGrand: ProjectData = {
   ctaSubtext:
     'Book your site visit today to inspect our ready-to-move spacious 3 BHK homes in Mogappair.',
   seo: {
-    title: 'AVR Grand | Ready-to-Move 3 BHK Flats, Jaswanth Nagar',
+    title: 'AVR Grand | 3 BHK Ready Flats, Jaswanth Nagar',
     description:
       'AVR Grand in Jaswanth Nagar, Mogappair offers ready-to-move east-facing 3 BHK flats across 3 floors with only 6 homes, lift, piped gas & covered parking.',
     keywords: ['AVR Grand', '3 BHK flats Jaswanth Nagar Mogappair', 'Ready to move flats Mogappair', 'AVR HOMES'],

@@ -71,7 +71,7 @@ export const avrLuxe: ProjectData = {
   ],
   locationLayout: 'dark-icons-with-drawer',
   locationKicker: 'Easy Approach and Access',
-  locationHeading: "Well-Connected to Life's Essentials",
+  locationHeading: 'Well-Connected at Mogappair Eri Scheme',
   locationSubtext:
     'Live in the heart of convenience in Mogappair – Eri Scheme, Chennai, with easy approach and access to schools, hospitals, shopping, Metro, and bus hubs.',
   locationCategories: buildMogappairNearbyCategories({
@@ -126,9 +126,9 @@ export const avrLuxe: ProjectData = {
   ctaHeading: 'AVR Luxe',
   ctaSubtext: 'Take the next step towards a refined lifestyle in Mogappair – Eri Scheme.',
   seo: {
-    title: 'AVR Luxe | 2 & 3 BHK Flats in Mogappair Eri Scheme, Chennai',
+    title: 'AVR Luxe | 2 & 3 BHK Flats, Mogappair Eri Scheme',
     description:
-      'AVR Luxe offers ready-to-move east-facing 2 & 3 BHK flats in Mogappair Eri Scheme on a 30-ft road with automatic lift, covered parking & biometric security.',
+      'AVR Luxe offers ready-to-move east-facing 2 & 3 BHK flats in Mogappair Eri Scheme on a 30-ft road with lift, covered parking & biometric entry.',
     keywords: [
       'AVR Luxe',
       '2 & 3 BHK flats Mogappair Eri Scheme',

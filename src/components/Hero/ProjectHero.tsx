@@ -54,10 +54,10 @@ export function ProjectHero({ project, exploreLabel = 'Explore Project' }: Proje
                 <span className="block text-5xl sm:text-6xl md:text-[72px] text-[#F2E5CE] mt-1">
                   {project.displayBottom}
                 </span>
-                <span className="mt-3 block font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-[#F2E5CE]/90 leading-snug">
-                  {project.propertyType} in {project.shortLocation}
-                </span>
               </h1>
+              <p className="mt-3 block font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-[#F2E5CE]/90 leading-snug">
+                {project.propertyType} in {project.shortLocation}
+              </p>
             </RevealText>
 
             <RevealText immediate delay={0.26} className="mt-6">
