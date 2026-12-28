@@ -16,8 +16,8 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
     name: 'AVR Aura',
     propertyType: 'Spacious 3 BHK Flats',
     shortLocation: 'Mogappair, Chennai',
-    heroImage: '/images/projects/aura/hero-elevation.jpg',
-    cardImage: '/images/projects/aura/elevation-day.jpg',
+    heroImage: '/assets/aistudio/image_933c2cfc.png',
+    cardImage: '/assets/aistudio/image_7ed6db4c.png',
     cardSummary:
       'Ready-to-move east-facing spacious 3 BHK flats in Mogappair with easy approach and access, one flat per floor, and semi-interior finishes.',
   },
