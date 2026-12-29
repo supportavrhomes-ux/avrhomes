@@ -26,7 +26,8 @@ export const avrGrand: ProjectData = {
   cardImage: '/assets/aistudio/image_e03d6f0b.png',
   overviewImage: '/images/projects/grand/elevation-sunset.jpg',
   overviewImageAuthenticity: 'brochure_elevation',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/image_e03d6f0b.png',
+  ctaBackdropAlt: 'AVR Grand architectural elevation — AVR HOMES',
   overviewKicker: 'Project Overview',
   overviewHeading: 'A Ready-to-Move Residential Project',
   overviewParagraphs: [

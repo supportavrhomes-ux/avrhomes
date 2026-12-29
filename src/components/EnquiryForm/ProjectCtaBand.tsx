@@ -20,9 +20,9 @@ export function ProjectCtaBand({
   const hasBrochure = project.brochureAvailable !== false;
 
   const useContainFit = project.ctaBackdropFit === 'contain';
-  const objectPositionClass = project.ctaBackdropObjectPositionClass || '';
+  const objectPositionClass = project.ctaBackdropObjectPositionClass || 'object-center';
   const backdropAlt =
-    project.ctaBackdropAlt || 'Illustrative residential living space — Enquire with AVR HOMES';
+    project.ctaBackdropAlt || `${project.name} architectural elevation — AVR HOMES`;
 
   return (
     <section

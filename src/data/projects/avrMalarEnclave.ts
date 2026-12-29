@@ -23,7 +23,8 @@ export const avrMalarEnclave: ProjectData = {
   cardImage: '/assets/aistudio/image_3bfe3309.png',
   overviewImage: '/images/projects/malar-enclave/balcony-detail.jpg',
   overviewImageAuthenticity: 'illustrative_visual',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/image_3bfe3309.png',
+  ctaBackdropAlt: 'AVR Malar Enclave architectural elevation — AVR HOMES',
   overviewKicker: 'Project Overview',
   overviewHeading: 'Thoughtfully Designed Spacious 3 BHK Flats',
   overviewParagraphs: [

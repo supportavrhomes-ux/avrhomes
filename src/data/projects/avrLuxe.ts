@@ -26,7 +26,8 @@ export const avrLuxe: ProjectData = {
   cardImage: '/assets/aistudio/image_ec4d74d2.png',
   overviewImage: '/images/projects/luxe/balcony-detail.jpg',
   overviewImageAuthenticity: 'illustrative_visual',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/image_ec4d74d2.png',
+  ctaBackdropAlt: 'AVR Luxe architectural elevation — AVR HOMES',
   overviewKicker: 'Project Overview',
   overviewHeading: 'Thoughtfully Designed Homes for Modern Families',
   overviewParagraphs: [

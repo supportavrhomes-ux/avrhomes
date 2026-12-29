@@ -28,7 +28,8 @@ export const avrEnclave: ProjectData = {
   cardImage: '/assets/aistudio/image_ae5f39af.png',
   overviewImage: '',
   overviewImageAuthenticity: 'illustrative_visual',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/image_ae5f39af.png',
+  ctaBackdropAlt: 'AVR Enclave architectural elevation — AVR HOMES',
   overviewKicker: 'Project Overview',
   overviewHeading: 'Thoughtful 3 BHK Living at AVR Enclave',
   overviewParagraphs: [

@@ -27,7 +27,8 @@ export const avrParadise: ProjectData = {
   cardImage: '/assets/aistudio/image_fdc06a29.png',
   overviewImage: '/images/projects/paradise/interior-kitchen.jpg',
   overviewImageAuthenticity: 'brochure_interior_render',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/image_fdc06a29.png',
+  ctaBackdropAlt: 'AVR Paradise architectural elevation — AVR HOMES',
   overviewKicker: 'Project Overview',
   overviewHeading: 'Comfort & Elegance Near Nolambur',
   overviewParagraphs: [

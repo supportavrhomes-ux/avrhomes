@@ -66,8 +66,8 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
     name: 'AVR Pansy',
     propertyType: 'Spacious 3 BHK Flats',
     shortLocation: 'Mogappair, Chennai',
-    heroImage: '/images/projects/pansy/elevation-evening.jpg',
-    cardImage: '/images/projects/pansy/elevation-evening.jpg',
+    heroImage: '/assets/aistudio/image_b2717120.png',
+    cardImage: '/assets/aistudio/image_b2717120.png',
     cardSummary:
       'Thoughtfully crafted spacious 3 BHK flats on a 30-feet road in Mogappair with biometric entrance and modern interior designs.',
   },
@@ -86,8 +86,8 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
     name: 'AVR Duplex Villa',
     propertyType: 'Spacious 4 BHK Villa',
     shortLocation: 'Mogappair @ Nolambur, Chennai',
-    heroImage: '/images/projects/duplex-villa/elevation-hero.jpg',
-    cardImage: '/images/projects/duplex-villa/elevation-night.jpg',
+    heroImage: '/assets/aistudio/image_142ac43c.png',
+    cardImage: '/assets/aistudio/image_142ac43c.png',
     cardSummary:
       'Exclusive 4 BHK independent duplex villa with red-brick construction in Mogappair @ Nolambur and thoughtfully crafted interiors.',
   },

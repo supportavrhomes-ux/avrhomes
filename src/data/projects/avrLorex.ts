@@ -26,7 +26,8 @@ export const avrLorex: ProjectData = {
   cardImage: '/assets/aistudio/image_15b01154.png',
   overviewImage: '/images/projects/lorex/balcony-detail.jpg',
   overviewImageAuthenticity: 'illustrative_visual',
-  ctaBackdropImage: '/images/corporate/cta-living-backdrop.jpg',
+  ctaBackdropImage: '/assets/aistudio/image_15b01154.png',
+  ctaBackdropAlt: 'AVR Lorex architectural elevation — AVR HOMES',
   overviewKicker: 'Project Overview',
   overviewHeading: 'A Perfect Blend of Comfort, Elegance & Modern Living',
   overviewParagraphs: [
