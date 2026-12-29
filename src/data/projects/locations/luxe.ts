@@ -1,4 +1,5 @@
 import type { ProjectLocationConfig } from '../../../types/locationExplorer';
+import { buildMogappairFallbackDataset } from './mogappairFallback';
 
 export const avrLuxeLocationConfig: ProjectLocationConfig = {
   projectSlug: 'avr-luxe',
@@ -21,4 +22,8 @@ export const avrLuxeLocationConfig: ProjectLocationConfig = {
   },
   verificationNote:
     'Exact building entrance coordinates for AVR Luxe are pending site verification. Live nearby landmarks are discovered around Mogappair – Eri Scheme, Chennai.',
+  fallbackDataset: buildMogappairFallbackDataset(
+    'Mogappair – Eri Scheme Locality Reference (Entrance Coordinates Pending Verification)',
+    'schools',
+  ),
 };

@@ -1,4 +1,5 @@
 import type { ProjectLocationConfig } from '../../../types/locationExplorer';
+import { buildMogappairFallbackDataset } from './mogappairFallback';
 
 export const avrLorexLocationConfig: ProjectLocationConfig = {
   projectSlug: 'avr-lorex',
@@ -21,4 +22,8 @@ export const avrLorexLocationConfig: ProjectLocationConfig = {
   },
   verificationNote:
     'Exact building entrance coordinates for AVR Lorex are pending site verification. Live nearby landmarks are discovered around Mogappair West Extension, Chennai.',
+  fallbackDataset: buildMogappairFallbackDataset(
+    'Mogappair West Extension Locality Reference (Entrance Coordinates Pending Verification)',
+    'schools',
+  ),
 };

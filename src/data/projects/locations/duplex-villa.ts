@@ -1,4 +1,5 @@
 import type { ProjectLocationConfig } from '../../../types/locationExplorer';
+import { buildMogappairFallbackDataset } from './mogappairFallback';
 
 export const avrDuplexVillaLocationConfig: ProjectLocationConfig = {
   projectSlug: 'avr-duplex-villa',
@@ -21,4 +22,8 @@ export const avrDuplexVillaLocationConfig: ProjectLocationConfig = {
   },
   verificationNote:
     'Exact villa entrance coordinates for AVR Duplex Villa are pending site verification. Live nearby landmarks are discovered around Nolambur, Mogappair, Chennai.',
+  fallbackDataset: buildMogappairFallbackDataset(
+    'Mogappair @ Nolambur Locality Reference (Entrance Coordinates Pending Verification)',
+    'schools',
+  ),
 };

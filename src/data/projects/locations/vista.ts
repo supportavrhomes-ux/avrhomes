@@ -1,4 +1,5 @@
 import type { ProjectLocationConfig } from '../../../types/locationExplorer';
+import { buildMogappairFallbackDataset } from './mogappairFallback';
 
 export const avrVistaLocationConfig: ProjectLocationConfig = {
   projectSlug: 'avr-vista',
@@ -21,4 +22,8 @@ export const avrVistaLocationConfig: ProjectLocationConfig = {
   },
   verificationNote:
     'Exact building entrance coordinates for AVR Vista are pending site verification. Live nearby landmarks are discovered around Mogappair, Chennai.',
+  fallbackDataset: buildMogappairFallbackDataset(
+    'Mogappair, Chennai Locality Reference (Entrance Coordinates Pending Verification)',
+    'schools',
+  ),
 };

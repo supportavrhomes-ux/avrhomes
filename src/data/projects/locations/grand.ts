@@ -1,4 +1,5 @@
 import type { ProjectLocationConfig } from '../../../types/locationExplorer';
+import { buildMogappairFallbackDataset } from './mogappairFallback';
 
 export const avrGrandLocationConfig: ProjectLocationConfig = {
   projectSlug: 'avr-grand',
@@ -21,4 +22,8 @@ export const avrGrandLocationConfig: ProjectLocationConfig = {
   },
   verificationNote:
     'Exact building entrance coordinates for AVR Grand are pending site verification. Live nearby landmarks are discovered around Jaswanth Nagar, Mogappair, Chennai.',
+  fallbackDataset: buildMogappairFallbackDataset(
+    'Jaswanth Nagar, Mogappair Locality Reference (Entrance Coordinates Pending Verification)',
+    'schools',
+  ),
 };

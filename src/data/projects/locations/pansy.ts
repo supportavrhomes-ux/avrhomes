@@ -1,4 +1,5 @@
 import type { ProjectLocationConfig } from '../../../types/locationExplorer';
+import { buildMogappairFallbackDataset } from './mogappairFallback';
 
 export const avrPansyLocationConfig: ProjectLocationConfig = {
   projectSlug: 'avr-pansy',
@@ -21,4 +22,8 @@ export const avrPansyLocationConfig: ProjectLocationConfig = {
   },
   verificationNote:
     'Exact plot entrance coordinates for AVR Pansy are pending site verification. Live nearby landmarks are discovered around Vignesh Nagar, Nolambur, Mogappair, Chennai.',
+  fallbackDataset: buildMogappairFallbackDataset(
+    'Vignesh Nagar / Nolambur – Mogappair Locality Reference (Entrance Coordinates Pending Verification)',
+    'hospitals',
+  ),
 };
