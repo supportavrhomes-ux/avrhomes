@@ -25,7 +25,8 @@ export function securityHeaders(req: Request, res: Response, next: NextFunction)
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader('X-DNS-Prefetch-Control', 'off');
-  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  const isPublicImage = /\.(jpe?g|png|webp|avif|svg|ico|gif)$/i.test(req.path);
+  res.setHeader('Cross-Origin-Resource-Policy', isPublicImage ? 'cross-origin' : 'same-origin');
   res.setHeader(
     'Content-Security-Policy',
     "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://maps.googleapis.com https://places.googleapis.com https://*.tile.openstreetmap.org; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self';",

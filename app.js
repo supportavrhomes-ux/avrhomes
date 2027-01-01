@@ -2142,6 +2142,7 @@ var require_utf7 = __commonJS({
       this.iconv = codec.iconv;
       this.inBase64 = false;
       this.base64Accum = "";
+      this.sawBase64 = false;
     }
     var base64Regex = /[A-Za-z0-9\/+]/;
     var base64Chars = [];
@@ -2152,17 +2153,20 @@ var require_utf7 = __commonJS({
     var minusChar = "-".charCodeAt(0);
     var andChar = "&".charCodeAt(0);
     Utf7Decoder.prototype.write = function(buf) {
-      var res = "", lastI = 0, inBase64 = this.inBase64, base64Accum = this.base64Accum;
+      var res = "", lastI = 0, inBase64 = this.inBase64, base64Accum = this.base64Accum, sawBase64 = this.sawBase64;
       for (var i2 = 0; i2 < buf.length; i2++) {
         if (!inBase64) {
           if (buf[i2] == plusChar) {
             res += this.iconv.decode(buf.slice(lastI, i2), "ascii");
             lastI = i2 + 1;
             inBase64 = true;
+            sawBase64 = false;
           }
         } else {
-          if (!base64Chars[buf[i2]]) {
-            if (i2 == lastI && buf[i2] == minusChar) {
+          if (base64Chars[buf[i2]]) {
+            sawBase64 = true;
+          } else {
+            if (!sawBase64 && buf[i2] == minusChar) {
               res += "+";
             } else {
               var b64str = base64Accum + buf.slice(lastI, i2).toString();
@@ -2187,6 +2191,7 @@ var require_utf7 = __commonJS({
       }
       this.inBase64 = inBase64;
       this.base64Accum = base64Accum;
+      this.sawBase64 = sawBase64;
       return res;
     };
     Utf7Decoder.prototype.end = function() {
@@ -2195,6 +2200,7 @@ var require_utf7 = __commonJS({
         res = this.iconv.decode(Buffer2.from(this.base64Accum, "base64"), "utf16-be");
       this.inBase64 = false;
       this.base64Accum = "";
+      this.sawBase64 = false;
       return res;
     };
     exports2.utf7imap = Utf7IMAPCodec;
@@ -2263,21 +2269,25 @@ var require_utf7 = __commonJS({
       this.iconv = codec.iconv;
       this.inBase64 = false;
       this.base64Accum = "";
+      this.sawBase64 = false;
     }
     var base64IMAPChars = base64Chars.slice();
     base64IMAPChars[",".charCodeAt(0)] = true;
     Utf7IMAPDecoder.prototype.write = function(buf) {
-      var res = "", lastI = 0, inBase64 = this.inBase64, base64Accum = this.base64Accum;
+      var res = "", lastI = 0, inBase64 = this.inBase64, base64Accum = this.base64Accum, sawBase64 = this.sawBase64;
       for (var i2 = 0; i2 < buf.length; i2++) {
         if (!inBase64) {
           if (buf[i2] == andChar) {
             res += this.iconv.decode(buf.slice(lastI, i2), "ascii");
             lastI = i2 + 1;
             inBase64 = true;
+            sawBase64 = false;
           }
         } else {
-          if (!base64IMAPChars[buf[i2]]) {
-            if (i2 == lastI && buf[i2] == minusChar) {
+          if (base64IMAPChars[buf[i2]]) {
+            sawBase64 = true;
+          } else {
+            if (!sawBase64 && buf[i2] == minusChar) {
               res += "&";
             } else {
               var b64str = base64Accum + buf.slice(lastI, i2).toString().replace(/,/g, "/");
@@ -2302,6 +2312,7 @@ var require_utf7 = __commonJS({
       }
       this.inBase64 = inBase64;
       this.base64Accum = base64Accum;
+      this.sawBase64 = sawBase64;
       return res;
     };
     Utf7IMAPDecoder.prototype.end = function() {
@@ -2310,6 +2321,7 @@ var require_utf7 = __commonJS({
         res = this.iconv.decode(Buffer2.from(this.base64Accum, "base64"), "utf16-be");
       this.inBase64 = false;
       this.base64Accum = "";
+      this.sawBase64 = false;
       return res;
     };
   }
@@ -16279,6 +16291,45 @@ var require_get_proto = __commonJS({
   }
 });
 
+// node_modules/async-function/index.js
+var require_async_function = __commonJS({
+  "node_modules/async-function/index.js"(exports2, module2) {
+    "use strict";
+    var cached = (
+      /** @type {import('.').AsyncFunctionConstructor} */
+      async function() {
+      }.constructor
+    );
+    module2.exports = () => cached;
+  }
+});
+
+// node_modules/generator-function/index.js
+var require_generator_function = __commonJS({
+  "node_modules/generator-function/index.js"(exports2, module2) {
+    "use strict";
+    var cached = (
+      /** @type {GeneratorFunctionConstructor} */
+      function* () {
+      }.constructor
+    );
+    module2.exports = () => cached;
+  }
+});
+
+// node_modules/async-generator-function/index.js
+var require_async_generator_function = __commonJS({
+  "node_modules/async-generator-function/index.js"(exports2, module2) {
+    "use strict";
+    var cached = (
+      /** @type {import('.').AsyncGeneratorFunctionConstructor} */
+      async function* () {
+      }.constructor
+    );
+    module2.exports = () => cached;
+  }
+});
+
 // node_modules/hasown/index.js
 var require_hasown = __commonJS({
   "node_modules/hasown/index.js"(exports2, module2) {
@@ -16310,13 +16361,6 @@ var require_get_intrinsic = __commonJS({
     var pow = require_pow();
     var round = require_round();
     var sign = require_sign();
-    var $Function = Function;
-    var getEvalledConstructor = function(expressionSyntax) {
-      try {
-        return $Function('"use strict"; return (' + expressionSyntax + ").constructor;")();
-      } catch (e) {
-      }
-    };
     var $gOPD = require_gopd();
     var $defineProperty = require_es_define_property();
     var throwTypeError = function() {
@@ -16372,7 +16416,7 @@ var require_get_intrinsic = __commonJS({
       "%Float32Array%": typeof Float32Array === "undefined" ? undefined2 : Float32Array,
       "%Float64Array%": typeof Float64Array === "undefined" ? undefined2 : Float64Array,
       "%FinalizationRegistry%": typeof FinalizationRegistry === "undefined" ? undefined2 : FinalizationRegistry,
-      "%Function%": $Function,
+      "%Function%": Function,
       "%GeneratorFunction%": needsEval,
       "%Int8Array%": typeof Int8Array === "undefined" ? undefined2 : Int8Array,
       "%Int16Array%": typeof Int16Array === "undefined" ? undefined2 : Int16Array,
@@ -16435,14 +16479,17 @@ var require_get_intrinsic = __commonJS({
       }
     }
     var errorProto;
+    var getAsyncFunction = require_async_function();
+    var getGeneratorFunction = require_generator_function();
+    var getAsyncGeneratorFunction = require_async_generator_function();
     var doEval = function doEval2(name) {
       var value;
       if (name === "%AsyncFunction%") {
-        value = getEvalledConstructor("async function () {}");
+        value = getAsyncFunction() || void undefined2;
       } else if (name === "%GeneratorFunction%") {
-        value = getEvalledConstructor("function* () {}");
+        value = getGeneratorFunction() || void undefined2;
       } else if (name === "%AsyncGeneratorFunction%") {
-        value = getEvalledConstructor("async function* () {}");
+        value = getAsyncGeneratorFunction() || void undefined2;
       } else if (name === "%AsyncGenerator%") {
         var fn = doEval2("%AsyncGeneratorFunction%");
         if (fn) {
@@ -16570,7 +16617,7 @@ var require_get_intrinsic = __commonJS({
       var parts = stringToPath(name);
       var intrinsicBaseName = parts.length > 0 ? parts[0] : "";
       var intrinsic = getBaseIntrinsic("%" + intrinsicBaseName + "%", allowMissing);
-      var intrinsicRealName = intrinsic.name;
+      var intrinsicRealName;
       var value = intrinsic.value;
       var skipFurtherCaching = false;
       var alias = intrinsic.alias;
@@ -16602,7 +16649,7 @@ var require_get_intrinsic = __commonJS({
           if ($gOPD && i + 1 >= parts.length) {
             var desc = $gOPD(value, part);
             isOwn = !!desc;
-            if (isOwn && "get" in desc && !("originalValue" in desc.get)) {
+            if (isOwn && "get" in desc && !("originalValue" in desc.get) && !hasOwn(desc.get, "value")) {
               value = desc.get;
             } else {
               value = value[part];
@@ -29171,12 +29218,21 @@ setInterval(() => {
     }
   }
 }, 5 * 60 * 1e3).unref();
-function securityHeaders(_req, res, next) {
+function securityHeaders(req, res, next) {
   res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   res.setHeader("X-DNS-Prefetch-Control", "off");
-  res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
+  const isPublicImage = /\.(jpe?g|png|webp|avif|svg|ico|gif)$/i.test(req.path);
+  res.setHeader("Cross-Origin-Resource-Policy", isPublicImage ? "cross-origin" : "same-origin");
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://maps.googleapis.com https://places.googleapis.com https://*.tile.openstreetmap.org; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
+  );
+  if (req.secure || req.headers["x-forwarded-proto"] === "https") {
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
   next();
 }
 function enquiryRateLimiter(req, res, next) {
@@ -29359,8 +29415,21 @@ var FLOOR_PLAN_MAP = {
       mimeType: "image/jpeg"
     }
   ],
+  "avr-vista": [
+    {
+      id: "floor-plan-1",
+      label: "AVR Vista \u2014 Floor Plan 1",
+      relativePath: "avr-vista/avr-vista-floor-plan-1.png",
+      mimeType: "image/png"
+    },
+    {
+      id: "floor-plan-2",
+      label: "AVR Vista \u2014 Floor Plan 2",
+      relativePath: "avr-vista/avr-vista-floor-plan-2.png",
+      mimeType: "image/png"
+    }
+  ],
   // Explicitly confirmed: no supplied floor plans yet
-  "avr-vista": [],
   "avr-paradise": []
 };
 function getProjectFloorPlans(projectSlug) {
@@ -29455,13 +29524,19 @@ function getPgPool() {
   const dbUrl = process.env.DATABASE_URL?.trim();
   if (!dbUrl) return null;
   if (!pgPool) {
-    const useSsl = dbUrl.includes("sslmode=require") || dbUrl.includes("supabase.co") || process.env.NODE_ENV === "production";
-    pgPool = new Pool({
-      connectionString: dbUrl,
-      ssl: useSsl ? { rejectUnauthorized: false } : void 0,
-      max: 10,
-      idleTimeoutMillis: 3e4
-    });
+    try {
+      const useSsl = dbUrl.includes("sslmode=require") || dbUrl.includes("supabase.co") || process.env.NODE_ENV === "production";
+      pgPool = new Pool({
+        connectionString: dbUrl,
+        ssl: useSsl ? { rejectUnauthorized: false } : void 0,
+        max: 10,
+        idleTimeoutMillis: 3e4,
+        connectionTimeoutMillis: 3e3
+      });
+    } catch (err) {
+      console.warn("[AI Studio] PostgreSQL pool init failed \u2014 using local fallback:", err);
+      return null;
+    }
   }
   return pgPool;
 }
@@ -29525,25 +29600,29 @@ async function saveLead(input) {
   };
   const pool = getPgPool();
   if (pool) {
-    await ensurePgSchema(pool);
-    await pool.query(
-      `INSERT INTO avr_leads
-        (id, full_name, phone, email, project_slug, project_name, originating_page, action_source, message, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-      [
-        record.id,
-        record.fullName,
-        record.phone,
-        record.email,
-        record.projectSlug,
-        record.projectName,
-        record.originatingPage,
-        record.actionSource,
-        record.message,
-        record.createdAt
-      ]
-    );
-    return record;
+    try {
+      await ensurePgSchema(pool);
+      await pool.query(
+        `INSERT INTO avr_leads
+          (id, full_name, phone, email, project_slug, project_name, originating_page, action_source, message, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        [
+          record.id,
+          record.fullName,
+          record.phone,
+          record.email,
+          record.projectSlug,
+          record.projectName,
+          record.originatingPage,
+          record.actionSource,
+          record.message,
+          record.createdAt
+        ]
+      );
+      return record;
+    } catch (err) {
+      console.warn("[AI Studio] PostgreSQL saveLead failed \u2014 falling back to local store:", err);
+    }
   }
   const existing = readLocalLeads();
   existing.unshift(record);
@@ -29554,26 +29633,30 @@ async function listLeads(limit = 100) {
   const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 500);
   const pool = getPgPool();
   if (pool) {
-    await ensurePgSchema(pool);
-    const result = await pool.query(
-      `SELECT id, full_name, phone, email, project_slug, project_name, originating_page, action_source, message, created_at
-       FROM avr_leads
-       ORDER BY created_at DESC
-       LIMIT $1`,
-      [safeLimit]
-    );
-    return result.rows.map((row) => ({
-      id: row.id,
-      fullName: row.full_name,
-      phone: row.phone,
-      email: row.email,
-      projectSlug: row.project_slug,
-      projectName: row.project_name,
-      originatingPage: row.originating_page,
-      actionSource: row.action_source,
-      message: row.message,
-      createdAt: new Date(row.created_at).toISOString()
-    }));
+    try {
+      await ensurePgSchema(pool);
+      const result = await pool.query(
+        `SELECT id, full_name, phone, email, project_slug, project_name, originating_page, action_source, message, created_at
+         FROM avr_leads
+         ORDER BY created_at DESC
+         LIMIT $1`,
+        [safeLimit]
+      );
+      return result.rows.map((row) => ({
+        id: row.id,
+        fullName: row.full_name,
+        phone: row.phone,
+        email: row.email,
+        projectSlug: row.project_slug,
+        projectName: row.project_name,
+        originatingPage: row.originating_page,
+        actionSource: row.action_source,
+        message: row.message,
+        createdAt: new Date(row.created_at).toISOString()
+      }));
+    } catch (err) {
+      console.warn("[AI Studio] PostgreSQL listLeads failed \u2014 falling back to local store:", err);
+    }
   }
   return readLocalLeads().slice(0, safeLimit);
 }
@@ -30293,9 +30376,41 @@ async function startServer() {
   app.use("/api/floor-plans", floorPlans_default);
   if (isProduction) {
     const distDir = import_path7.default.resolve(process.cwd(), "dist");
+    const validPrerenderRoutes = /* @__PURE__ */ new Set([
+      "/privacy-policy",
+      "/insights/mogappair-connectivity-guide",
+      "/insights/low-density-apartments-checklist",
+      "/insights/villa-vs-apartment-west-chennai",
+      "/projects/avr-aura",
+      "/projects/avr-lorex",
+      "/projects/avr-luxe",
+      "/projects/avr-vista",
+      "/projects/avr-grand",
+      "/projects/avr-pansy",
+      "/projects/avr-malar-enclave",
+      "/projects/avr-duplex-villa",
+      "/projects/avr-paradise",
+      "/projects/avr-enclave"
+    ]);
+    app.use("/__routes", (_req, res) => {
+      res.status(404).setHeader("Cache-Control", "no-cache").sendFile(import_path7.default.join(distDir, "404.html"));
+    });
+    app.get("/privacy-policy-2", (_req, res) => {
+      res.redirect(301, "/privacy-policy");
+    });
+    app.use((req, res, next) => {
+      if ((req.method === "GET" || req.method === "HEAD") && req.path.length > 1 && req.path.endsWith("/") && !req.path.startsWith("/api/")) {
+        const queryIdx = req.originalUrl.indexOf("?");
+        const query = queryIdx >= 0 ? req.originalUrl.slice(queryIdx) : "";
+        res.redirect(301, `${req.path.slice(0, -1)}${query}`);
+        return;
+      }
+      next();
+    });
     app.use(
       import_express5.default.static(distDir, {
         maxAge: "7d",
+        redirect: false,
         setHeaders: (res, filePath) => {
           if (filePath.endsWith(".html")) {
             res.setHeader("Cache-Control", "no-cache");
@@ -30305,8 +30420,18 @@ async function startServer() {
         }
       })
     );
-    app.get("*", (_req, res) => {
-      res.sendFile(import_path7.default.join(distDir, "index.html"));
+    app.get("*", (req, res) => {
+      res.setHeader("Cache-Control", "no-cache");
+      if (req.path.startsWith("/api/")) {
+        res.status(404).json({ ok: false, error: "Not found" });
+        return;
+      }
+      if (validPrerenderRoutes.has(req.path)) {
+        const relHtml = `${req.path.slice(1)}.html`;
+        res.sendFile(import_path7.default.join(distDir, "__routes", relHtml));
+        return;
+      }
+      res.status(404).sendFile(import_path7.default.join(distDir, "404.html"));
     });
   } else {
     const { createServer: createViteServer } = await import("vite");

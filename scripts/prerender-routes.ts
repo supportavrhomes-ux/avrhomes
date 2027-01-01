@@ -10,11 +10,16 @@ import {
   buildPrivacyStructuredData,
   buildProjectStructuredData,
 } from '../src/seo/structuredData';
+import {
+  HOME_OG_IMAGE,
+  buildCanonicalUrl,
+  getProjectOgImage,
+  resolveSocialImage,
+} from '../src/seo/socialMeta';
 import { getCardWebpSrc, getWebpSrc } from '../src/data/webpManifest';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const ROUTES_OUT_DIR = path.join(DIST_DIR, '__routes');
-const BASE_URL = CORPORATE_CONFIG.mainDomain;
 const GTM_ID = 'GTM-MDPCC4PC';
 
 function escapeHtml(value: string): string {
@@ -26,13 +31,6 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#39;');
 }
 
-function toAbsoluteUrl(pathOrUrl: string): string {
-  const trimmed = pathOrUrl.trim();
-  if (!trimmed) return `${BASE_URL}/images/corporate/hero-cinematic.jpg`;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `${BASE_URL}${trimmed.startsWith('/') ? trimmed : `/${trimmed}`}`;
-}
-
 interface RouteRenderSpec {
   outFile: string;
   title: string;
@@ -40,6 +38,9 @@ interface RouteRenderSpec {
   canonicalPath?: string;
   ogImage: string;
   ogImageAlt: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageType?: string;
   ogType?: 'website' | 'article';
   noIndex?: boolean;
   preloadImage?: string;
@@ -48,13 +49,57 @@ interface RouteRenderSpec {
   bodyHtml: string;
 }
 
+function assertUniqueMetaTags(html: string, outFile: string, noIndex: boolean): void {
+  const checks: Array<{ label: string; pattern: RegExp; expected: number }> = [
+    { label: '<title>', pattern: /<title\b[^>]*>[\s\S]*?<\/title>/gi, expected: 1 },
+    { label: 'meta[name="description"]', pattern: /<meta\b[^>]*\bname="description"[^>]*>/gi, expected: 1 },
+    { label: 'meta[name="robots"]', pattern: /<meta\b[^>]*\bname="robots"[^>]*>/gi, expected: 1 },
+    { label: 'link[rel="canonical"]', pattern: /<link\b[^>]*\brel="canonical"[^>]*>/gi, expected: noIndex ? 0 : 1 },
+    { label: 'meta[property="og:locale"]', pattern: /<meta\b[^>]*\bproperty="og:locale"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:type"]', pattern: /<meta\b[^>]*\bproperty="og:type"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:site_name"]', pattern: /<meta\b[^>]*\bproperty="og:site_name"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:title"]', pattern: /<meta\b[^>]*\bproperty="og:title"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:description"]', pattern: /<meta\b[^>]*\bproperty="og:description"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:url"]', pattern: /<meta\b[^>]*\bproperty="og:url"[^>]*>/gi, expected: noIndex ? 0 : 1 },
+    { label: 'meta[property="og:image"]', pattern: /<meta\b[^>]*\bproperty="og:image"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:image:secure_url"]', pattern: /<meta\b[^>]*\bproperty="og:image:secure_url"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:image:type"]', pattern: /<meta\b[^>]*\bproperty="og:image:type"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:image:width"]', pattern: /<meta\b[^>]*\bproperty="og:image:width"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:image:height"]', pattern: /<meta\b[^>]*\bproperty="og:image:height"[^>]*>/gi, expected: 1 },
+    { label: 'meta[property="og:image:alt"]', pattern: /<meta\b[^>]*\bproperty="og:image:alt"[^>]*>/gi, expected: 1 },
+    { label: 'meta[name="twitter:card"]', pattern: /<meta\b[^>]*\bname="twitter:card"[^>]*>/gi, expected: 1 },
+    { label: 'meta[name="twitter:title"]', pattern: /<meta\b[^>]*\bname="twitter:title"[^>]*>/gi, expected: 1 },
+    { label: 'meta[name="twitter:description"]', pattern: /<meta\b[^>]*\bname="twitter:description"[^>]*>/gi, expected: 1 },
+    { label: 'meta[name="twitter:image"]', pattern: /<meta\b[^>]*\bname="twitter:image"[^>]*>/gi, expected: 1 },
+    { label: 'meta[name="twitter:image:alt"]', pattern: /<meta\b[^>]*\bname="twitter:image:alt"[^>]*>/gi, expected: 1 },
+  ];
+
+  for (const check of checks) {
+    const count = (html.match(check.pattern) ?? []).length;
+    if (count !== check.expected) {
+      throw new Error(
+        `[prerender-routes] Expected ${check.label} count ${check.expected} in ${outFile}, found ${count}`,
+      );
+    }
+  }
+}
+
 function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string {
   let html = templateHtml;
 
   const titleEsc = escapeHtml(spec.title);
   const descEsc = escapeHtml(spec.description);
-  const ogImgEsc = escapeHtml(toAbsoluteUrl(spec.ogImage));
-  const ogImgAltEsc = escapeHtml(spec.ogImageAlt);
+  const socialImage = resolveSocialImage(spec.ogImage, spec.ogImageAlt, {
+    width: spec.ogImageWidth,
+    height: spec.ogImageHeight,
+    type: spec.ogImageType,
+  });
+  const ogImgEsc = escapeHtml(socialImage.url);
+  const ogImgSecureEsc = escapeHtml(socialImage.secureUrl);
+  const ogImgTypeEsc = escapeHtml(socialImage.type);
+  const ogImgWidthEsc = escapeHtml(String(socialImage.width));
+  const ogImgHeightEsc = escapeHtml(String(socialImage.height));
+  const ogImgAltEsc = escapeHtml(socialImage.alt);
   const ogType = spec.ogType ?? 'website';
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${titleEsc}</title>`);
@@ -71,8 +116,7 @@ function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string
     html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\s*/i, '');
     html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>\s*/i, '');
   } else {
-    const normalizedPath = spec.canonicalPath === '/' ? '/' : spec.canonicalPath.replace(/\/+$/, '');
-    const canonicalUrl = `${BASE_URL}${normalizedPath}`;
+    const canonicalUrl = buildCanonicalUrl(spec.canonicalPath);
     html = html.replace(
       /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/i,
       `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
@@ -98,6 +142,22 @@ function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string
   html = html.replace(
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/i,
     `<meta property="og:image" content="${ogImgEsc}" />`,
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image:secure_url" content="${ogImgSecureEsc}" />`,
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:type"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image:type" content="${ogImgTypeEsc}" />`,
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image:width" content="${ogImgWidthEsc}" />`,
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image:height" content="${ogImgHeightEsc}" />`,
   );
   html = html.replace(
     /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/i,
@@ -154,6 +214,8 @@ function applyRouteTemplate(templateHtml: string, spec: RouteRenderSpec): string
       `[prerender-routes] Expected ${GTM_ID} exactly once in ${spec.outFile}, found ${gtmMatches.length}`,
     );
   }
+
+  assertUniqueMetaTags(html, spec.outFile, Boolean(spec.noIndex));
 
   return html;
 }
@@ -473,7 +535,10 @@ function main(): void {
       description:
         'AVR HOMES builds 2, 3 & 4 BHK flats and duplex villas in Mogappair, Nolambur, Mugalivakkam & Porur, plus clear-title plots in Chennai.',
       canonicalPath: '/',
-      ogImage: '/images/corporate/hero-cinematic.jpg',
+      ogImage: HOME_OG_IMAGE.path,
+      ogImageWidth: HOME_OG_IMAGE.width,
+      ogImageHeight: HOME_OG_IMAGE.height,
+      ogImageType: HOME_OG_IMAGE.type,
       ogImageAlt: 'AVR HOMES — Residential Apartments, Duplex Villas & Plots in Chennai',
       preloadImage: '/assets/aistudio/image_e821907a.png',
       preloadMobileImage: '/assets/aistudio/image_e821907a-768w.webp',
@@ -486,7 +551,10 @@ function main(): void {
       description:
         'Privacy Policy for AVR HOMES (www.avrhomes.in) outlining how we collect, use, and safeguard your personal and non-personal information.',
       canonicalPath: '/privacy-policy',
-      ogImage: '/images/corporate/hero-cinematic.jpg',
+      ogImage: HOME_OG_IMAGE.path,
+      ogImageWidth: HOME_OG_IMAGE.width,
+      ogImageHeight: HOME_OG_IMAGE.height,
+      ogImageType: HOME_OG_IMAGE.type,
       ogImageAlt: 'AVR HOMES Privacy Policy',
       structuredData: buildPrivacyStructuredData(),
       bodyHtml: renderPrivacyBody(),
@@ -496,19 +564,25 @@ function main(): void {
       title: 'Page Not Found | AVR HOMES — Chennai',
       description:
         'The requested AVR HOMES page could not be found. Explore our residential apartments, duplex villas, and plots in Chennai.',
-      ogImage: '/images/corporate/hero-cinematic.jpg',
+      ogImage: HOME_OG_IMAGE.path,
+      ogImageWidth: HOME_OG_IMAGE.width,
+      ogImageHeight: HOME_OG_IMAGE.height,
+      ogImageType: HOME_OG_IMAGE.type,
       ogImageAlt: 'AVR HOMES Chennai',
       noIndex: true,
       bodyHtml: renderNotFoundBody(),
     },
     ...CORPORATE_INSIGHTS.map((article) => {
-      const related = ALL_PROJECTS.find((p) => p.slug === article.relatedProjectSlug);
+      const ogImageSpec = getProjectOgImage(article.relatedProjectSlug);
       return {
         outFile: path.join('__routes', 'insights', `${article.id}.html`),
         title: article.seoTitle,
         description: article.seoDescription,
         canonicalPath: `/insights/${article.id}`,
-        ogImage: related?.heroImage || '/images/corporate/hero-cinematic.jpg',
+        ogImage: ogImageSpec.path,
+        ogImageWidth: ogImageSpec.width,
+        ogImageHeight: ogImageSpec.height,
+        ogImageType: ogImageSpec.type,
         ogImageAlt: `${article.title} — AVR HOMES Chennai`,
         ogType: 'article' as const,
         structuredData: buildInsightStructuredData(article),
@@ -517,12 +591,16 @@ function main(): void {
     }),
     ...ALL_PROJECTS.map((project) => {
       const hasHero = Boolean(project.heroImage && project.heroImage.trim().length > 0);
+      const ogImageSpec = getProjectOgImage(project.slug);
       return {
         outFile: path.join('__routes', 'projects', `${project.slug}.html`),
         title: project.seo.title,
         description: project.seo.description,
         canonicalPath: `/projects/${project.slug}`,
-        ogImage: hasHero ? project.heroImage : '/images/corporate/hero-cinematic.jpg',
+        ogImage: ogImageSpec.path,
+        ogImageWidth: ogImageSpec.width,
+        ogImageHeight: ogImageSpec.height,
+        ogImageType: ogImageSpec.type,
         ogImageAlt: `${project.name} — ${project.propertyType} in ${project.location}`,
         preloadImage: hasHero ? project.heroImage : undefined,
         structuredData: buildProjectStructuredData(project),

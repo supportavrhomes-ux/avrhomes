@@ -8,9 +8,9 @@ import { AvrButton } from '../../components/common/AvrButton';
 import { WhatsAppButton } from '../../components/WhatsAppEnquiry/WhatsAppButton';
 import { useEnquiry } from '../../components/EnquiryForm/EnquiryContext';
 import { CORPORATE_INSIGHTS } from '../../data/corporate';
-import { PROJECT_SUMMARIES } from '../../data/projects/summaries';
 import { getProjectHref } from '../../config/siteConfig';
 import { buildInsightStructuredData } from '../../seo/structuredData';
+import { getProjectOgImage } from '../../seo/socialMeta';
 import { NotFoundPage } from '../NotFoundPage';
 
 export function InsightDetailPage() {
@@ -22,7 +22,7 @@ export function InsightDetailPage() {
     return <NotFoundPage />;
   }
 
-  const relatedProject = PROJECT_SUMMARIES.find((p) => p.slug === article.relatedProjectSlug);
+  const ogImageSpec = getProjectOgImage(article.relatedProjectSlug);
   const otherInsights = CORPORATE_INSIGHTS.filter((item) => item.id !== article.id);
 
   return (
@@ -32,7 +32,10 @@ export function InsightDetailPage() {
         description={article.seoDescription}
         canonicalPath={`/insights/${article.id}`}
         ogType="article"
-        ogImage={relatedProject?.heroImage || '/images/corporate/hero-cinematic.jpg'}
+        ogImage={ogImageSpec.path}
+        ogImageWidth={ogImageSpec.width}
+        ogImageHeight={ogImageSpec.height}
+        ogImageType={ogImageSpec.type}
         ogImageAlt={`${article.title} — AVR HOMES Chennai`}
         structuredData={buildInsightStructuredData(article)}
       />

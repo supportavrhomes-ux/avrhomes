@@ -12,6 +12,7 @@ import { ALL_PROJECTS } from '../../data/projects';
 import { CORPORATE_CONFIG, getProjectHref } from '../../config/siteConfig';
 
 import { buildProjectStructuredData } from '../../seo/structuredData';
+import { getProjectOgImage } from '../../seo/socialMeta';
 
 interface ProjectPageShellProps {
   project: ProjectData;
@@ -21,10 +22,7 @@ interface ProjectPageShellProps {
 export function ProjectPageShell({ project, children }: ProjectPageShellProps) {
   const currentIdx = ALL_PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject = ALL_PROJECTS[(currentIdx + 1) % ALL_PROJECTS.length];
-  const resolvedOgImage =
-    project.heroImage && project.heroImage.trim().length > 0
-      ? project.heroImage
-      : '/images/corporate/hero-cinematic.jpg';
+  const ogImageSpec = getProjectOgImage(project.slug);
 
   const structuredData = buildProjectStructuredData(project);
 
@@ -34,7 +32,10 @@ export function ProjectPageShell({ project, children }: ProjectPageShellProps) {
         title={project.seo.title}
         description={project.seo.description}
         canonicalPath={`/projects/${project.slug}`}
-        ogImage={resolvedOgImage}
+        ogImage={ogImageSpec.path}
+        ogImageWidth={ogImageSpec.width}
+        ogImageHeight={ogImageSpec.height}
+        ogImageType={ogImageSpec.type}
         ogImageAlt={`${project.name} — ${project.propertyType} in ${project.location}`}
         structuredData={structuredData}
       />
