@@ -105,12 +105,12 @@ export const avrVista: ProjectData = {
       {
         id: 'floor-plan-1',
         label: 'AVR Vista — Floor Plan 1',
-        previewSrc: '/assets/aistudio/1_AVR_Vista_c1758d78.png',
+        previewSrc: '/images/floor-plans-preview/avr-vista/floor-plan-1-preview.jpg',
       },
       {
         id: 'floor-plan-2',
         label: 'AVR Vista — Floor Plan 2',
-        previewSrc: '/assets/aistudio/2_AVR_Vista.png_5f0b6a56.png',
+        previewSrc: '/images/floor-plans-preview/avr-vista/floor-plan-2-preview.jpg',
       },
     ],
   },

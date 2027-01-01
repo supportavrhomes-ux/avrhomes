@@ -121,6 +121,28 @@ async function startServer() {
       res.status(404).sendFile(path.join(distDir, '404.html'));
     });
   } else {
+    // Never allow Vite dev middleware to serve private server assets or local lead data directly
+    app.use((req, res, next) => {
+      let decodedPath = req.path;
+      try {
+        decodedPath = decodeURIComponent(req.path);
+      } catch {
+        // Keep raw path if malformed encoding
+      }
+      const normalized = path.posix.normalize(decodedPath).toLowerCase();
+      if (
+        normalized === '/server' ||
+        normalized.startsWith('/server/') ||
+        normalized.includes('/server/private-assets/') ||
+        normalized === '/data' ||
+        normalized.startsWith('/data/')
+      ) {
+        res.status(403).json({ ok: false, error: 'Forbidden.' });
+        return;
+      }
+      next();
+    });
+
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },

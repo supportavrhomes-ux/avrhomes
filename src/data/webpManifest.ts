@@ -1,6 +1,4 @@
 export const WEBP_MANIFEST: Record<string, string> = {
-  "/assets/aistudio/1_AVR_Vista_c1758d78.png": "/assets/aistudio/1_AVR_Vista_c1758d78.webp",
-  "/assets/aistudio/2_AVR_Vista.png_5f0b6a56.png": "/assets/aistudio/2_AVR_Vista.png_5f0b6a56.webp",
   "/assets/aistudio/AVR_Vista_at_Golden_Sunset_7e9398d6.png": "/assets/aistudio/AVR_Vista_at_Golden_Sunset_7e9398d6.webp",
   "/assets/aistudio/image_1dd7ef3c.png": "/assets/aistudio/image_1dd7ef3c.webp",
   "/assets/aistudio/image_21c0a1c6.png": "/assets/aistudio/image_21c0a1c6.webp",
@@ -26,6 +24,8 @@ export const WEBP_MANIFEST: Record<string, string> = {
   "/images/floor-plans-preview/avr-luxe/floor-plan-preview.jpg": "/images/floor-plans-preview/avr-luxe/floor-plan-preview.webp",
   "/images/floor-plans-preview/avr-malar-enclave/floor-plan-preview.jpg": "/images/floor-plans-preview/avr-malar-enclave/floor-plan-preview.webp",
   "/images/floor-plans-preview/avr-pansy/floor-plan-preview.jpg": "/images/floor-plans-preview/avr-pansy/floor-plan-preview.webp",
+  "/images/floor-plans-preview/avr-vista/floor-plan-1-preview.jpg": "/images/floor-plans-preview/avr-vista/floor-plan-1-preview.webp",
+  "/images/floor-plans-preview/avr-vista/floor-plan-2-preview.jpg": "/images/floor-plans-preview/avr-vista/floor-plan-2-preview.webp",
   "/images/projects/aura/balcony-detail.jpg": "/images/projects/aura/balcony-detail.webp",
   "/images/projects/aura/brochure-elevation.jpg": "/images/projects/aura/brochure-elevation.webp",
   "/images/projects/aura/elevation-day.jpg": "/images/projects/aura/elevation-day.webp",
