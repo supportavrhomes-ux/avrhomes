@@ -78,9 +78,9 @@ export const PROJECT_OG_IMAGES: Record<ProjectSlug, SocialImageSpec> = {
     type: 'image/jpeg',
   },
   'avr-duplex-villa': {
-    path: '/images/og/avr-duplex-villa.jpg',
+    path: '/images/og/avr-duplex-villa-16x9.jpg',
     width: 1200,
-    height: 630,
+    height: 675,
     type: 'image/jpeg',
   },
   'avr-paradise': {
