@@ -199,7 +199,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               fullWidth
               className="avr-button-card-cta"
             >
-              View Project
+              View {project.name}
               <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </AvrButton>
           </div>

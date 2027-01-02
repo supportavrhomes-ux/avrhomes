@@ -49,6 +49,12 @@ export function buildHomeStructuredData(): Record<string, unknown> {
         alternateName: `${CORPORATE_CONFIG.brandName} — ${CORPORATE_CONFIG.tagline}`,
         url: `${BASE_URL}/`,
         publisher: { '@id': ORG_ID },
+        hasPart: PROJECT_SUMMARIES.map((project) => ({
+          '@type': 'WebPage',
+          '@id': `${BASE_URL}/projects/${project.slug}#webpage`,
+          name: project.name,
+          url: `${BASE_URL}/projects/${project.slug}`,
+        })),
         inLanguage: 'en-IN',
       },
       buildRealEstateAgentNode(),
@@ -59,6 +65,7 @@ export function buildHomeStructuredData(): Record<string, unknown> {
         name: 'AVR HOMES Chennai | Flats, Duplex Villas & Residential Plots',
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ORG_ID },
+        mainEntity: { '@id': `${BASE_URL}/#featured-projects` },
         inLanguage: 'en-IN',
       },
       {
@@ -71,6 +78,12 @@ export function buildHomeStructuredData(): Record<string, unknown> {
           position: index + 1,
           name: project.name,
           url: `${BASE_URL}/projects/${project.slug}`,
+          item: {
+            '@type': 'WebPage',
+            '@id': `${BASE_URL}/projects/${project.slug}#webpage`,
+            name: project.name,
+            url: `${BASE_URL}/projects/${project.slug}`,
+          },
         })),
       },
       {

@@ -254,7 +254,7 @@ function renderSharedShell(innerHtml: string): string {
             <a href="/#projects" class="whitespace-nowrap shrink-0 hover:text-[#A65F45]">Projects</a>
             <a href="/#about" class="whitespace-nowrap shrink-0 hover:text-[#A65F45]">About</a>
             <a href="/#services" class="whitespace-nowrap shrink-0 hover:text-[#A65F45]">Services</a>
-            <a href="/#insights" class="whitespace-nowrap shrink-0 hover:text-[#A65F45]">Guides</a>
+            <a href="/#insights" class="whitespace-nowrap shrink-0 hover:text-[#A65F45]">Journal</a>
             <a href="/#contact" class="whitespace-nowrap shrink-0 hover:text-[#A65F45]">Contact</a>
           </nav>
         </div>
@@ -301,10 +301,10 @@ function renderHomeBody(): string {
         <div class="aspect-[4/3] w-full overflow-hidden bg-[#292B27]">${imgHtml}</div>
         <div class="p-5 sm:p-6">
           <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8F4B32]">${escapeHtml(status)} · ${escapeHtml(p.propertyType)}</p>
-          <p class="mt-2 font-serif text-2xl font-normal text-[#292B27] leading-tight">${escapeHtml(p.name)}</p>
+          <h3 class="mt-2 font-serif text-2xl font-normal text-[#292B27] leading-tight"><a href="/projects/${escapeHtml(p.slug)}" class="hover:text-[#8F4B32] transition-colors">${escapeHtml(p.name)}</a></h3>
           <p class="mt-1.5 text-xs font-medium text-[#444640]">${escapeHtml(p.shortLocation)}</p>
           <p class="mt-3 text-[13.5px] font-normal leading-relaxed text-[#444640]">${escapeHtml(p.cardSummary)}</p>
-          <p class="mt-4 pt-3 border-t border-[#D8C8B3]/70"><a href="/projects/${escapeHtml(p.slug)}" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8F4B32] hover:underline">View ${escapeHtml(p.name)}</a></p>
+          <p class="mt-4 pt-3 border-t border-[#D8C8B3]/70"><a href="/projects/${escapeHtml(p.slug)}" aria-label="View ${escapeHtml(p.name)} details" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8F4B32] hover:underline">View ${escapeHtml(p.name)}</a></p>
         </div>
       </article>`;
   }).join('\n');
